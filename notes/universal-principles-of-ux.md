@@ -994,4 +994,27 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ---
 
+### 33 — Interrupt only when necessary
+
+**What it says.** Citing Harvard Business Review, the chapter says we are interrupted every 6 to 12 minutes by something that doesn't need immediate attention. Gloria Mark (UC Irvine) found it takes an average of about twenty-five minutes to return to the original task after an interruption, and that people usually don't go straight back; they do other things first. The analogy is a waiter: diners dislike being interrupted mid-conversation, and they also dislike being ignored and having to flag someone down. A good waiter watches the table and can be summoned with a nod. Digital interruptions should work the same way: relevant, only when needed, delivered appropriately. If everything is important, nothing is, so first ask whether the information is worth interrupting someone for at all.
+
+**The Mark figure is real and widely misread, including in this repository.** Mark, Gonzalez & Harris (CHI 2005) shadowed managers, analysts and software developers. Of interrupted work resumed the same day (about 77%), the average delay was **25 min 26 s**, with more than two other activities in between. Externally interrupted work came back sooner (22 min 37 s) than **self-interrupted** work (29 min 1 s). What it measured is *time until the person picked the task back up*, not *time to regain concentration*. It's a chain of other tasks, not 25 minutes of recovery. [`asking-for-help`](../plugins/swe-assistant/skills/asking-for-help/SKILL.md) said *"15–25 minutes to fully re-enter flow"*, which is the common misreading. **Corrected on logging** (a factual fix, not a held fold).
+
+**The HBR "every 6 to 12 minutes" figure couldn't be traced to a primary source.** The nearest primary numbers are Mark's own: about **3 minutes** on any single event before switching, and roughly **10–12 minutes** within a broader working sphere. The book's figure is probably a paraphrase of those. Recorded as unverified; not carried into any skill.
+
+**The finding the chapter leaves out is the more useful one: interruption doesn't mainly cost quality, it costs stress, and it breeds self-interruption.**
+
+- Mark, Gudith & Klocke (CHI 2008), in a lab study, found people completed interrupted tasks **faster**, with no difference in quality. They compensate by speeding up, and pay for it in stress, frustration, time pressure and effort. So "the work still got done" is not evidence that interruptions are harmless.
+- In Mark's later fieldwork, **44% of interruptions were self-initiated**, many following an external one. A product that interrupts often doesn't just cost the moment; it trains the checking habit. That makes "if everything is important, nothing is" a claim about **habit**, not just signal-to-noise.
+
+**The waiter is principle 31's three levels, in a restaurant.** *Keeps an eye on the table* is the ambient level: state is visible without being pushed. *Summoned with a nod* is pull: the user initiates and gets an immediate response. *Arrives with the food* is the rare justified interrupt. The engineering form (page, ticket, dashboard) is already folded into [`operator-playbook`](../plugins/swe-assistant/skills/operator-playbook/SKILL.md). Principle 33 adds **timing**, which 31 didn't cover: when an interruption is justified but not urgent, deliver it at a natural break (end of a task, between steps), not in the middle. Interruptions at task boundaries cost less than mid-task ones, which is the HCI breakpoint literature.
+
+**The engineer's most frequent interruption isn't a notification. It's a colleague.** The DM "quick question", the review request pinged directly, the @here. `asking-for-help` already holds the right shape: don't interrupt, prefer multicast and async, batch questions. Mark's data adds two refinements. Externally triggered interruptions come back sooner than self-triggered ones. And the stress cost means a sharp interrupt can cost the other person even when they handle it well.
+
+**Verdict:** `context`, plus one **correction applied**. The design content is held by principle 31's fold and `asking-for-help`. The breakpoint-timing point is recorded here and is a candidate for the routing-held batch if a notification-design surface ever gets a skill.
+
+**Open question.** Notification batching (digests, scheduled summaries, "deliver at the next breakpoint") is now supported by three entries: 30's *bring the alternative*, 31's levels, and 33's timing and habit evidence. Is that enough for a short callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md) on *when to interrupt a user*? Decide with the held folds after the routing research.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
