@@ -7,7 +7,7 @@ description: Use when the user is trying to learn something deliberately — a c
 
 ## Source
 
-*The Missing Readme*, Chapter 2, "Getting to Conscious Competence" (Section A: Learning to Learn). The chapter's frame is Broadwell's *Four Stages of Competence*. See [`JOURNEY.md`](../../../../JOURNEY.md) for the career stage map (different framework, complementary).
+*The Missing Readme*, Chapter 2, "Getting to Conscious Competence" (Section A: Learning to Learn). The chapter's frame is Broadwell's *Four Stages of Competence*. See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the career stage map (different framework, complementary).
 
 ## Pillars this skill strengthens
 
@@ -243,7 +243,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - *Apprenticeship Patterns* — Hoover & Oshineye. Pattern language for the long climb to mastery.
 - *Extreme Programming Explained* — Beck & Andres. Foundational on pair programming and many cross-cutting practices.

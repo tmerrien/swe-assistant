@@ -32,7 +32,7 @@ The design rests on three theoretical anchors, drawn from the engineering litera
 2. **A five-stage career progression** — Newcomer → Ramp-Up → Contributor → Operator → Owner — also adapted from Riccomini and Ryaboy. Skills are tagged with the stage(s) they most apply to.
 3. **Broadwell's Four Stages of Competence** (unconscious incompetence → conscious incompetence → conscious competence → unconscious competence). The skills are designed to accelerate the climb from Stage 1 to Stage 3, where deliberate practice is teachable; Stage 4 (automaticity) is left to time on task.
 
-Further theoretical references — including Fowler's Technical Debt Quadrant, Feathers' *Working Effectively with Legacy Code*, Beams' commit-message conventions, and others — are cited inline in the relevant skill bodies and tracked in [`READING-LIST.md`](./READING-LIST.md).
+Further theoretical references — including Fowler's Technical Debt Quadrant, Feathers' *Working Effectively with Legacy Code*, Beams' commit-message conventions, and others — are cited inline in the relevant skill bodies and tracked in [`READING-LIST.md`](./research/READING-LIST.md).
 
 The broader theoretical grounding (deliberate practice, scaffolding theory, situated cognition, cognitive load theory, and the AI-augmented learning literature) is documented in [`docs/THEORETICAL-FOUNDATIONS.md`](./docs/THEORETICAL-FOUNDATIONS.md).
 
@@ -207,13 +207,13 @@ Once installed, no further action is required from the user. Skills activate bas
 
 **Bundled hooks (optional, no setup):**
 
-The plugin ships three Claude Code hooks in [`plugins/swe-assistant/hooks/`](./plugins/swe-assistant/hooks/), auto-loaded on install with no `settings.json` editing. One gives Claude a standing protocol at session start for *when* to reach for a skill (decision points, doubt, review); one records which skill actually ran; and the original keyword router now runs in shadow mode, logging without suggesting. See [the hooks README](./plugins/swe-assistant/hooks/README.md) for the design stance and what gets logged.
+The plugin ships three Claude Code hooks in [`plugins/swe-assistant/hooks/`](./plugins/swe-assistant/hooks), auto-loaded on install with no `settings.json` editing. One gives Claude a standing protocol at session start for *when* to reach for a skill (decision points, doubt, review); one records which skill actually ran; and the original keyword router now runs in shadow mode, logging without suggesting. See [the hooks README](./plugins/swe-assistant/hooks/README.md) for the design stance and what gets logged.
 
 They require Python 3 on `PATH` as `python3` or `python`. **If Python is absent the skills all still work** — you lose only the session-start protocol and the logs. Note that `python`/`python3` on Windows are frequently Microsoft Store alias stubs rather than a real interpreter; a real install is needed for the hooks to run. The manual-copy fallback below installs skills only, without the hooks.
 
 ## For Researchers and Educators
 
-Faculty members evaluating this project for course adoption, research use, or as a worked example of AI-mediated pedagogy should start with four documents in [`docs/`](./docs/):
+Faculty members evaluating this project for course adoption, research use, or as a worked example of AI-mediated pedagogy should start with four documents in [`docs/`](./docs):
 
 - **[`docs/THEORETICAL-FOUNDATIONS.md`](./docs/THEORETICAL-FOUNDATIONS.md)** — situates the methodology in the educational and cognitive literature: Broadwell's stages of competence, deliberate practice, scaffolding theory, situated cognition, cognitive load theory, and the emerging AI-augmented learning literature.
 - **[`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md)** — specifies the skill-construction method explicitly enough that others can apply it. This is the project's primary intended contribution.
@@ -250,7 +250,7 @@ For inline attribution in derived works, the suggested string is:
 Contributions are welcome. Areas of particular interest include:
 
 - **New skills** for situations not yet covered, following the six design principles above.
-- **Source integration** — folding wisdom from books on the [`READING-LIST.md`](./READING-LIST.md) into the relevant skills, updating Sources sections, and marking entries as **Folded**.
+- **Source integration** — folding wisdom from books on the [`READING-LIST.md`](./research/READING-LIST.md) into the relevant skills, updating Sources sections, and marking entries as **Folded**.
 - **Trigger-description refinements** based on real-world use — cases where a skill should have activated and did not, or activated when it should not have.
 - **Translation** of skills into other languages.
 
@@ -286,7 +286,7 @@ This work is informed by, and gratefully acknowledges, the following primary sou
 - Beck, K., et al. (2001). *The Agile Manifesto and its twelve principles*. https://agilemanifesto.org — Underlies `agile-planning` and `team-rituals`.
 - Chi, M. T. H., et al. (1989). Self-explanations. *Cognitive Science*, 13(2); and Flavell, J. H. (1979). Metacognition and cognitive monitoring. *American Psychologist*, 34(10). — The self-explanation and metacognition research behind `stress-test-understanding`.
 
-Additional sources are tracked in [`READING-LIST.md`](./READING-LIST.md), with status indicators showing which have been read and folded into the skills. The theoretical grounding for the methodology itself is set out in [`docs/THEORETICAL-FOUNDATIONS.md`](./docs/THEORETICAL-FOUNDATIONS.md).
+Additional sources are tracked in [`READING-LIST.md`](./research/READING-LIST.md), with status indicators showing which have been read and folded into the skills. The theoretical grounding for the methodology itself is set out in [`docs/THEORETICAL-FOUNDATIONS.md`](./docs/THEORETICAL-FOUNDATIONS.md).
 
 ## Maintainer
 

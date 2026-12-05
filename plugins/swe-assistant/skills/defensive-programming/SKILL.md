@@ -163,7 +163,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - *Code Complete* (2nd ed.) — Steve McConnell. The most comprehensive single book on defensive programming and software construction more broadly. Covers nearly everything in this skill in much greater depth, plus integration, testing, debugging, and more.
 - *Clean Code* — Robert C. Martin. Function- and class-level guidance on writing maintainable code; pairs well with the defensive practices here.

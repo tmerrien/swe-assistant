@@ -7,7 +7,7 @@ description: Use when the user is in the Operator stage — taking responsibilit
 
 ## Source
 
-*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Operator** stage (the book calls this "Operations Ocean"). The chapter sketches this stage at a high level; deeper material on operations and incidents lives in later chapters and will fold into this skill (and [`incident-response`](../incident-response/SKILL.md)) over time. See [`JOURNEY.md`](../../../../JOURNEY.md) for the full stage map.
+*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Operator** stage (the book calls this "Operations Ocean"). The chapter sketches this stage at a high level; deeper material on operations and incidents lives in later chapters and will fold into this skill (and [`incident-response`](../incident-response/SKILL.md)) over time. See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the full stage map.
 
 ## Pillars this skill strengthens
 
@@ -174,7 +174,7 @@ Two sentences: confirm the action, offer to come back when they have questions o
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - *Amazon Builder's Library* (https://aws.amazon.com/builders-library) — curated essays by Amazon principal engineers on building and operating production systems at scale. Probably the best web resource for learning how large-scale operations actually work.
 - *Building Secure & Reliable Systems* — Adkins, Beyer, et al. (Google, O'Reilly 2020). Free online at https://sre.google/books/building-secure-reliable-systems/. Operations and security at scale, from the team that wrote the canonical SRE book.

@@ -177,7 +177,7 @@ Every skill carries a `## Source` section that lists the works informing it. Thi
 
 1. **Scholarly honesty.** Adopters of the skill (and learners reading it) can trace any claim back to its origin.
 2. **Update discipline.** When a new source is read that bears on a skill, the skill body is updated *and* the new source is added to the `## Source` section. The trail of what shaped a skill is preserved over time.
-3. **Status tracking.** The repository maintains a [`READING-LIST.md`](../READING-LIST.md) with status indicators (*to read* / *reading* / *read* / *folded*) for every source surfaced. Sources move from *to read* to *folded* through deliberate work, not passive accumulation.
+3. **Status tracking.** The repository maintains a [`READING-LIST.md`](../research/READING-LIST.md) with status indicators (*to read* / *reading* / *read* / *folded*) for every source surfaced. Sources move from *to read* to *folded* through deliberate work, not passive accumulation.
 
 This discipline addresses a common failure mode in informal pedagogical projects: aspirational citation, in which a work lists books that *should* inform its content but in fact do not. The status pipeline distinguishes intent from realization.
 

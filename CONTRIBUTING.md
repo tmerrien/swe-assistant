@@ -7,7 +7,7 @@ Thank you for considering contributing. This document describes how to propose n
 Contributions of greatest value:
 
 1. **New skills** for recurring engineering situations not yet covered.
-2. **Source integration** — reading items from [`READING-LIST.md`](./READING-LIST.md), folding the insights into the relevant skills, and updating the status accordingly.
+2. **Source integration** — reading items from [`READING-LIST.md`](./research/READING-LIST.md), folding the insights into the relevant skills, and updating the status accordingly.
 3. **Trigger-description refinements** based on real-world use of the plugin — cases where a skill should have activated and did not, or activated when it should not have.
 4. **Translation** of skills into other languages.
 5. **Bug fixes** in skill bodies (broken links, factual errors, outdated references).
@@ -105,7 +105,7 @@ Every claim, framework, or technique in a skill body must trace to a cited sourc
 - Widely-attested industry practice, labeled as such (*"informed by common SRE practice"*).
 - The contributor's own experience, labeled as such.
 
-Unattributed paraphrasing of book content is unacceptable. If you read something that changes how a skill should work, fold the insight into the skill body **and** add the source to the skill's `## Source` section **and** update the entry in [`READING-LIST.md`](./READING-LIST.md) to status **Folded**.
+Unattributed paraphrasing of book content is unacceptable. If you read something that changes how a skill should work, fold the insight into the skill body **and** add the source to the skill's `## Source` section **and** update the entry in [`READING-LIST.md`](./research/READING-LIST.md) to status **Folded**.
 
 ## Submission Process
 

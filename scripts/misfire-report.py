@@ -5,7 +5,7 @@ This is a maintainer tool, not part of the plugin. It reads the event log the
 two hooks write (`~/.claude/swe-assistant/events*.jsonl`, one file per machine) and reports where the
 router's suggestion and Claude's actual skill choice disagreed.
 
-It does NOT write MISFIRE-LOG.md. The log's value is the diagnosis — "the
+It does NOT write research/MISFIRE-LOG.md. The log's value is the diagnosis — "the
 alternation ends in `design\\s+doc` followed by `\\b`, so the boundary falls
 between `c` and `u`" — and no amount of event capture produces that. What this
 replaces is the part that depended on remembering: noticing the misfire at all.
@@ -247,7 +247,7 @@ def report(events: list) -> int:
     print("  " + (", ".join(never) if never else "none"))
 
     print("\nNext: read docs/METHODOLOGY.md §6, diagnose the ones that look real,")
-    print("and write them up in MISFIRE-LOG.md. This tool finds candidates; it")
+    print("and write them up in research/MISFIRE-LOG.md. This tool finds candidates; it")
     print("does not diagnose them.")
     return 0
 

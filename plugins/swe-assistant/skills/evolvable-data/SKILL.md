@@ -232,7 +232,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - ***Designing Data-Intensive Applications*** — Martin Kleppmann (O'Reilly, 2017). The definitive treatment. Chapter 4 ("Encoding and Evolution") covers backward and forward compatibility across Avro, Protocol Buffers, and Thrift, and makes the same core point this skill is built on: stored data and service APIs are the same evolution problem. Probably the single highest-value book on this list for anyone working with data at scale.
 - ***Data Mesh: Delivering Data-Driven Value at Scale*** — Zhamak Dehghani (O'Reilly, 2022). The full architectural treatment of the **data product** idea in Step 7 — treating published data as a deliberately-designed product with owners and contracts, rather than a byproduct other teams scrape.

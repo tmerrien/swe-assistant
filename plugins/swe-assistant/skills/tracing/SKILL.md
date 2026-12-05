@@ -7,7 +7,7 @@ description: Use when the user is adding, configuring, or debugging distributed 
 
 ## Source
 
-*The Missing Readme*, Chapter 4, "Writing Operable Code" (Section: Traces). The book treats this section briefly — its one specific ask is *verify that you are propagating any required state as you make calls to other services.* This skill expands from that anchor using widely-attested industry practice (OpenTelemetry conventions, span/trace vocabulary). The three-pillars-of-observability primer is in [`operator-playbook`](../../../../plugins/swe-assistant/skills/operator-playbook/SKILL.md); this skill goes deeper on the trace pillar specifically.
+*The Missing Readme*, Chapter 4, "Writing Operable Code" (Section: Traces). The book treats this section briefly — its one specific ask is *verify that you are propagating any required state as you make calls to other services.* This skill expands from that anchor using widely-attested industry practice (OpenTelemetry conventions, span/trace vocabulary). The three-pillars-of-observability primer is in [`operator-playbook`](../operator-playbook/SKILL.md); this skill goes deeper on the trace pillar specifically.
 
 ## Pillars this skill strengthens
 

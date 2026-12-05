@@ -7,7 +7,7 @@ description: Use when the user is in the Contributor stage — past Ramp-Up, tru
 
 ## Source
 
-*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Contributor** stage (the book calls this "Cape Contributor"). See [`JOURNEY.md`](../../../../JOURNEY.md) for the full stage map.
+*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Contributor** stage (the book calls this "Cape Contributor"). See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the full stage map.
 
 ## Pillars this skill strengthens
 

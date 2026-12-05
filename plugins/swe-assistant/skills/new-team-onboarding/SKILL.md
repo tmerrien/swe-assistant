@@ -7,7 +7,7 @@ description: Use when the user is in, or about to enter, the early days at a new
 
 ## Source
 
-*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Newcomer** stage (the book calls this "Peak Newb"). See [`JOURNEY.md`](../../../../JOURNEY.md) for the full stage map.
+*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Newcomer** stage (the book calls this "Peak Newb"). See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the full stage map.
 
 ## Pillars this skill strengthens
 

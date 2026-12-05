@@ -292,7 +292,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - **"*Maker's Schedule, Manager's Schedule*"** — Paul Graham (2009), http://www.paulgraham.com/makersschedule.html. Short essay; the canonical argument for why design work needs half-day blocks and why a single mid-afternoon meeting is more expensive than it looks.
 - **"*Hammock Driven Development*"** — Rich Hickey (2010), https://youtu.be/f84n5oFoZBc. Talk on the deliberate practice of thinking hard about a problem before writing code — including the *"field report"* framing of gathering facts and prior art before designing. The clearest available argument that unhurried thinking is real engineering work rather than an absence of it.

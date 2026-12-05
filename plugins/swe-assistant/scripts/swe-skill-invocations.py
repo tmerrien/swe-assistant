@@ -8,7 +8,7 @@ router's design stance rests on (see hooks/README.md).
 
 Records every skill invocation, not just this plugin's. A prompt where
 `swe-assistant:incident-response` was suggested but some other skill fired is
-the `wrong-skill` category from MISFIRE-LOG.md, and it is only visible if the
+the `wrong-skill` category from research/MISFIRE-LOG.md, and it is only visible if the
 other skill is recorded too.
 
 Exits 0 unconditionally and swallows every error. A logger that breaks a tool

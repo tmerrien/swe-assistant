@@ -226,7 +226,7 @@ If they're moving forward, route to [`design-doc`](../design-doc/SKILL.md) for t
 
 ## Further reading
 
-See [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+See [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - *Choose Boring Technology* — Dan McKinley (http://boringtechnology.club/). **Folded.** Short, and worth reading in full even though this skill now carries its substance — the Etsy anecdotes do argumentative work that a summary cannot.
 - *Simple Made Easy* — Rich Hickey (2011). **Folded.** Source of the construct-versus-artifact framing above.

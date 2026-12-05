@@ -226,7 +226,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - **"*What Happens When the Pager Goes Off?*"** — *Increment* magazine, on-call issue. https://increment.com/on-call/when-the-pager-goes-off/ — practitioner accounts of the actual experience of being paged, across several companies.
 - ***Site Reliability Engineering*** — Beyer, Jones, Petoff, & Murphy (Google, O'Reilly 2016). Free at https://sre.google/sre-book/. The chapter's Level Up section points specifically at **Ch. 4** (Service Level Objectives), **Ch. 11** (Being On-Call), **Ch. 13** (Emergency Response), **Ch. 14** (Managing Incidents), and **Ch. 15** (Postmortem Culture). Ch. 11 is the single best treatment of on-call as a discipline in print.

@@ -290,7 +290,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - **Google's *Code Review Developer Guide*** — https://google.github.io/eng-practices/review/ — the most comprehensive public practitioner reference on running code reviews at scale. Source of the *"favor approving once it improves code health"* framing surfaced above.
 - ***Thanks for the Feedback: The Science and Art of Receiving Feedback Well*** — Douglas Stone & Sheila Heen (Penguin, 2014). Receive-side companion to this skill. The three triggers (truth / relationship / identity) that make feedback hard to hear, and the practical moves for hearing it well anyway, transfer directly to code review.

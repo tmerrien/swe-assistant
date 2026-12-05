@@ -119,7 +119,7 @@ Some of these gaps reflect deliberate scope choices; others reflect coverage the
 
 ## 7a. The career model stops well short of a full career
 
-[`JOURNEY.md`](../JOURNEY.md) presents five stages — Newcomer, Ramp-Up, Contributor, Operator, Owner — adapted from Riccomini and Ryaboy. That map is inherited wholesale from one book, and it is narrower than its five-stage presentation suggests.
+[`JOURNEY.md`](JOURNEY.md) presents five stages — Newcomer, Ramp-Up, Contributor, Operator, Owner — adapted from Riccomini and Ryaboy. That map is inherited wholesale from one book, and it is narrower than its five-stage presentation suggests.
 
 - **It covers roughly junior through senior, gesturing at staff.** The arc beyond that — staff, principal, distinguished, and the very different work those roles involve — is out of scope. An engineer who has reached the Owner stage has not finished the journey; they have finished *this map*.
 - **It is a single-track individual-contributor model.** Engineering management, technical program management, developer relations, architecture, and research tracks diverge from it early and are not represented (see also Section 7).

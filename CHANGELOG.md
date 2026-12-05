@@ -24,7 +24,7 @@ as the cache key that decides whether an update is available. **If the version
 does not move, installed users receive nothing**, however many commits land.
 
 **This is enforced rather than remembered**, because remembering is what failed
-the first time. [`.github/workflows/release.yml`](./.github/workflows/release.yml)
+the first time. [`.github/workflows/release.yml`](.github/workflows/release.yml)
 runs on any push touching `plugins/swe-assistant/`, calls
 [`scripts/bump-version.py`](./scripts/bump-version.py) to move all three version
 fields together, then commits and tags. Reading notes, `docs/`, `READING-LIST.md`,

@@ -182,7 +182,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - **Chi et al. (1989), "*Self-Explanations: How Students Study and Use Examples in Learning to Solve Problems*"**, *Cognitive Science* 13(2). The foundational empirical treatment of the self-explanation effect this skill relies on.
 - **Flavell (1979), "*Metacognition and Cognitive Monitoring*"**, *American Psychologist* 34(10). The canonical article on metacognition — the *"knowing what you know"* the calibration close targets.

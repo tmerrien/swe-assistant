@@ -217,7 +217,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - **The Agile Manifesto** — https://agilemanifesto.org, and especially the **twelve principles** at https://agilemanifesto.org/principles.html. Both are very short. The principles page is the one worth actually reading.
 - **Atlassian's agile documentation** — https://www.atlassian.com/agile. The most practical free reference on Scrum and Kanban mechanics; the Kanban material is especially good for teams moving that way.

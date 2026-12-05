@@ -256,7 +256,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - ***The Manager's Path*** — Camille Fournier (O'Reilly, 2017). The chapter on being managed is the most useful thing an individual contributor can read about what their manager is actually doing and what a good 1:1 looks like from the other side.
 - ***High Output Management*** — Andy Grove (1983). Where OKRs come from, and the origin of the 1:1 as a structured practice — Grove treats it as the manager's highest-leverage activity.
