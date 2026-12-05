@@ -1070,4 +1070,22 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ---
 
+### 36 — Little time, little design
+
+**What it says.** There are many reasons to choose a minimalist design. One of them is time: the right solution is often the simplest idea, and constraining the design process saves time. Fewer elements and features mean faster design and build, which matters a great deal when time is short.
+
+**It adds a third reason to choose minimal, and it isn't a user reason.** [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md) decides *minimal versus rich* by **what the user risks**: bouncing (choose minimal) or forgetting you (rich can earn its cost). Principle 36's reason is **the team's delivery time**, a project constraint. That's legitimate, but it should be **named as what it is**. "We went minimal because it's better for users" and "we went minimal because we had two weeks" lead to different follow-ups. The first is settled. The second is a debt to revisit when time allows, and only if the user case for richer ever applied.
+
+**"The simplest idea" and "the fastest to build" are different things.** Hickey's *simple versus easy*, already folded into [`managing-complexity`](../plugins/swe-assistant/skills/managing-complexity/SKILL.md) and [`choose-boring-technology`](../plugins/swe-assistant/skills/choose-boring-technology/SKILL.md), applies directly. Time pressure reliably produces the **easy** solution, the one nearest to hand, and only sometimes the **simple** one, the one with the fewest entangled parts. Simplicity usually costs *more* thinking time. Pascal apologised for a long letter because he hadn't had time to make it shorter. So the claim holds for **scope** (fewer features take less time) and not for **design quality** (the simplest structure isn't the quickest to find).
+
+**The trap the principle doesn't name: under time pressure, the cuts land on the invisible states, not the features.** The happy path ships. The error, empty and loading states, the accessible version, the slow-network behaviour and the undo don't, because nobody demos them. That is exactly the material principles 18, 26, 27 and 30 established as the floor. **Cut breadth, not depth:** ship fewer features, each with its states complete, rather than every feature with only its happy path. Minimal should mean *fewer things, finished*, not *the same things, half-built*.
+
+**The engineering form is a known planning method: fixed time, variable scope.** Basecamp's *Shape Up* (Singer, 2019) calls the time budget the **appetite**. Decide how much time a problem is *worth* before designing, then shape a solution that fits it. That is a stronger version of "little time, little design", because the constraint is **chosen up front**, not discovered at the deadline. It also sets the order. Time is fixed first; scope flexes to fit it. Quality isn't on the list of things that flex. [`agile-planning`](../plugins/swe-assistant/skills/agile-planning/SKILL.md) has time-boxed spikes but no appetite-first framing for feature work.
+
+**Verdict:** `fold`, **held** until stage 2 of the routing plan settles skill consolidation. Candidate: a short *appetite before design* paragraph in [`agile-planning`](../plugins/swe-assistant/skills/agile-planning/SKILL.md) or [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md). It would cover: set the time budget first; flex scope, never the states; and record "minimal for time" as a revisitable decision, not a settled one.
+
+**Open question.** Is "cut breadth, not depth" checkable? A definition of done that lists the required states (error, empty, loading, keyboard and screen reader, slow network) would make it so, and stop time pressure from silently removing them. Does that belong in a skill, or is it team-specific enough to stay out?
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
