@@ -193,7 +193,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - ***Continuous Delivery*** — Jez Humble & David Farley (Addison-Wesley, 2010). The canonical text on the release-on-every-commit ideal; foundational for the cadence section above.
 - ***Release It!*** — Michael T. Nygard (Pragmatic Bookshelf, 2nd ed. 2018). Practical patterns for what happens *after* the release cuts.

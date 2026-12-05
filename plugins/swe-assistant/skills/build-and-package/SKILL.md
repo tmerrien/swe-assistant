@@ -9,7 +9,7 @@ description: Use when the user is setting up, evaluating, or debugging a build p
 
 *The Missing Readme* (Riccomini & Ryaboy, No Starch Press 2021), **Chapter 8, "Delivering Software"** — the **Build** section. The five-step framing (resolve dependencies → lint → compile → test → package), the treatment of packaging as the build's real deliverable, and the discipline of splitting packages by resource type all come from here.
 
-The CI hygiene material (green trunk, fast feedback, test-in-CI as non-negotiable) is widely-attested industry practice; the canonical treatment is Humble & Farley's *Continuous Delivery* (surfaced in this repository's [`READING-LIST.md`](../../../../READING-LIST.md), status: *to read*).
+The CI hygiene material (green trunk, fast feedback, test-in-CI as non-negotiable) is widely-attested industry practice; the canonical treatment is Humble & Farley's *Continuous Delivery* (surfaced in this repository's [`READING-LIST.md`](../../../../research/READING-LIST.md), status: *to read*).
 
 ## Pillars this skill strengthens
 
@@ -158,7 +158,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - ***Continuous Delivery*** — Jez Humble & David Farley (Addison-Wesley, 2010). The canonical text on build pipelines, deployment pipelines, and the discipline of releasing on every commit. Directly foundational for the CI hygiene section above.
 - ***Release It!*** — Michael T. Nygard (Pragmatic Bookshelf, 2nd ed. 2018). Stability and capacity patterns for production software; the packaging-and-deploy chapters are especially useful once you're shipping non-trivial services.

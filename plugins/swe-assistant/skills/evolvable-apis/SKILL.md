@@ -199,7 +199,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - ***Designing Data-Intensive Applications*** — Martin Kleppmann (O'Reilly, 2017). Chapter 4 ("Encoding and Evolution") is the best available treatment of schema evolution and compatibility, and it covers APIs and data storage as the same problem — which is the connection this skill and [`evolvable-data`](../evolvable-data/SKILL.md) are built on.
 - ***Building Evolutionary Architectures*** — Neal Ford, Rebecca Parsons, Patrick Kua (O'Reilly, 2017). Architecture for continuous change, including automated fitness functions that guard properties like compatibility.

@@ -169,7 +169,7 @@ Confirm the decision (do the smaller thing, or propose the bigger thing through 
 
 ## Further reading
 
-Surfaced as primary references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md).
+Surfaced as primary references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 - *The Hard Thing About Hard Things* — Ben Horowitz (Harper Business, 2014). Source of the 10× rule used in this skill, with broader management/leadership context.
 - *Choose Boring Technology* — Dan McKinley (http://boringtechnology.club/). Foundational for the new-tech discipline; covered in detail in [`choose-boring-technology`](../choose-boring-technology/SKILL.md).

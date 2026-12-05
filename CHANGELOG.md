@@ -24,7 +24,7 @@ as the cache key that decides whether an update is available. **If the version
 does not move, installed users receive nothing**, however many commits land.
 
 **This is enforced rather than remembered**, because remembering is what failed
-the first time. [`.github/workflows/release.yml`](./.github/workflows/release.yml)
+the first time. [`.github/workflows/release.yml`](.github/workflows/release.yml)
 runs on any push touching `plugins/swe-assistant/`, calls
 [`scripts/bump-version.py`](./scripts/bump-version.py) to move all three version
 fields together, then commits and tags. Reading notes, `docs/`, `READING-LIST.md`,
@@ -51,6 +51,17 @@ Three files carry a version, and they mean different things:
 | `CITATION.cff` | The citable release | At each tagged release, with `date-released` |
 
 ---
+
+## [0.3.2] — 2026-12-05
+
+**Documentation redesign, aimed at people who'd use the plugin rather than people evaluating it.**
+
+- **README rewritten** around a first-time user: what it does in two sentences and an example, install, **turn on auto-update** (third-party marketplaces don't auto-update by default, which kept one maintainer machine on 0.2.4 for three months), three prompts to try, how it works, and the 50 skills grouped by the moment they're for rather than by competence pillar. The methodology and academic positioning moved down and out to `docs/`. Fixes four skill-table rows that rendered as stray text, two skills filed under the wrong pillar, and a citation pinned to 0.1.0.
+- **Files reorganised.** `OBJECTIVES.md` and `JOURNEY.md` join `docs/` (they're the framework). `READING-LIST.md`, `MISFIRE-LOG.md` and `notes/` move to `research/` (they're working material). Every link was recomputed; the link check reports none broken.
+- **Hooks README rewritten** around the session protocol. The router design history is condensed to its rationale.
+- **Plugin and marketplace descriptions** now say what the plugin does at decision points, with keywords people search for (`claude-code`, `agent-skills`, `engineering-judgment`) in place of `junior-engineer`.
+- **`misfire-report.py`** gains a usage-by-month table, invocations per 100 prompts. That's the stage-1 gate metric. The baseline from the maintainer's August–December log is about 2.5 in August–September, falling to 0.3 in October–November.
+- `docs/LIMITATIONS.md` §12 records the December usage evidence on skill count and corrects the semantic-match claim. `research/MISFIRE-LOG.md` marks its router-era entries as historical.
 
 ## [0.3.0] — 2026-12-05
 

@@ -1,6 +1,8 @@
 # Misfire Log
 
-A running record of skills firing when they shouldn't have, and skills that should have fired but didn't. This is the feedback data that lets trigger descriptions tighten over time — the empirical version of the verification step described in [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md#6-verification).
+> **Since 0.3.0 (December 2026) the keyword router no longer suggests skills.** It runs in shadow mode, and selection rests on the session-start protocol plus Claude Code's native skill listing. Every entry below whose type ends in "(router)" describes a mechanism that no longer drives behaviour. They're kept because their root causes (vocabulary that means something else in the user's work, app-injected text, context echoes) are what led to the redesign. New entries should judge **whether the right skill was used at a decision point**, not whether a keyword fired. See the hooks README for the current mechanism.
+
+A running record of skills firing when they shouldn't have, and skills that should have fired but didn't. This is the feedback data that lets trigger descriptions tighten over time — the empirical version of the verification step described in [`docs/METHODOLOGY.md`](../docs/METHODOLOGY.md#6-verification).
 
 **This file is not academic material.** It's an operational log. Terse entries, one per incident, dated. Don't optimize prose — optimize how easy it is to write up a misfire once you have one.
 
@@ -8,7 +10,7 @@ A running record of skills firing when they shouldn't have, and skills that shou
 
 Misfires used to be recorded only when someone noticed one and remembered to write it down. That is a bad capture mechanism for a rare, easy-to-miss event, and it under-recorded badly.
 
-The plugin's two hooks now record every routing decision and every skill invocation (see [`plugins/swe-assistant/hooks/README.md`](./plugins/swe-assistant/hooks/README.md)). At triage time, surface the disagreements:
+The plugin's two hooks now record every routing decision and every skill invocation (see [`plugins/swe-assistant/hooks/README.md`](../plugins/swe-assistant/hooks/README.md)). At triage time, surface the disagreements:
 
 ```bash
 ./scripts/misfire-report.py            # candidates, ranked
@@ -174,7 +176,7 @@ The second is the better-targeted one and the one to revisit.
 sprints?\s+\w*\s*(never|didn.?t|don.?t|keep)\w*\s*(finish|complete|end)\w*
 ```
 
-It requires a completion verb from `(finish|complete|end)`. *Slipping*, *overrunning*, *spilling*, and *carrying over* are at least as common for the same complaint and none were covered. It also fixed the order — sprint first, verb second — so *"work keeps carrying over from the sprint"* could not match either. That is the second of the two recurring bugs listed in [`hooks/README.md`](./plugins/swe-assistant/hooks/README.md), and the clause was written from the one phrasing its author had in mind.
+It requires a completion verb from `(finish|complete|end)`. *Slipping*, *overrunning*, *spilling*, and *carrying over* are at least as common for the same complaint and none were covered. It also fixed the order — sprint first, verb second — so *"work keeps carrying over from the sprint"* could not match either. That is the second of the two recurring bugs listed in [`hooks/README.md`](../plugins/swe-assistant/hooks/README.md), and the clause was written from the one phrasing its author had in mind.
 
 **FIXED** — added a bidirectional clause covering `slip`, `overrun`/`overran`, `spill`, and `carry over`, in both orderings. Verified against six phrasings not used to write it, and against four negatives that must not match: *"I sprinted to the finish line"*, *"the deploy slipped past the window"*, *"we had a slip in the release date"*, *"the release overran its window"* — none fire.
 

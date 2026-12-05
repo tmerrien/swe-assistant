@@ -188,7 +188,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - **Semantic Versioning** (https://semver.org) — the spec. Short, readable, worth knowing by heart.
 - **PEP 440** (https://www.python.org/dev/peps/pep-0440/) — Python's version-specification standard. Differs from SemVer in details that matter for the Python ecosystem.

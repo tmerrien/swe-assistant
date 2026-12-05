@@ -174,7 +174,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - **The twelve principles behind the Agile Manifesto** — https://agilemanifesto.org/principles.html. One page; the source of the retrospective principle and several others teams claim to hold and don't practice.
 - **Atlassian's agile documentation** — https://www.atlassian.com/agile. Practical guides to running each ceremony, including retrospective formats worth rotating between.

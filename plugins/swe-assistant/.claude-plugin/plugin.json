@@ -1,7 +1,7 @@
 {
   "name": "swe-assistant",
   "version": "0.3.1",
-  "description": "Situation-triggered coaching skills for software engineers — code reviews, incidents, onboarding, design docs, debt proposals, and more. Each skill surfaces a frame, a checklist, or the right question rather than producing the work for the user. Informed by established engineering literature; designed to coach the thinking, not replace it. Ships an optional routing hook that surfaces relevant skills as situations arise; it needs Python 3, and the skills work without it.",
+  "description": "Engineering judgment at the moment a decision gets made. 50 skills drawn from established engineering literature (schema changes, API breaks, releases, incidents, code review, design docs, UX calls, career moments) that Claude reaches for when you, or Claude on your behalf, are about to commit to a direction. It coaches the thinking rather than replacing it. Ships optional hooks (Python 3) that tell Claude when to use a skill; the skills work without them.",
   "author": {
     "name": "Tanguy Merrien",
     "email": "tmerrien@outlook.com"
@@ -10,13 +10,15 @@
   "homepage": "https://github.com/tmerrien/swe-assistant",
   "repository": "https://github.com/tmerrien/swe-assistant.git",
   "keywords": [
+    "claude-code",
+    "agent-skills",
     "software-engineering",
-    "career",
-    "junior-engineer",
-    "onboarding",
+    "engineering-judgment",
     "code-review",
+    "system-design",
     "incidents",
-    "communication",
-    "leadership"
+    "api-design",
+    "database-migrations",
+    "career"
   ]
 }

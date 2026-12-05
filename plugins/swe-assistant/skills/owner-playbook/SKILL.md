@@ -7,7 +7,7 @@ description: Use when the user is in the Owner stage — trusted to drive small 
 
 ## Source
 
-*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Owner** stage (the book calls this "Competence Cove"). This is the final stage of Chapter 1's journey map. Future book chapters will deepen specific situations rather than add new stages. See [`JOURNEY.md`](../../../../JOURNEY.md).
+*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Owner** stage (the book calls this "Competence Cove"). This is the final stage of Chapter 1's journey map. Future book chapters will deepen specific situations rather than add new stages. See [`JOURNEY.md`](../../../../docs/JOURNEY.md).
 
 ## Pillars this skill strengthens
 

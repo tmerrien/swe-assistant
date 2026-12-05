@@ -127,7 +127,7 @@ For programs that include explicit career-development modules.
 
 ### 4.4 Reflective self-assessment
 
-> "Using the four-pillar rubric in [`OBJECTIVES.md`](../OBJECTIVES.md) and the [`growth-self-check`](../plugins/swe-assistant/skills/growth-self-check/SKILL.md) skill as a frame, write a 1,500-word self-assessment of where you currently sit across the four pillars, with specific examples from the past semester's work. Identify one concrete move you will make this semester to strengthen your weakest pillar."
+> "Using the four-pillar rubric in [`OBJECTIVES.md`](OBJECTIVES.md) and the [`growth-self-check`](../plugins/swe-assistant/skills/growth-self-check/SKILL.md) skill as a frame, write a 1,500-word self-assessment of where you currently sit across the four pillars, with specific examples from the past semester's work. Identify one concrete move you will make this semester to strengthen your weakest pillar."
 
 ### 4.5 Build a new skill
 
@@ -193,4 +193,4 @@ The project is most useful to the field when educators engage with it critically
 
 ---
 
-*See also:* [`METHODOLOGY.md`](./METHODOLOGY.md) for the construction method; [`THEORETICAL-FOUNDATIONS.md`](./THEORETICAL-FOUNDATIONS.md) for the literature this is grounded in; [`LIMITATIONS.md`](./LIMITATIONS.md) for the honest scope of what is and is not claimed; [`OBJECTIVES.md`](../OBJECTIVES.md) for the four-pillar rubric; [`JOURNEY.md`](../JOURNEY.md) for the five-stage career map; [`READING-LIST.md`](../READING-LIST.md) for the source-material tracker.
+*See also:* [`METHODOLOGY.md`](./METHODOLOGY.md) for the construction method; [`THEORETICAL-FOUNDATIONS.md`](./THEORETICAL-FOUNDATIONS.md) for the literature this is grounded in; [`LIMITATIONS.md`](./LIMITATIONS.md) for the honest scope of what is and is not claimed; [`OBJECTIVES.md`](OBJECTIVES.md) for the four-pillar rubric; [`JOURNEY.md`](JOURNEY.md) for the five-stage career map; [`READING-LIST.md`](../research/READING-LIST.md) for the source-material tracker.

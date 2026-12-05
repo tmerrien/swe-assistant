@@ -106,7 +106,7 @@ Before drafting, be explicit about two things:
 
 **On learning to write:** write clearly, then **reread from your target audience's perspective**. It does not matter whether *you* find it clear — it matters whether *they* do. Be concise. And read what others have written, deliberately: ask how you would edit it, what's extra, what's missing. Editing other people's documents is the fastest way to improve your own.
 
-Technical writing is a learnable skill with a small canon worth knowing: Strunk & White's *The Elements of Style* and Zinsser's *On Writing Well* for prose generally, and Paul Graham's short essays *"How to Write Usefully"* (http://paulgraham.com/useful.html) and *"Write Like You Talk"* (http://paulgraham.com/talk.html) — the latter being an unusually good corrective for engineers whose documents come out stiff. Full entries in [`READING-LIST.md`](../../../../READING-LIST.md).
+Technical writing is a learnable skill with a small canon worth knowing: Strunk & White's *The Elements of Style* and Zinsser's *On Writing Well* for prose generally, and Paul Graham's short essays *"How to Write Usefully"* (http://paulgraham.com/useful.html) and *"Write Like You Talk"* (http://paulgraham.com/talk.html) — the latter being an unusually good corrective for engineers whose documents come out stiff. Full entries in [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 ## The standard structure
 

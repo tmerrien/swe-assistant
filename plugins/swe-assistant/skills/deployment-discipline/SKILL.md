@@ -184,7 +184,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - ***Continuous Delivery*** — Jez Humble & David Farley (Addison-Wesley, 2010). Foundational text on automated deployment pipelines — the discipline this skill's Step 3 is a distillation of.
 - ***Release It!*** — Michael T. Nygard (Pragmatic Bookshelf, 2nd ed. 2018). Stability patterns and capacity thinking for deployed systems; the second edition has extensive material on cloud-native deploy topologies.

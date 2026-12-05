@@ -15,7 +15,7 @@ description: Use when the user is making a structural decision about code and wo
 
 **Domain-driven design** is Eric Evans, *Domain-Driven Design* (Addison-Wesley, 2003); the practical treatment is Vaughn Vernon's *Implementing Domain-Driven Design* (2013). **Muntzing** is named after Earl "Madman" Muntz, a mid-century television manufacturer who reportedly removed components from a working circuit one at a time until it stopped working, then replaced the last one.
 
-The organisational-inertia material draws on **Melvin Conway**, *How Do Committees Invent?* (Datamation, April 1968), with empirical support from **Nagappan, Murphy & Basili**, *The Influence of Organizational Structure on Software Quality* (ICSE 2008) and **MacCormack, Rusnak & Baldwin**, *Exploring the Duality Between Product and Organizational Architectures* (*Research Policy* 41(8), 2012). The limits are real and recorded in [`notes/conways-law.md`](../../../../notes/conways-law.md): mirroring is prevalent within firms but **not universal**, and does not hold for open collaborative projects (Colfer & Baldwin, *Industrial and Corporate Change*, 2016).
+The organisational-inertia material draws on **Melvin Conway**, *How Do Committees Invent?* (Datamation, April 1968), with empirical support from **Nagappan, Murphy & Basili**, *The Influence of Organizational Structure on Software Quality* (ICSE 2008) and **MacCormack, Rusnak & Baldwin**, *Exploring the Duality Between Product and Organizational Architectures* (*Research Policy* 41(8), 2012). The limits are real and recorded in [`notes/conways-law.md`](../../../../research/notes/conways-law.md): mirroring is prevalent within firms but **not universal**, and does not hold for open collaborative projects (Colfer & Baldwin, *Industrial and Corporate Change*, 2016).
 
 ## Pillars this skill strengthens
 
@@ -258,7 +258,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references — see [`READING-LIST.md`](../../../../READING-LIST.md) for tracked entries.
+Surfaced as references — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for tracked entries.
 
 - ***A Philosophy of Software Design*** — John Ousterhout (2018). Source of the complexity definition and the dependency/obscurity split. Short, opinionated, and the most direct treatment of this material available.
 - ***Building Evolutionary Architectures*** — Neal Ford, Rebecca Parsons, Patrick Kua (O'Reilly, 2017). Architecture designed for continuous change, including fitness functions for guarding structural properties over time.

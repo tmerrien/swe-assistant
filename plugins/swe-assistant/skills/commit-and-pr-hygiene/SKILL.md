@@ -7,7 +7,7 @@ description: Use when the user is writing a commit message, preparing a pull req
 
 ## Source
 
-*The Missing Readme*, Chapter 3, "Working with Existing Code" (Section: Use version control system best practices). The seven commit-message rules come from **Chris Beams, "How to Write a Git Commit Message"**: https://chris.beams.io/posts/git-commit/. See [`READING-LIST.md`](../../../../READING-LIST.md).
+*The Missing Readme*, Chapter 3, "Working with Existing Code" (Section: Use version control system best practices). The seven commit-message rules come from **Chris Beams, "How to Write a Git Commit Message"**: https://chris.beams.io/posts/git-commit/. See [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 ## Pillars this skill strengthens
 
@@ -169,6 +169,6 @@ If they're submitting for review, remind them to route to [`code-review`](../cod
 
 ## Further reading
 
-Surfaced as a primary reference but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for the full entry.
+Surfaced as a primary reference but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for the full entry.
 
 - *How to Write a Git Commit Message* — Chris Beams (https://chris.beams.io/posts/git-commit/). The canonical short essay on the seven rules. Worth reading in full once; it's brief and well-argued.

@@ -44,7 +44,7 @@ by Chris Riccomini and Dmitriy Ryaboy (No Starch Press, 2021); Martin
 Fowler's *Technical Debt Quadrant*; Michael Feathers' *Working Effectively
 with Legacy Code* (Prentice Hall, 2004); Chris Beams' "How to Write a Git
 Commit Message"; and others credited inline in each skill's `## Source`
-section and in [`READING-LIST.md`](./READING-LIST.md).
+section and in [`research/READING-LIST.md`](./research/READING-LIST.md).
 
 The copyright in those underlying works belongs to their respective authors
 and publishers. **This CC BY 4.0 license applies only to the original

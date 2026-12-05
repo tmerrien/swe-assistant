@@ -7,7 +7,7 @@ description: Use when the user is in the Ramp-Up stage of joining a new team —
 
 ## Source
 
-*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Ramp-Up** stage (the book calls this "Ramp-Up River"). See [`JOURNEY.md`](../../../../JOURNEY.md) for the full stage map.
+*The Missing Readme*, Chapter 1, "The Journey Ahead" — the **Ramp-Up** stage (the book calls this "Ramp-Up River"). See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the full stage map.
 
 ## Pillars this skill strengthens
 

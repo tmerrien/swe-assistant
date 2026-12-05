@@ -9,7 +9,7 @@ description: Use when the user is writing or revising the words inside a product
 
 Pereyra, *Universal Principles of UX* (Rockport) — principle 6 (*Words matter*).
 
-The **read-aloud test** arrives here by an unusually strong route: Paul Graham derives it for essays in *Write Like You Talk* (http://paulgraham.com/talk.html), and Pereyra derives it independently for interface copy. Two sources, different surfaces, identical diagnostic. Graham is already cited in [`design-doc`](../design-doc/SKILL.md) and listed in [`READING-LIST.md`](../../../../READING-LIST.md).
+The **read-aloud test** arrives here by an unusually strong route: Paul Graham derives it for essays in *Write Like You Talk* (http://paulgraham.com/talk.html), and Pereyra derives it independently for interface copy. Two sources, different surfaces, identical diagnostic. Graham is already cited in [`design-doc`](../design-doc/SKILL.md) and listed in [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 Plain-language practice converges with **W3C COGA**, *Making Content Usable for People with Cognitive and Learning Disabilities* — noted because it means this work serves accessibility and clarity at once, which is a useful argument when justifying the time.
 

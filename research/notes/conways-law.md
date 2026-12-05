@@ -44,18 +44,18 @@ Review of **142 empirical studies**, split into industry, firm, and open collabo
 
 Restructure teams to produce the architecture you want; central to *Team Topologies* (Skelton & Pais). Excluded from the folds for two reasons.
 
-**Audience.** It is a staff-plus or management decision. This repository serves early- to mid-career engineers, who are *subject to* a reorg rather than deciding one — see [`LIMITATIONS.md`](../docs/LIMITATIONS.md) Section 7a on where the career model stops.
+**Audience.** It is a staff-plus or management decision. This repository serves early- to mid-career engineers, who are *subject to* a reorg rather than deciding one — see [`LIMITATIONS.md`](../../docs/LIMITATIONS.md) Section 7a on where the career model stops.
 
 **And the honest version is a warning, not a technique.** Against an existing rigid architecture it is not an instant fix; breaking working groups costs morale and productivity; and without genuine buy-in people revert to established paths and **further solidify the architecture the maneuver was meant to change.** A failed attempt leaves the system more entrenched than before.
 
 ## Why this folded rather than becoming a skill
 
-[`METHODOLOGY.md`](../docs/METHODOLOGY.md) Design Principle 3.2: **trigger on situations, not topics.** Conway's Law is a topic — a lens that explains things, not a moment anyone is in. Strip out the reorg material as out-of-audience and what remains is diagnostic, and every situation it clarifies already has a skill:
+[`METHODOLOGY.md`](../../docs/METHODOLOGY.md) Design Principle 3.2: **trigger on situations, not topics.** Conway's Law is a topic — a lens that explains things, not a moment anyone is in. Strip out the reorg material as out-of-audience and what remains is diagnostic, and every situation it clarifies already has a skill:
 
 | Fold | Where | What it adds |
 |---|---|---|
-| [`managing-complexity`](../plugins/swe-assistant/skills/managing-complexity/SKILL.md) | Step 4, plus the transfers callout | **Organisational inertia** — a boundary that doesn't match the communication structure regenerates after you move it. Diagnostic: *can this boundary move, or would the org rebuild it?* |
-| [`software-entropy`](../plugins/swe-assistant/skills/software-entropy/SKILL.md) | New callout after the four drivers | A **fifth answer that isn't decay**. The other four are degradation; mirroring is present at birth. Another non-blame explanation, which is that skill's whole job. |
-| [`evolvable-apis`](../plugins/swe-assistant/skills/evolvable-apis/SKILL.md) | The *internal, other teams* consumer class | Cross-team APIs are **negotiated treaties**, and the negotiation shows in the surface. |
+| [`managing-complexity`](../../plugins/swe-assistant/skills/managing-complexity/SKILL.md) | Step 4, plus the transfers callout | **Organisational inertia** — a boundary that doesn't match the communication structure regenerates after you move it. Diagnostic: *can this boundary move, or would the org rebuild it?* |
+| [`software-entropy`](../../plugins/swe-assistant/skills/software-entropy/SKILL.md) | New callout after the four drivers | A **fifth answer that isn't decay**. The other four are degradation; mirroring is present at birth. Another non-blame explanation, which is that skill's whole job. |
+| [`evolvable-apis`](../../plugins/swe-assistant/skills/evolvable-apis/SKILL.md) | The *internal, other teams* consumer class | Cross-team APIs are **negotiated treaties**, and the negotiation shows in the surface. |
 
 **Open question.** Colfer & Baldwin's finding that mirroring fails for open collaborative projects is not folded anywhere, because no current skill is about contributing to or running open source. If that ever becomes a topic here, it is the first thing to check — the repository's implicit model of team-shaped software may not transfer.

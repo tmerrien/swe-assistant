@@ -5,7 +5,7 @@ This is a maintainer tool, not part of the plugin. It reads the event log the
 two hooks write (`~/.claude/swe-assistant/events*.jsonl`, one file per machine) and reports where the
 router's suggestion and Claude's actual skill choice disagreed.
 
-It does NOT write MISFIRE-LOG.md. The log's value is the diagnosis — "the
+It does NOT write research/MISFIRE-LOG.md. The log's value is the diagnosis — "the
 alternation ends in `design\\s+doc` followed by `\\b`, so the boundary falls
 between `c` and `u`" — and no amount of event capture produces that. What this
 replaces is the part that depended on remembering: noticing the misfire at all.
@@ -221,8 +221,34 @@ def report(events: list) -> int:
     print(f"{len(windows)} routing decisions, {sum(used.values())} skill invocations, "
           f"{len(roster)} skills in roster\n")
 
-    print("UNDER-FIRE candidates — invoked without the router naming it")
-    print("(the highest-signal category: these were previously invisible)")
+    # The stage-1 gate metric (0.3.0): how often a swe-assistant skill gets used
+    # per prompt, month by month, and whether sessions received the protocol.
+    # Compare months before and after 0.3.0 reached the machine.
+    months = defaultdict(lambda: {"prompts": 0, "ours": 0, "sessions": set(), "protocol": set()})
+    for ev in events:
+        m = months[(ev.get("ts") or "")[:7]]
+        sid = ev.get("session_id")
+        if ev.get("event") == "route":
+            m["prompts"] += 1
+            m["sessions"].add(sid)
+        elif ev.get("event") in ("session_start", "protocol_refresh"):
+            m["protocol"].add(sid)
+        elif (ev.get("event") == "invoke" and not ev.get("agent_id")
+              and (ev.get("skill") or "").split(":")[-1] in roster):
+            m["ours"] += 1
+    print("USAGE BY MONTH — swe-assistant invocations per 100 prompts")
+    print("  month     prompts  invoked  per-100  sessions  with-protocol")
+    for k in sorted(months):
+        m = months[k]
+        if not k or not m["prompts"]:
+            continue
+        rate = 100 * m["ours"] / m["prompts"]
+        print(f"  {k}  {m['prompts']:7d}  {m['ours']:7d}  {rate:7.2f}  {len(m['sessions']):8d}"
+              f"  {len(m['protocol'] & m['sessions']):13d}")
+    print()
+
+    print("INVOKED WITHOUT A KEYWORD MATCH — the keyword matcher missed these")
+    print("(since 0.3.0 the matcher runs in shadow mode; this shows what it would have missed)")
     if under:
         for skill, n in under.most_common(15):
             total = used[skill]
@@ -232,9 +258,8 @@ def report(events: list) -> int:
     else:
         print("  none")
 
-    print("\nOVER-FIRE candidates — suggested, but no skill of ours was used")
-    print("(noisy by design: most prompts legitimately need no skill. Look for")
-    print(" a name that dominates this list while rarely appearing above.)")
+    print("\nKEYWORD MATCHES NOT FOLLOWED — matched, but no skill of ours was used")
+    print("(before 0.3.0 these were injected suggestions; since, shadow matches only)")
     if over:
         for skill, n in over.most_common(15):
             print(f"  {n:4d}  {skill}  (actually used {used[skill]}x)")
@@ -247,7 +272,7 @@ def report(events: list) -> int:
     print("  " + (", ".join(never) if never else "none"))
 
     print("\nNext: read docs/METHODOLOGY.md §6, diagnose the ones that look real,")
-    print("and write them up in MISFIRE-LOG.md. This tool finds candidates; it")
+    print("and write them up in research/MISFIRE-LOG.md. This tool finds candidates; it")
     print("does not diagnose them.")
     return 0
 

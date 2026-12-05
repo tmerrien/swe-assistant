@@ -7,7 +7,7 @@ description: Use when the user is about to modify existing code that is unfamili
 
 ## Source
 
-*The Missing Readme*, Chapter 3, "Working with Existing Code." The five-step algorithm and dependency-breaking techniques come from **Michael Feathers, *Working Effectively with Legacy Code*** (Prentice Hall, 2004) — the canonical text on this topic. See [`READING-LIST.md`](../../../../READING-LIST.md) for the full reference.
+*The Missing Readme*, Chapter 3, "Working with Existing Code." The five-step algorithm and dependency-breaking techniques come from **Michael Feathers, *Working Effectively with Legacy Code*** (Prentice Hall, 2004) — the canonical text on this topic. See [`READING-LIST.md`](../../../../research/READING-LIST.md) for the full reference.
 
 ## Pillars this skill strengthens
 
@@ -191,7 +191,7 @@ Confirm the plan. Remind them to run tests after every IDE refactor, and to come
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - *Working Effectively with Legacy Code* — Michael C. Feathers. The original source for the algorithm and dependency-breaking techniques. Worth reading cover-to-cover; the depth far exceeds what this skill captures.
 - *Refactoring: Improving the Design of Existing Code* — Martin Fowler. The canonical refactoring catalog and the "code smells" vocabulary. Pairs with Feathers: Fowler tells you *what* to refactor, Feathers tells you *how to do it safely without tests*.

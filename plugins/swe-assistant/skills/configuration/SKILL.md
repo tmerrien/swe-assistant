@@ -237,6 +237,6 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as a primary reference but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md).
+Surfaced as a primary reference but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 - **The 12-Factor App** (https://12factor.net) — the canonical practitioner methodology for cloud-native services. Factor III (Config) specifically addresses configuration; the other 11 factors are also worth reading.

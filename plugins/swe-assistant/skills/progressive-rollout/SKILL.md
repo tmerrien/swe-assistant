@@ -9,7 +9,7 @@ description: Use when the user has deployed new code and must now decide how to 
 
 *The Missing Readme* (Riccomini & Ryaboy, No Starch Press 2021), **Chapter 8, "Delivering Software"** — the **Rollout** section. The five moves that structure this skill — monitor against pre-declared expectations, ramp with feature flags, protect with circuit breakers, parallel version ramps (canary / blue-green), and dark-mode launches — come from the book. The "hold the champagne" phrasing, the caution against A/B testing with plain feature flags, and the specific naming of Istio/Gloo/Diffy for traffic shadowing are also from the book.
 
-The framing of SLIs (service level indicators) as the health metrics to watch is widely-attested industry practice, canonically documented in *Site Reliability Engineering* (Beyer et al., Google/O'Reilly 2016; free online at https://sre.google/sre-book/), which is surfaced in this repository's [`READING-LIST.md`](../../../../READING-LIST.md).
+The framing of SLIs (service level indicators) as the health metrics to watch is widely-attested industry practice, canonically documented in *Site Reliability Engineering* (Beyer et al., Google/O'Reilly 2016; free online at https://sre.google/sre-book/), which is surfaced in this repository's [`READING-LIST.md`](../../../../research/READING-LIST.md).
 
 Two related skills already exist and are cross-linked below rather than duplicated: [`operator-playbook`](../operator-playbook/SKILL.md) gives the higher-level Operator-stage framing (this skill provides the rollout depth it points to), and [`metrics`](../metrics/SKILL.md) / [`logging`](../logging/SKILL.md) / [`tracing`](../tracing/SKILL.md) cover the observability instruments that make rollouts monitorable in the first place.
 
@@ -186,7 +186,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - ***Continuous Delivery*** — Jez Humble & David Farley (Addison-Wesley, 2010). The deployment-pipeline discipline that continues into rollout. Chapter on canary/blue-green patterns is foundational.
 - ***Release It!*** — Michael T. Nygard (Pragmatic Bookshelf, 2nd ed. 2018). Stability patterns; the canonical modern treatment of the circuit-breaker pattern used in Step 5 above.

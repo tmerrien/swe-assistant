@@ -223,6 +223,6 @@ One or two sentences. Confirm the practice, and offer to come back to do a [`gro
 
 ## Further reading
 
-Surfaced as a reference but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for the full entry.
+Surfaced as a reference but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for the full entry.
 
 - *Presence: Bringing Your Boldest Self to Your Biggest Challenges* — Amy Cuddy. The embodied side of impostor syndrome — posture, physical state, pre-game rituals. (Read critically: some of the power-pose research has had replication issues; the broader thesis about embodied self-trust still has support.)

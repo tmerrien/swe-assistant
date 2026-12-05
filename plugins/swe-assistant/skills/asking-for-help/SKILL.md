@@ -268,6 +268,6 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as a reference but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for the full entry.
+Surfaced as a reference but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for the full entry.
 
 - *All You Have to Do is Ask* — Wayne Baker. An entire book on the practice of asking. Likely to deepen this skill substantially, especially on the social and cultural sides of asking well.

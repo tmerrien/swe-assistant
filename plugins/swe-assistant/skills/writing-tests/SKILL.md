@@ -132,7 +132,7 @@ Follow the [Output Protocol](../../../../docs/METHODOLOGY.md#10-output-protocol)
 
 ## Further reading
 
-Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../READING-LIST.md) for full entries.
+Surfaced as references but not yet folded in — see [`READING-LIST.md`](../../../../research/READING-LIST.md) for full entries.
 
 - *Test-Driven Development: By Example* — Kent Beck (Addison-Wesley, 2002). The canonical TDD text; intended to be worked through, not just read.
 - *Unit Testing: Principles, Practices, and Patterns* — Vladimir Khorikov (Manning, 2020). Modern, opinionated; rigorous on the difference between testing behavior and testing implementation, and on the *"mock everything"* anti-pattern.

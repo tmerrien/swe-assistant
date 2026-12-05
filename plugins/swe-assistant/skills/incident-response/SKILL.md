@@ -11,7 +11,7 @@ description: Use when the user is in the middle of — or has just been paged fo
 
 The flow is reinforced by, and largely agrees with, common SRE practice — see the *Where this comes from* section below for the full citation list.
 
-For the day-to-day of holding the pager when nothing is broken — support queues, priority ladders, handoffs, sustainability — see [`on-call-shift`](../on-call-shift/SKILL.md), which folds the rest of the same chapter. See [`JOURNEY.md`](../../../../JOURNEY.md) for the stage map and [`operator-playbook`](../operator-playbook/SKILL.md) for the broader Operator-stage context.
+For the day-to-day of holding the pager when nothing is broken — support queues, priority ladders, handoffs, sustainability — see [`on-call-shift`](../on-call-shift/SKILL.md), which folds the rest of the same chapter. See [`JOURNEY.md`](../../../../docs/JOURNEY.md) for the stage map and [`operator-playbook`](../operator-playbook/SKILL.md) for the broader Operator-stage context.
 
 ## Pillars this skill strengthens
 
