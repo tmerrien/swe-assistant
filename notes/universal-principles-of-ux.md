@@ -988,7 +988,7 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 **Engineering transfer.** For an engineer, "know the purpose" is the problem statement that [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) already puts first, so nothing to add there. What's missing is measurement. [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) covers operational metrics (counters, histograms, SLOs) and says nothing about whether users accomplished what they came for. A latency SLO can be green while the task fails.
 
-**Verdict:** `fold`, **held**, pending the skill-routing research now under way. Candidate: [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) gains a short callout, *operational health is not task success*: name the user's task, measure completion, time, and abandonment for it, and don't read low time-on-site as failure in a tool. HEART's Goals → Signals → Metrics is the procedure. Held because the routing outcome may change how skills and their scope are drawn.
+**Verdict:** `fold`, **done at the section boundary** (held during the routing research, then applied). [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) gains a short callout, *operational health is not task success*: name the user's task, measure completion, time, and abandonment for it, and don't read low time-on-site as failure in a tool. HEART's Goals → Signals → Metrics is the procedure. Held because the routing outcome may change how skills and their scope are drawn.
 
 **Open question.** Is task-success instrumentation in scope for an engineering assistant, or is it product analytics that belongs to a PM? In small teams like the maintainer's, the engineer who builds the flow is usually the only one who could add the completion event, so it's probably in scope. Settle it with the fold.
 
@@ -1034,7 +1034,7 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 **This principle describes the swe-assistant router's own failure exactly.** The router's injected suggestion is a notification to the model: *consider skill X*. The December usage review measured it. It fired on **37% of prompts**, and the suggested skill was used **1.5%** of the time. It was matching on **topic** ("artifact", "dashboard", "UI"), not on **what the user was trying to achieve**. By this chapter's account, the 98.5% that were ignored also taught everyone to ignore the 1.5%. The value test (helpful to this user, at this moment, given their goal) is the design criterion the routing research should be judged against, and acted-on rate is the metric to judge it by. Passed to that work.
 
-**Verdict:** `fold`, **held**, as a batch with 31/33's open item. Candidate: a short callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md), *when to interrupt a user*: the value test, the three levels, breakpoint timing, the revocable channel, acted-on rate as the health metric, and a notification service with categories rather than scattered sends. The cluster now has three supporting entries, so the fold is justified; held only on the routing outcome.
+**Verdict:** `fold`, **done at the section boundary**: a callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md), *when to interrupt a user*: the value test, the three levels, breakpoint timing, the revocable channel, acted-on rate as the health metric, and a notification service with categories rather than scattered sends. The cluster now has three supporting entries, so the fold is justified; held only on the routing outcome.
 
 **Open question.** None new. The routing question this raises is already being researched.
 
@@ -1064,7 +1064,7 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 - *Clear labels*: principle 28's user-words rule, already in [`interface-copy`](../plugins/swe-assistant/skills/interface-copy/SKILL.md).
 - Validation messages: [`input-validation`](../plugins/swe-assistant/skills/input-validation/SKILL.md) and `interface-copy`'s three jobs for errors.
 
-**Verdict:** `fold`, **held** with the batch. Candidate: [`evolvable-data`](../plugins/swe-assistant/skills/evolvable-data/SKILL.md) gains a short *before adding personal data* check: name the purpose, whether the purpose needs it, the retention end, the deletion path, and the redaction point. Link it to the jurisdiction note in `design-ethics` rather than restating the law. This is the first entry in the book to expose a genuine **gap** rather than a refinement: nothing in the 50 skills says *don't collect it*.
+**Verdict:** `fold`, **done at the section boundary**. [`evolvable-data`](../plugins/swe-assistant/skills/evolvable-data/SKILL.md) gains a short *before adding personal data* check: name the purpose, whether the purpose needs it, the retention end, the deletion path, and the redaction point. Link it to the jurisdiction note in `design-ethics` rather than restating the law. This is the first entry in the book to expose a genuine **gap** rather than a refinement: nothing in the 50 skills says *don't collect it*.
 
 **Open question.** Is data minimisation better placed in `evolvable-data` (where columns get added) or in [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) (where features get scoped)? The decision to collect is made at scoping and implemented at the schema, so probably both: a question at scoping, a check at the schema. Settle it with the consolidation the routing research proposes, since that may merge these skills anyway.
 
@@ -1082,7 +1082,7 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 **The engineering form is a known planning method: fixed time, variable scope.** Basecamp's *Shape Up* (Singer, 2019) calls the time budget the **appetite**. Decide how much time a problem is *worth* before designing, then shape a solution that fits it. That is a stronger version of "little time, little design", because the constraint is **chosen up front**, not discovered at the deadline. It also sets the order. Time is fixed first; scope flexes to fit it. Quality isn't on the list of things that flex. [`agile-planning`](../plugins/swe-assistant/skills/agile-planning/SKILL.md) has time-boxed spikes but no appetite-first framing for feature work.
 
-**Verdict:** `fold`, **held** until stage 2 of the routing plan settles skill consolidation. Candidate: a short *appetite before design* paragraph in [`agile-planning`](../plugins/swe-assistant/skills/agile-planning/SKILL.md) or [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md). It would cover: set the time budget first; flex scope, never the states; and record "minimal for time" as a revisitable decision, not a settled one.
+**Verdict:** `fold`, **done at the section boundary**: an *appetite before design* paragraph in [`agile-planning`](../plugins/swe-assistant/skills/agile-planning/SKILL.md) Step 5. It would cover: set the time budget first; flex scope, never the states; and record "minimal for time" as a revisitable decision, not a settled one.
 
 **Open question.** Is "cut breadth, not depth" checkable? A definition of done that lists the required states (error, empty, loading, keyboard and screen reader, slow network) would make it so, and stop time pressure from silently removing them. Does that belong in a skill, or is it team-specific enough to stay out?
 
@@ -1120,5 +1120,41 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 **Open question.** The heuristic map shows the book's first 37 principles have rebuilt Nielsen's list almost in full. Is that worth saying in the eventual write-up of this book, *a hundred principles, of which ten carry most of the usability content*? Or is it unfair to a book whose other principles (ethics, inclusion, attention) are outside Nielsen's scope? Probably the latter, but worth checking at the end.
 
 ---
+
+## Empathize — what the section produced
+
+*Written at the section boundary, per the build rule. The Empathize section ran principles 18–37.*
+
+**No new skills.** This was deliberate. The December usage review found 24 of 50 skills never invoked, and stage 2 of the routing plan aims to consolidate toward 10–12 situational skills. Adding skills now would work against that. Two candidates are recorded for stage 2 to place:
+
+| Candidate | From | Why it's a real gap |
+|---|---|---|
+| Authentication and account lifecycle | 20 | Account friction is real, but the fix is a better mechanism (passkeys, trusted-contact recovery), not weaker rules; no skill covers authentication at all |
+| Data minimisation | 35 | The only principle in the section to expose something **no skill said at all**: *don't collect it* |
+
+**Folds completed during the reading:** `input-validation` (19), `interface-tradeoffs` (21, 24, 28, 29), `first-run-experience` (22, 23), `interface-decisions` (25), `technical-design-process` (26), `interface-copy` (28), `design-ethics` (30), `operator-playbook` (31).
+
+**Folds completed at the boundary** (held during the routing research):
+
+- `metrics`: *Operational health is not task success* (32)
+- `interface-tradeoffs`: *When to interrupt a user* (31, 33, 34)
+- `evolvable-data`: *Before adding personal data* (35)
+- `agile-planning` Step 5: *appetite before design*, cut breadth not depth (36)
+
+**One correction:** `asking-for-help`'s interruption figure (33). "15–25 minutes to re-enter flow" was a misreading of Mark et al.'s *time until resumed*.
+
+**Three judgments worth recording.**
+
+**The section's strongest thread was capability, not demographics.** Principles 18–21 and 26–27 kept replacing a demographic proxy (age, device, ability label) with the capability that actually matters (vision, dexterity, attention, connectivity, literacy, where expertise was formed). The open question at 26 still stands: these may be one list of axes with three causes (permanent, temporary, situational). If stage 2 ever builds an inclusion skill, that list is its spine.
+
+**The book's citations needed checking more often than in Consider.** Hong & Page (25) is a computational model, McKinsey (25) didn't replicate, choice overload (24) is contested, Nozaki & Koyasu (30) is narrow, the HBR figure (33) couldn't be traced, and the Mark figure (33) is widely misread. In every case the *design point* survived on better evidence. The rule from principle 5 (check before logging) earned its keep here.
+
+**The section described the plugin's own failure before the data did.** Principles 31, 33 and 34 (passive attention, interrupt only when necessary, make notifications valuable) are a precise account of why the keyword router failed: 37% fire rate, 1.5% followed, matched on topic rather than goal. The value test from 34 became the design criterion for its replacement, the session-start protocol shipped in 0.3.0.
+
+**Outstanding from this section:** none blocking. Open questions carried forward: retention after absence as a fourth learnability measure (22); option accretion as a driver of `software-entropy` (24); the team-assumptions mirror (25); a checkable definition of done for required states (36).
+
+---
+
+## Define
 
 <!-- Next entry goes here. Keep the four-part shape. -->

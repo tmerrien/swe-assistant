@@ -13,6 +13,8 @@ description: Use when the user is changing how data is stored or shaped — alte
 
 The deploy-time half of this material — two-phase migrations during a rolling deploy — is covered from the deployment angle in [`deployment-discipline`](../deployment-discipline/SKILL.md) and cross-linked rather than duplicated.
 
+The *Before adding personal data* callout is from Pereyra, *Universal Principles of UX* (Rockport), principle 35, with the data-minimisation principles of PIPEDA and the GDPR.
+
 ## Pillars this skill strengthens
 
 - **Primary:** Technical Knowledge, Execution
@@ -163,6 +165,18 @@ Notes that matter:
 The pattern generalizes: adding a required field, splitting a table, changing a type, moving to a new store. **Expand, migrate, verify, contract** — with the irreversible step last and latest.
 
 ---
+
+## Callout — Before adding personal data
+
+The cheapest migration is the column you never add. Before a schema change that stores something about a person, answer five questions:
+
+1. **Purpose:** what specific feature uses it, now, not "one day"?
+2. **Need:** does that purpose actually require it, or something less identifying (an age band instead of a birth date, a region instead of an address)?
+3. **Retention:** when does it stop being needed, and what deletes it then?
+4. **Deletion path:** how is it removed when the person asks, including from backups, exports and downstream copies?
+5. **Redaction:** where must it never appear: logs, error trackers, analytics? See [`logging`](../logging/SKILL.md).
+
+This is good engineering and, in many jurisdictions, the law: Canada's PIPEDA principles of identifying purposes and limiting collection, the GDPR's data minimisation and storage limitation, and stricter rules again for health data. Locate the rules that apply to you the way [`design-ethics`](../design-ethics/SKILL.md) describes. Every personal field is a long tail of work (validation, access-request exports, deletion, retention jobs, breach scope), and data you never collect can't leak. (Pereyra, *Universal Principles of UX*, principle 35.)
 
 ## Callout — Migration safety checklist
 

@@ -7,7 +7,7 @@ description: Use when a user-experience or interface decision is genuinely conte
 
 ## Source
 
-Pereyra, *Universal Principles of UX* (Rockport) — principles 3, 4, 9, 11 (*Less is more*, after Mies van der Rohe), 12 (*Less is a bore*, after Robert Venturi, *Complexity and Contradiction in Architecture*, 1966), 13, and 14, which the book presents as deliberate opposing pairs.
+Pereyra, *Universal Principles of UX* (Rockport) — principles 3, 4, 9, 11 (*Less is more*, after Mies van der Rohe), 12 (*Less is a bore*, after Robert Venturi, *Complexity and Contradiction in Architecture*, 1966), 13, and 14, which the book presents as deliberate opposing pairs. Folds from the Empathize section add principles 21, 24, 28, 29, and the 31/33/34 cluster behind *When to interrupt a user*.
 
 The skill's *shape* — hold both positions, supply the deciding condition, do not resolve — is [`METHODOLOGY.md`](../../../../docs/METHODOLOGY.md) **Design Principle 3.6**, *Preserve productive disagreement*, grounded in Perry's scheme of intellectual and ethical development (1970) at [`THEORETICAL-FOUNDATIONS.md`](../../../../docs/THEORETICAL-FOUNDATIONS.md) Section 4.2. That principle originated with this project's maintainer, from the observation that principles 11 and 12 are more useful held together than separately.
 
@@ -137,6 +137,17 @@ So the honest statement is that **typicality is liked and distinctiveness is rem
 **For the surprising:** the best answer to a real need is sometimes not the one anyone described — pinch-to-zoom solved a need nobody had articulated as a request.
 
 **What decides it:** **does the unexpected solution serve a need you have actually observed?** A surprising solution to a real problem is innovation. A surprising solution to no problem is the thing [`managing-complexity`](../managing-complexity/SKILL.md) calls YAGNI, and it is bounded above by MAYA. The distinction is the *need*, not the novelty.
+
+## Callout — When to interrupt a user
+
+Not a two-sided tension, but a decision that comes up constantly: whether a notification, toast, modal or email should exist at all (Pereyra, principles 31, 33, 34).
+
+- **The value test:** is this helpful to *this* user, *now*, given what they are trying to do? Relevant to the topic isn't enough. "Shipment delayed" is relevant to everyone who ordered and valuable to the one who needs it by Friday. If it fails, don't send it.
+- **The lowest level that works:** *interrupt* (push, modal) only when they must act now; *queue* (badge, inbox, email) when they must act soon; *ambient* (a status they can see when they look) for everything else. Same levels as paging versus ticket versus dashboard in [`operator-playbook`](../operator-playbook/SKILL.md).
+- **Timing:** a justified but non-urgent interruption goes at a natural break (end of a task, between steps), not mid-task. Interrupted people keep their quality by working faster and pay in stress (Mark, Gudith & Klocke, CHI 2008).
+- **The channel is revocable.** Ignored notifications are the mild outcome. The severe one is the user switching notifications off or uninstalling, and then the critical ones never arrive either.
+- **Measure acted-on rate per category,** plus opt-outs. A category nobody acts on is training people to ignore the ones that matter.
+- **Build it as a system early:** one notification service with a category registry (level, preference, dedup/collapse, rate limit, quiet hours), not `send()` calls scattered through features.
 
 ## Callout — When the user has already picked a side
 
