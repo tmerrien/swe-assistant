@@ -969,4 +969,105 @@ Neither countermeasure helps against the other's cause. Clean boundaries do noth
 
 ---
 
+### 32 — Know the purpose
+
+**What it says.** It opens with Dieter Rams: products that fulfil a purpose are tools, not decoration or art, so their design should be neutral and restrained and leave room for the user. The author's point: people use a digital product with a goal in mind and want to reach it as quickly as possible. Whatever the product, users should be able to complete the task they came for quickly and easily.
+
+**The quote is from Rams's fifth principle, *good design is unobtrusive*, and Rams scoped it in his first clause.** It applies to "products fulfilling a purpose". The chapter's "regardless of the product" drops that qualifier, and the dropped part matters:
+
+- **Not every visit has a goal in mind.** Browsing, exploring, and reading to see what's there are a different mode. Information-foraging theory (Pirolli & Card) models people *following scent* rather than executing a known task. "As quickly as possible" is the wrong objective there; *find the next promising thing easily* is the right one.
+- **Some products aren't tools.** Games, art, and much of social media are used for the experience itself, so finishing faster isn't the point.
+
+The defensible version keeps Rams's condition: **when the user arrives with a task, the task is the purpose, and everything else is in its way.**
+
+**It also corrects principle 7's flagged source bias, from inside the book.** Principle 7 noted that Pereyra's examples skew to expressive consumer showcase work. Rams's *neutral and restrained* is the opposite stance, and it's the right default for the operational, internal, and care-delivery software this repository is mostly used for. That matches [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md)' existing decider for *familiar versus distinctive*: captive users in tools gain little from standing out.
+
+**The collision worth recording is with the metric.** "As quickly as possible" means that for a tool, **less time in the product is success.** Engagement metrics such as time on site, session length, and screens per visit read the same outcome as failure. That's the tension principles 30 and 31 kept running into, now with its cleanest statement: **choose the metric by the purpose.** For a tool, measure *task success*: completion rate, time to complete, error and abandonment rate. This is the *T* in Google's HEART framework (Rodden, Hutchinson & Fu, CHI 2010: Happiness, Engagement, Adoption, Retention, Task success), whose companion method, *Goals → Signals → Metrics*, is this principle as a measurement procedure. Start from the purpose, then decide what would show it's being met, then count that.
+
+**Speed is the default objective, not the only one.** For consequential tasks such as consent, committing to a shift, or anything hard to reverse, principle 14's friction wins: *quickly* gives way to *correctly*. Already held in `interface-tradeoffs`; noted so this entry isn't read as overriding it.
+
+**Engineering transfer.** For an engineer, "know the purpose" is the problem statement that [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) already puts first, so nothing to add there. What's missing is measurement. [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) covers operational metrics (counters, histograms, SLOs) and says nothing about whether users accomplished what they came for. A latency SLO can be green while the task fails.
+
+**Verdict:** `fold`, **held**, pending the skill-routing research now under way. Candidate: [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) gains a short callout, *operational health is not task success*: name the user's task, measure completion, time, and abandonment for it, and don't read low time-on-site as failure in a tool. HEART's Goals → Signals → Metrics is the procedure. Held because the routing outcome may change how skills and their scope are drawn.
+
+**Open question.** Is task-success instrumentation in scope for an engineering assistant, or is it product analytics that belongs to a PM? In small teams like the maintainer's, the engineer who builds the flow is usually the only one who could add the completion event, so it's probably in scope. Settle it with the fold.
+
+---
+
+### 33 — Interrupt only when necessary
+
+**What it says.** Citing Harvard Business Review, the chapter says we are interrupted every 6 to 12 minutes by something that doesn't need immediate attention. Gloria Mark (UC Irvine) found it takes an average of about twenty-five minutes to return to the original task after an interruption, and that people usually don't go straight back; they do other things first. The analogy is a waiter: diners dislike being interrupted mid-conversation, and they also dislike being ignored and having to flag someone down. A good waiter watches the table and can be summoned with a nod. Digital interruptions should work the same way: relevant, only when needed, delivered appropriately. If everything is important, nothing is, so first ask whether the information is worth interrupting someone for at all.
+
+**The Mark figure is real and widely misread, including in this repository.** Mark, Gonzalez & Harris (CHI 2005) shadowed managers, analysts and software developers. Of interrupted work resumed the same day (about 77%), the average delay was **25 min 26 s**, with more than two other activities in between. Externally interrupted work came back sooner (22 min 37 s) than **self-interrupted** work (29 min 1 s). What it measured is *time until the person picked the task back up*, not *time to regain concentration*. It's a chain of other tasks, not 25 minutes of recovery. [`asking-for-help`](../plugins/swe-assistant/skills/asking-for-help/SKILL.md) said *"15–25 minutes to fully re-enter flow"*, which is the common misreading. **Corrected on logging** (a factual fix, not a held fold).
+
+**The HBR "every 6 to 12 minutes" figure couldn't be traced to a primary source.** The nearest primary numbers are Mark's own: about **3 minutes** on any single event before switching, and roughly **10–12 minutes** within a broader working sphere. The book's figure is probably a paraphrase of those. Recorded as unverified; not carried into any skill.
+
+**The finding the chapter leaves out is the more useful one: interruption doesn't mainly cost quality, it costs stress, and it breeds self-interruption.**
+
+- Mark, Gudith & Klocke (CHI 2008), in a lab study, found people completed interrupted tasks **faster**, with no difference in quality. They compensate by speeding up, and pay for it in stress, frustration, time pressure and effort. So "the work still got done" is not evidence that interruptions are harmless.
+- In Mark's later fieldwork, **44% of interruptions were self-initiated**, many following an external one. A product that interrupts often doesn't just cost the moment; it trains the checking habit. That makes "if everything is important, nothing is" a claim about **habit**, not just signal-to-noise.
+
+**The waiter is principle 31's three levels, in a restaurant.** *Keeps an eye on the table* is the ambient level: state is visible without being pushed. *Summoned with a nod* is pull: the user initiates and gets an immediate response. *Arrives with the food* is the rare justified interrupt. The engineering form (page, ticket, dashboard) is already folded into [`operator-playbook`](../plugins/swe-assistant/skills/operator-playbook/SKILL.md). Principle 33 adds **timing**, which 31 didn't cover: when an interruption is justified but not urgent, deliver it at a natural break (end of a task, between steps), not in the middle. Interruptions at task boundaries cost less than mid-task ones, which is the HCI breakpoint literature.
+
+**The engineer's most frequent interruption isn't a notification. It's a colleague.** The DM "quick question", the review request pinged directly, the @here. `asking-for-help` already holds the right shape: don't interrupt, prefer multicast and async, batch questions. Mark's data adds two refinements. Externally triggered interruptions come back sooner than self-triggered ones. And the stress cost means a sharp interrupt can cost the other person even when they handle it well.
+
+**Verdict:** `context`, plus one **correction applied**. The design content is held by principle 31's fold and `asking-for-help`. The breakpoint-timing point is recorded here and is a candidate for the routing-held batch if a notification-design surface ever gets a skill.
+
+**Open question.** Notification batching (digests, scheduled summaries, "deliver at the next breakpoint") is now supported by three entries: 30's *bring the alternative*, 31's levels, and 33's timing and habit evidence. Is that enough for a short callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md) on *when to interrupt a user*? Decide with the held folds after the routing research.
+
+---
+
+### 34 — Make notifications valuable
+
+**What it says.** Notifications are needed and genuinely help, but only if they're useful. A valuable notification anticipates moments that might confuse the user, because it knows what they are trying to achieve, and it understands how urgent and important the message is. Before sending one, check whether the information really matters or rests on an assumption about the user's needs. So notifications must be designed early, not added as an afterthought. Less is more: send too many and people learn to ignore them, and then miss the ones that matter. The test is always: *is this actually helpful to this user at this exact moment?* If not, don't send it.
+
+**Third in a cluster: 31 (passive attention), 33 (interrupt only when necessary), 34 (make notifications valuable).** 31 supplied the levels (interrupt, queue, ambient), 33 the cost and timing evidence, and 34 the **value test**. Together they're one argument: an interruption is justified only by value to *this user, now*, delivered at the lowest level that still works, at a natural break.
+
+**Two things 34 adds that the other two don't.**
+
+- **Value depends on the user's goal, not the topic.** "Knows what the user is trying to achieve" is a higher bar than "the event is relevant to them". A shipment-delayed notification is relevant to everyone who ordered. It's *valuable* to the person who needs it by Friday. This is the same gap as keyword versus intent, below.
+- **Design it early, because notifications are a system, not a message.** An event taxonomy (what can happen), a level per category (31's three), per-category user preferences, deduplication and collapsing ("3 new comments", not three pushes), rate limits, quiet hours, and a delivery-time rule (33's breakpoints). Retrofitting these after every feature has wired its own `send()` call is the expensive version. **The engineering form of "not an afterthought" is one notification service with a category registry, rather than direct calls scattered through the codebase.** Same shape as alert routing being defined with the service, already in [`operator-playbook`](../plugins/swe-assistant/skills/operator-playbook/SKILL.md).
+
+**The stakes the chapter understates: the channel can be taken away.** "Conditioned to ignore" is the mild outcome. The severe one is that the user revokes permission at the OS level, mutes the app, or uninstalls it, and then *every* future notification is lost, including the critical ones. A low-value notification spends a shared, revocable budget. That turns "less is more" from taste into risk management.
+
+**It also gives the measurement.** The health metric for notifications is **acted-on rate per category** (opened, or acted on, versus dismissed), plus opt-out and permission-revoke rates. A category that's almost never acted on is training users to ignore the ones that are.
+
+**This principle describes the swe-assistant router's own failure exactly.** The router's injected suggestion is a notification to the model: *consider skill X*. The December usage review measured it. It fired on **37% of prompts**, and the suggested skill was used **1.5%** of the time. It was matching on **topic** ("artifact", "dashboard", "UI"), not on **what the user was trying to achieve**. By this chapter's account, the 98.5% that were ignored also taught everyone to ignore the 1.5%. The value test (helpful to this user, at this moment, given their goal) is the design criterion the routing research should be judged against, and acted-on rate is the metric to judge it by. Passed to that work.
+
+**Verdict:** `fold`, **held**, as a batch with 31/33's open item. Candidate: a short callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md), *when to interrupt a user*: the value test, the three levels, breakpoint timing, the revocable channel, acted-on rate as the health metric, and a notification service with categories rather than scattered sends. The cluster now has three supporting entries, so the fold is justified; held only on the routing outcome.
+
+**Open question.** None new. The routing question this raises is already being researched.
+
+---
+
+### 35 — Minimize form input
+
+**What it says.** Filling in forms is annoying, and every added field lowers conversion; the more mandatory fields, the fewer people finish. Ask only for what you really need, because filling in a form is a favour the user does you. Clients should also ask whether they need the data at all. Often it's collected for a grand future feature, then sits unused, decaying or waiting to be stolen. When a form is needed, it should be: ordered logically, clearly labelled, with related information grouped, sensible defaults, keyboard and thumb input both considered, autocomplete wherever possible, and only what's needed. And make sure there's a plan for all that data.
+
+**The conversion claim is directionally right; count is a proxy.** What lowers completion is perceived **effort and risk**: a field the user has to look something up for, or one that feels intrusive (phone number, date of birth, income), costs far more than an easy one. Ten trivial fields can beat four hard ones. So the useful test isn't "how many fields" but **"which field would make someone stop?"** Recorded as a refinement, not a dispute.
+
+**The engineering transfer is the stronger half, and the repository has nothing on it: data minimisation.** The book frames unneeded data as a UX cost and a theft risk. In much of the world it is also a **legal obligation**:
+
+- Canada's **PIPEDA** fair information principles include *identifying purposes* (say why before you collect) and *limiting collection* (collect only what that purpose needs). *Limiting use, disclosure and retention* means keeping it only as long as the purpose requires.
+- The **GDPR** names the same two duties: *data minimisation* and *storage limitation* (Art. 5(1)(c) and (e)).
+- Health data raises the bar. HIPAA's *minimum necessary* standard and Ontario's PHIPA limit on collecting more than is reasonably necessary both apply directly to the maintainer's care-delivery work.
+
+"Let's make sure there's a plan for that data" is, in regulatory terms, *a documented purpose, limited to that purpose, with a retention end*. The "grand plan for a feature one day" is exactly the collection these principles disallow.
+
+**And every field is a long tail of engineering work, not one input.** A column, a migration, validation, an entry in access-request exports, a deletion path, a retention job, a place it must be redacted from logs, and breach scope if it leaks. **Data you never collect can't leak, needs no migration, and never appears in a subject-access request.** That's the engineer's argument to a client who wants "just one more field": it costs the user a moment and costs the system for years.
+
+**The form checklist has direct implementation forms worth carrying.**
+
+- *Autocomplete*: the HTML `autocomplete` attribute with the standard tokens (`email`, `postal-code`, `tel`, `one-time-code`, and so on) lets the browser and password managers fill fields, which is most of the saving.
+- *Thumb input*: the correct `type` and `inputmode` bring up the right mobile keyboard (numeric for codes, email keyboard for addresses). It's the cheapest mobile form fix there is.
+- *Defaults*: per principle 24, every default is a decision made for the user, owned under [`design-ethics`](../plugins/swe-assistant/skills/design-ethics/SKILL.md).
+- *Clear labels*: principle 28's user-words rule, already in [`interface-copy`](../plugins/swe-assistant/skills/interface-copy/SKILL.md).
+- Validation messages: [`input-validation`](../plugins/swe-assistant/skills/input-validation/SKILL.md) and `interface-copy`'s three jobs for errors.
+
+**Verdict:** `fold`, **held** with the batch. Candidate: [`evolvable-data`](../plugins/swe-assistant/skills/evolvable-data/SKILL.md) gains a short *before adding personal data* check: name the purpose, whether the purpose needs it, the retention end, the deletion path, and the redaction point. Link it to the jurisdiction note in `design-ethics` rather than restating the law. This is the first entry in the book to expose a genuine **gap** rather than a refinement: nothing in the 50 skills says *don't collect it*.
+
+**Open question.** Is data minimisation better placed in `evolvable-data` (where columns get added) or in [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) (where features get scoped)? The decision to collect is made at scoping and implemented at the schema, so probably both: a question at scoping, a check at the schema. Settle it with the consolidation the routing research proposes, since that may merge these skills anyway.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->

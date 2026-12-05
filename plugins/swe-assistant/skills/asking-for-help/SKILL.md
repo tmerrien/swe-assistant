@@ -184,7 +184,7 @@ If you want a structured scaffold for a complex ask, here's a fuller form — tr
 
 ### D. Don't interrupt
 
-Respect focus. Interruption is expensive — most engineers need 15–25 minutes to fully re-enter flow after being pulled out.
+Respect focus. Interruption is expensive. In Gloria Mark's field study of managers, analysts and developers, interrupted work was picked back up after about 25 minutes on average, usually after two or more other tasks in between (Mark, Gonzalez & Harris, CHI 2005). That is the delay before returning, not a measure of regaining concentration. A lab follow-up found interrupted people keep their quality by working faster, and pay in stress and frustration (Mark, Gudith & Klocke, CHI 2008). Handling your question well doesn't make it free for them.
 
 Universal signals to look for and respect:
 
