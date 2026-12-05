@@ -1088,4 +1088,37 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ---
 
+### 37 — Rules are meant to be broken
+
+**What it says.** High usability matters for sites and interfaces where people are trying to complete a task. But to encourage play or experimentation, something that deliberately breaks usability rules, even an intentionally anti-user-friendly design, can increase engagement. Before breaking things, know the norm. The chapter then lists Jakob Nielsen's ten usability heuristics.
+
+**Mostly held, from two directions.** The *condition* is principle 29's (break deliberately, never out of ignorance: Chesterton's fence, folded into [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md)). The *scope* is principle 32's (Rams's "products fulfilling a purpose"; play and art aren't tools). Principle 37 is where the book states that exception outright. The "increases engagement" evidence carries 29's caution unchanged: engagement is the product's metric, and the cited successes are survivors.
+
+**The distinction the chapter misses: make the *activity* hard, not the *interface*.** Games are the strongest example of deliberate difficulty, and good games are among the most *usable* software there is. Controls respond immediately, feedback is constant, state is always visible, and failure is cheap and reversible (respawn, retry). The challenge lives in the **task**, which is designed, tuned and fair. It doesn't live in the **controls**. An unresponsive button doesn't make a game better; a hard boss does. So for play and experimentation, the rule to break is usually *"make the task easy"*, not *"make the interface work"*. Truly anti-usable art sites exist and are legitimate as art. They are the narrow case, not the template for "encourage play".
+
+**Accessibility doesn't move just because the rules do.** Breaking usability for play tends to fall first on people who were already at the edge of being able to use it: no keyboard path, motion with no pause, meaning carried only by colour. Principle 18's floor, *who can't use this at all*, still applies to experimental work. The test is whether the experience is **difficult for everyone in the same way** (a designed challenge) or **impossible for some people** (an exclusion).
+
+**The ten heuristics, mapped to where this repository already holds each.** The list is worth recording once, because the book has now covered almost all of it piecemeal:
+
+| Nielsen heuristic | Held by |
+|---|---|
+| 1. Visibility of system status | Principle 13 (feedback quickly), 31 (ambient level) |
+| 2. Match between system and the real world | Principle 28: [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md), [`interface-copy`](../plugins/swe-assistant/skills/interface-copy/SKILL.md) |
+| 3. User control and freedom | Principles 14 and 27: undo over confirm; remove irreversibility |
+| 4. Consistency and standards | Principles 28 and 29: Jakob's law versus deliberate breaks |
+| 5. Error prevention | Principle 27: slips versus mistakes; [`operational-tools`](../plugins/swe-assistant/skills/operational-tools/SKILL.md) guardrails |
+| 6. Recognition rather than recall | **Not explicitly held.** Partly in 23 (a menu shows its shortcut) |
+| 7. Flexibility and efficiency of use | Principle 23: accelerators on one surface |
+| 8. Aesthetic and minimalist design | Principles 11, 12, 24, 36; [`rationing-attention`](../plugins/swe-assistant/skills/rationing-attention/SKILL.md) |
+| 9. Help users recognise, diagnose and recover from errors | [`interface-copy`](../plugins/swe-assistant/skills/interface-copy/SKILL.md), errors' three jobs |
+| 10. Help and documentation | [`first-run-experience`](../plugins/swe-assistant/skills/first-run-experience/SKILL.md) |
+
+**The one real gap is heuristic 6, recognition rather than recall.** Showing options beats making people remember them: recent items, visible commands, autocomplete, and not asking someone to retype what the system already knows. It has a direct engineering form that matters for operator tooling. A CLI that needs a memorised incantation is all recall; one with tab completion, `--help` that shows examples, and a "did you mean" is recognition. [`operational-tools`](../plugins/swe-assistant/skills/operational-tools/SKILL.md) already prefers self-describing APIs and CLIs, which is the same idea without the name.
+
+**Verdict:** `context`. No skill change. Covered by 29 and 32. The new material (activity versus interface difficulty, the accessibility floor in experimental work, and the heuristic map) is recorded here. Heuristic 6 is noted as the one gap, with `operational-tools` as its natural home if it's ever folded.
+
+**Open question.** The heuristic map shows the book's first 37 principles have rebuilt Nielsen's list almost in full. Is that worth saying in the eventual write-up of this book, *a hundred principles, of which ten carry most of the usability content*? Or is it unfair to a book whose other principles (ethics, inclusion, attention) are outside Nielsen's scope? Probably the latter, but worth checking at the end.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
