@@ -1,5 +1,15 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/scripts/swe-session-start.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/swe-session-start.py\" || python \"${CLAUDE_PLUGIN_ROOT}/scripts/swe-session-start.py\""
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [

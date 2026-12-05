@@ -21,7 +21,7 @@ The skill is the atomic unit of the methodology. Each skill addresses one recurr
 
 ## 2. The triggering mechanism
 
-Anthropic's plugin runtime performs semantic matching between the user's message and the `description` field of every installed skill. If a match is found, the runtime loads the skill body and follows its instructions.
+Claude Code loads a listing of every installed skill's name and `description` into context, and the model decides whether to invoke a skill with the Skill tool. There is no separate semantic matcher. *(Corrected in 0.3.0; earlier versions of this section said the runtime performs semantic matching.)* The listing has a budget of 1% of the model's context window; when it overflows, the descriptions of the least-invoked skills are dropped first. A plugin with many long descriptions therefore competes with itself, and a skill that goes unused can lose the description that would have got it used.
 
 This mechanism has two methodological consequences:
 

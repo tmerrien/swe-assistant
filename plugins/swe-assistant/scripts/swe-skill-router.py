@@ -166,7 +166,22 @@ def log_event(record: dict) -> None:
 # strip the block rather than skipping the prompt. `<artifact-view-context>`
 # is JSON plus a boilerplate paragraph containing "artifact", which matched
 # build-and-package on every prompt sent while an Artifact was open.
-STRIP_BLOCKS = re.compile(r"<artifact-view-context\b.*?</artifact-view-context>", re.S | re.I)
+# Text the app or shell injects into the prompt field. None of it is typed by
+# the user, so none of it may drive a match. The December 2026 review found
+# 13% of logged "prompts" were these blocks, and they produced most fires.
+STRIP_BLOCKS = re.compile(
+    r"<(artifact-view-context|comment-anchor-context|artifact-content-authored-by-others"
+    r"|agent-message|bash-input|bash-stdout|bash-stderr)\b[^>]*>.*?</\1>",
+    re.S | re.I,
+)
+
+# Shadow mode (0.3.0). The router still matches and logs, so the misfire loop
+# keeps its evidence, but it no longer injects suggestions. Measured over
+# Aug-Dec 2026: it fired on 37% of prompts and a suggested skill was used 1.5%
+# of the time, which trains the model to ignore it. Skill selection now rests
+# on the native listing plus the session-start protocol (swe-session-start.py).
+# Set SWE_ASSISTANT_ROUTER=suggest to restore injection for comparison.
+SHADOW = os.environ.get("SWE_ASSISTANT_ROUTER", "shadow").strip().lower() != "suggest"
 
 
 def find_matches(text: str) -> list:
@@ -202,6 +217,54 @@ def surfaced_this_session(session_id) -> set:
         if ev.get("event") == "route" and ev.get("session_id") == session_id:
             seen.update(ev.get("suggested") or [])
     return seen
+
+
+# Long-running sessions. The protocol arrives at SessionStart, which a single
+# continuous session only sees on resume or compaction. So the prompt hook
+# also delivers it: on the first prompt of a session that never got it (e.g.
+# a session already open when the plugin updated), and again every
+# PROTOCOL_EVERY prompts so it stays near the end of a very long context.
+PROTOCOL_EVERY = 50
+
+
+def protocol_due(session_id) -> bool:
+    """True if this session hasn't seen the protocol in the last PROTOCOL_EVERY prompts."""
+    if not session_id:
+        return False
+    try:
+        with open(log_file(), "rb") as fh:
+            fh.seek(0, os.SEEK_END)
+            fh.seek(max(0, fh.tell() - 512 * 1024))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return True
+    since = None  # prompts since the protocol was last delivered; None = never
+    for line in lines:
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("session_id") != session_id:
+            continue
+        if ev.get("event") in ("session_start", "protocol_refresh"):
+            since = 0
+        elif ev.get("event") == "route" and since is not None:
+            since += 1
+    return since is None or since >= PROTOCOL_EVERY
+
+
+def load_protocol() -> str:
+    """The protocol text, from the session-start hook so it lives in one place."""
+    try:
+        import importlib.util
+        here = os.path.dirname(os.path.abspath(__file__))
+        spec = importlib.util.spec_from_file_location(
+            "swe_session_start", os.path.join(here, "swe-session-start.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.PROTOCOL
+    except Exception:
+        return ""
 
 
 def recent_human_text(payload: dict) -> list:
@@ -311,9 +374,24 @@ def main() -> int:
     # machine, where diagnosing a bad pattern needs the actual sentence.
     if os.environ.get("SWE_ASSISTANT_LOG_PROMPTS") not in (None, "", "0"):
         record["prompt"] = prompt
+    record["shadow"] = SHADOW
+    refresh = protocol_due(payload.get("session_id"))
     log_event(record)
 
-    if not hits:
+    if refresh:
+        protocol = load_protocol()
+        if protocol:
+            log_event({"event": "protocol_refresh", "session_id": payload.get("session_id")})
+            print(json.dumps({
+                "hookSpecificOutput": {
+                    "hookEventName": "UserPromptSubmit",
+                    "additionalContext": protocol,
+                },
+                "suppressOutput": True,
+            }))
+            return 0
+
+    if not hits or SHADOW:
         return 0
 
     named = hits[:MAX_NAMED]
