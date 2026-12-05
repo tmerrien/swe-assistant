@@ -2,20 +2,25 @@
 
 Claude Code hooks that ship **as part of the plugin**. `hooks.json` is auto-loaded when the plugin is installed — no `settings.json` editing, no separate install step.
 
-Both hooks are optional in the sense that matters: the 50 skills work without them. What the hooks add is a routing floor and the evidence to tune it.
+All three hooks are optional in the sense that matters: the 50 skills work without them. What they add is a standing protocol for *when* to reach for a skill, and the evidence to tell whether it works.
 
 | File | Event | What it does |
 |---|---|---|
-| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | Suggests skills that plausibly apply, and records what it suggested |
+| `../scripts/swe-session-start.py` | `SessionStart` (all sources, including after compaction) | Gives Claude one protocol for when to use a skill, and logs the session start |
+| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | **Shadow mode since 0.3.0:** matches and logs, injects nothing |
 | `../scripts/swe-skill-invocations.py` | `PostToolUse` (matcher `Skill`) | Records which skill was actually invoked |
 
-Both write to `~/.claude/swe-assistant/events-<host>.jsonl`, one file per machine. Override the directory with `SWE_ASSISTANT_LOG_DIR`. To triage several machines together, point every machine at the same synced folder (OneDrive, iCloud): each still writes its own file, so the sync client never has to merge concurrent appends, and `misfire-report.py` reads every `events*.jsonl` in the directory, including the pre-0.2.6 `events.jsonl`.
+All write to `~/.claude/swe-assistant/events-<host>.jsonl`, one file per machine. Override the directory with `SWE_ASSISTANT_LOG_DIR`. To triage several machines together, point every machine at the same synced folder (OneDrive, iCloud): each still writes its own file, so the sync client never has to merge concurrent appends, and `misfire-report.py` reads every `events*.jsonl` in the directory, including the pre-0.2.6 `events.jsonl`.
 
 Invoke events made inside a subagent carry `agent_id` and `agent_type`. They share the parent's `session_id`, so the report drops them from routing windows; otherwise they read as false under-fires.
 
 ## `swe-skill-router.py`
 
 A `UserPromptSubmit` hook that pattern-matches the user's prompt against every skill in this repository and injects the names of the ones that plausibly apply.
+
+> **0.3.0: the router no longer suggests anything.** The December 2026 review measured it on four months of real use. It fired on 37% of prompts, and a suggested skill was used 1.5% of the time. Most prompts carry no topic ("yes", "do both"), and the moments this plugin exists for are marked by *situation* (a decision, doubt, a review), not vocabulary. An offline evaluation on 120 hand-labelled prompts found BM25, TF-IDF and embedding matching no better than regex. Skill choice now rests on Claude Code's native skill listing plus the session-start protocol, which sees the whole conversation. The router still runs in **shadow mode** so the misfire loop keeps its evidence; set `SWE_ASSISTANT_ROUTER=suggest` to restore injection for comparison. The sections below describe the original design and are kept for the record.
+>
+> **Correction.** Earlier versions of this README and of `docs/METHODOLOGY.md` said the runtime performs a *semantic match* against skill descriptions. It doesn't. Claude Code puts a listing of skill names and descriptions in context, and the model decides whether to call the Skill tool. The listing has a budget of 1% of the context window; when it overflows, descriptions of the **least-invoked** skills are dropped first, which can keep an unused skill unused. Check it with `/doctor`, `/context` and `/skill-doctor`.
 
 ### What problem it solves
 
@@ -70,7 +75,7 @@ That safety has one consequence worth knowing: because the scripts always exit 0
 
 Python 3, on `PATH` as `py`, `python3`, or `python` — the command tries all three in that order. No third-party dependencies.
 
-If none resolves, the skills continue to work; you lose only the routing floor.
+If none resolves, the skills continue to work; you lose only the session-start protocol and the logs.
 
 **Two Windows failure modes, both observed:**
 

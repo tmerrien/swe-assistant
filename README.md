@@ -69,7 +69,8 @@ swe-assistant/
         │   ├── hooks.json          Hook registration; auto-loaded on install, no settings.json edit
         │   └── README.md           Router design stance, pattern-maintenance gotchas, event capture
         ├── scripts/
-        │   ├── swe-skill-router.py       UserPromptSubmit; regex floor under the semantic match
+        │   ├── swe-session-start.py      SessionStart; protocol for when to use a skill
+        │   ├── swe-skill-router.py       UserPromptSubmit; shadow mode (logs, injects nothing)
         │   └── swe-skill-invocations.py  PostToolUse; records which skill actually ran
         └── skills/                 One subdirectory per skill, each containing SKILL.md
 ```
@@ -206,9 +207,9 @@ Once installed, no further action is required from the user. Skills activate bas
 
 **Bundled hooks (optional, no setup):**
 
-The plugin ships two Claude Code hooks in [`plugins/swe-assistant/hooks/`](./plugins/swe-assistant/hooks/), auto-loaded on install with no `settings.json` editing. One adds a regex routing floor beneath the runtime's semantic skill match; the other records which skill actually ran, so routing misses become visible instead of silent. See [the hooks README](./plugins/swe-assistant/hooks/README.md) for the design stance and what gets logged.
+The plugin ships three Claude Code hooks in [`plugins/swe-assistant/hooks/`](./plugins/swe-assistant/hooks/), auto-loaded on install with no `settings.json` editing. One gives Claude a standing protocol at session start for *when* to reach for a skill (decision points, doubt, review); one records which skill actually ran; and the original keyword router now runs in shadow mode, logging without suggesting. See [the hooks README](./plugins/swe-assistant/hooks/README.md) for the design stance and what gets logged.
 
-They require Python 3 on `PATH` as `python3` or `python`. **If Python is absent the skills all still work** — you lose only the routing floor. Note that `python`/`python3` on Windows are frequently Microsoft Store alias stubs rather than a real interpreter; a real install is needed for the hooks to run. The manual-copy fallback below installs skills only, without the hooks.
+They require Python 3 on `PATH` as `python3` or `python`. **If Python is absent the skills all still work** — you lose only the session-start protocol and the logs. Note that `python`/`python3` on Windows are frequently Microsoft Store alias stubs rather than a real interpreter; a real install is needed for the hooks to run. The manual-copy fallback below installs skills only, without the hooks.
 
 ## For Researchers and Educators
 

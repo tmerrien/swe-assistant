@@ -52,6 +52,17 @@ Three files carry a version, and they mean different things:
 
 ---
 
+## [0.3.0] — 2026-12-05
+
+**Skill selection moves from keyword routing to a session-start protocol.** Stage 1 of the plan from the December usage review.
+
+- **New `SessionStart` hook** (`swe-session-start.py`). Once per session, and again after compaction, it tells Claude which *situations* call for a swe-assistant skill: committing to a design, schema, API, release, interface or team-affecting plan; the user weighing options or voicing doubt; a request to review. It also says when not to: routine execution. Published controlled tests of this pattern raised skill firing on indirect requests from 15% to 62%.
+- **The keyword router runs in shadow mode.** It still matches and logs, but injects nothing. Over Aug–Dec 2026 it fired on 37% of prompts, and a suggested skill was used 1.5% of the time. An offline evaluation found BM25, TF-IDF and embeddings no better. `SWE_ASSISTANT_ROUTER=suggest` restores injection for comparison.
+- **More app-injected text is stripped before matching:** shell blocks, artifact comment context, agent messages. 13% of logged "prompts" were these.
+- **Correction:** `docs/METHODOLOGY.md` §2 and the hooks README described a runtime "semantic match". Claude Code actually gives the model a budgeted listing of skill descriptions, and drops the least-used ones first when it overflows.
+
+**Gate for stage 2:** two weeks of use, then compare invocations per substantive prompt against the August–December baseline and review 20 invocations for usefulness.
+
 ## [0.2.6] — 2026-11-08
 
 Three changes to the hooks, all from the November misfire triage. No skill content changed.

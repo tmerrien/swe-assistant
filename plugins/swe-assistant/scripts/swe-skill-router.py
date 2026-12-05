@@ -166,7 +166,22 @@ def log_event(record: dict) -> None:
 # strip the block rather than skipping the prompt. `<artifact-view-context>`
 # is JSON plus a boilerplate paragraph containing "artifact", which matched
 # build-and-package on every prompt sent while an Artifact was open.
-STRIP_BLOCKS = re.compile(r"<artifact-view-context\b.*?</artifact-view-context>", re.S | re.I)
+# Text the app or shell injects into the prompt field. None of it is typed by
+# the user, so none of it may drive a match. The December 2026 review found
+# 13% of logged "prompts" were these blocks, and they produced most fires.
+STRIP_BLOCKS = re.compile(
+    r"<(artifact-view-context|comment-anchor-context|artifact-content-authored-by-others"
+    r"|agent-message|bash-input|bash-stdout|bash-stderr)\b[^>]*>.*?</\1>",
+    re.S | re.I,
+)
+
+# Shadow mode (0.3.0). The router still matches and logs, so the misfire loop
+# keeps its evidence, but it no longer injects suggestions. Measured over
+# Aug-Dec 2026: it fired on 37% of prompts and a suggested skill was used 1.5%
+# of the time, which trains the model to ignore it. Skill selection now rests
+# on the native listing plus the session-start protocol (swe-session-start.py).
+# Set SWE_ASSISTANT_ROUTER=suggest to restore injection for comparison.
+SHADOW = os.environ.get("SWE_ASSISTANT_ROUTER", "shadow").strip().lower() != "suggest"
 
 
 def find_matches(text: str) -> list:
@@ -311,9 +326,10 @@ def main() -> int:
     # machine, where diagnosing a bad pattern needs the actual sentence.
     if os.environ.get("SWE_ASSISTANT_LOG_PROMPTS") not in (None, "", "0"):
         record["prompt"] = prompt
+    record["shadow"] = SHADOW
     log_event(record)
 
-    if not hits:
+    if not hits or SHADOW:
         return 0
 
     named = hits[:MAX_NAMED]
