@@ -1040,4 +1040,34 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ---
 
+### 35 — Minimize form input
+
+**What it says.** Filling in forms is annoying, and every added field lowers conversion; the more mandatory fields, the fewer people finish. Ask only for what you really need, because filling in a form is a favour the user does you. Clients should also ask whether they need the data at all. Often it's collected for a grand future feature, then sits unused, decaying or waiting to be stolen. When a form is needed, it should be: ordered logically, clearly labelled, with related information grouped, sensible defaults, keyboard and thumb input both considered, autocomplete wherever possible, and only what's needed. And make sure there's a plan for all that data.
+
+**The conversion claim is directionally right; count is a proxy.** What lowers completion is perceived **effort and risk**: a field the user has to look something up for, or one that feels intrusive (phone number, date of birth, income), costs far more than an easy one. Ten trivial fields can beat four hard ones. So the useful test isn't "how many fields" but **"which field would make someone stop?"** Recorded as a refinement, not a dispute.
+
+**The engineering transfer is the stronger half, and the repository has nothing on it: data minimisation.** The book frames unneeded data as a UX cost and a theft risk. In much of the world it is also a **legal obligation**:
+
+- Canada's **PIPEDA** fair information principles include *identifying purposes* (say why before you collect) and *limiting collection* (collect only what that purpose needs). *Limiting use, disclosure and retention* means keeping it only as long as the purpose requires.
+- The **GDPR** names the same two duties: *data minimisation* and *storage limitation* (Art. 5(1)(c) and (e)).
+- Health data raises the bar. HIPAA's *minimum necessary* standard and Ontario's PHIPA limit on collecting more than is reasonably necessary both apply directly to the maintainer's care-delivery work.
+
+"Let's make sure there's a plan for that data" is, in regulatory terms, *a documented purpose, limited to that purpose, with a retention end*. The "grand plan for a feature one day" is exactly the collection these principles disallow.
+
+**And every field is a long tail of engineering work, not one input.** A column, a migration, validation, an entry in access-request exports, a deletion path, a retention job, a place it must be redacted from logs, and breach scope if it leaks. **Data you never collect can't leak, needs no migration, and never appears in a subject-access request.** That's the engineer's argument to a client who wants "just one more field": it costs the user a moment and costs the system for years.
+
+**The form checklist has direct implementation forms worth carrying.**
+
+- *Autocomplete*: the HTML `autocomplete` attribute with the standard tokens (`email`, `postal-code`, `tel`, `one-time-code`, and so on) lets the browser and password managers fill fields, which is most of the saving.
+- *Thumb input*: the correct `type` and `inputmode` bring up the right mobile keyboard (numeric for codes, email keyboard for addresses). It's the cheapest mobile form fix there is.
+- *Defaults*: per principle 24, every default is a decision made for the user, owned under [`design-ethics`](../plugins/swe-assistant/skills/design-ethics/SKILL.md).
+- *Clear labels*: principle 28's user-words rule, already in [`interface-copy`](../plugins/swe-assistant/skills/interface-copy/SKILL.md).
+- Validation messages: [`input-validation`](../plugins/swe-assistant/skills/input-validation/SKILL.md) and `interface-copy`'s three jobs for errors.
+
+**Verdict:** `fold`, **held** with the batch. Candidate: [`evolvable-data`](../plugins/swe-assistant/skills/evolvable-data/SKILL.md) gains a short *before adding personal data* check: name the purpose, whether the purpose needs it, the retention end, the deletion path, and the redaction point. Link it to the jurisdiction note in `design-ethics` rather than restating the law. This is the first entry in the book to expose a genuine **gap** rather than a refinement: nothing in the 50 skills says *don't collect it*.
+
+**Open question.** Is data minimisation better placed in `evolvable-data` (where columns get added) or in [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) (where features get scoped)? The decision to collect is made at scoping and implemented at the schema, so probably both: a question at scoping, a check at the schema. Settle it with the consolidation the routing research proposes, since that may merge these skills anyway.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
