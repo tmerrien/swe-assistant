@@ -7,7 +7,7 @@ All three hooks are optional in the sense that matters: the 50 skills work witho
 | File | Event | What it does |
 |---|---|---|
 | `../scripts/swe-session-start.py` | `SessionStart` (all sources, including after compaction) | Gives Claude one protocol for when to use a skill, and logs the session start |
-| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | **Shadow mode since 0.3.0:** matches and logs, injects nothing |
+| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | **Shadow mode since 0.3.0:** matches and logs, injects no suggestions. Also delivers the protocol to long-running sessions: on the first prompt of a session that never received it, and every 50 prompts after |
 | `../scripts/swe-skill-invocations.py` | `PostToolUse` (matcher `Skill`) | Records which skill was actually invoked |
 
 All write to `~/.claude/swe-assistant/events-<host>.jsonl`, one file per machine. Override the directory with `SWE_ASSISTANT_LOG_DIR`. To triage several machines together, point every machine at the same synced folder (OneDrive, iCloud): each still writes its own file, so the sync client never has to merge concurrent appends, and `misfire-report.py` reads every `events*.jsonl` in the directory, including the pre-0.2.6 `events.jsonl`.
