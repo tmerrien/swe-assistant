@@ -1017,4 +1017,27 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ---
 
+### 34 — Make notifications valuable
+
+**What it says.** Notifications are needed and genuinely help, but only if they're useful. A valuable notification anticipates moments that might confuse the user, because it knows what they are trying to achieve, and it understands how urgent and important the message is. Before sending one, check whether the information really matters or rests on an assumption about the user's needs. So notifications must be designed early, not added as an afterthought. Less is more: send too many and people learn to ignore them, and then miss the ones that matter. The test is always: *is this actually helpful to this user at this exact moment?* If not, don't send it.
+
+**Third in a cluster: 31 (passive attention), 33 (interrupt only when necessary), 34 (make notifications valuable).** 31 supplied the levels (interrupt, queue, ambient), 33 the cost and timing evidence, and 34 the **value test**. Together they're one argument: an interruption is justified only by value to *this user, now*, delivered at the lowest level that still works, at a natural break.
+
+**Two things 34 adds that the other two don't.**
+
+- **Value depends on the user's goal, not the topic.** "Knows what the user is trying to achieve" is a higher bar than "the event is relevant to them". A shipment-delayed notification is relevant to everyone who ordered. It's *valuable* to the person who needs it by Friday. This is the same gap as keyword versus intent, below.
+- **Design it early, because notifications are a system, not a message.** An event taxonomy (what can happen), a level per category (31's three), per-category user preferences, deduplication and collapsing ("3 new comments", not three pushes), rate limits, quiet hours, and a delivery-time rule (33's breakpoints). Retrofitting these after every feature has wired its own `send()` call is the expensive version. **The engineering form of "not an afterthought" is one notification service with a category registry, rather than direct calls scattered through the codebase.** Same shape as alert routing being defined with the service, already in [`operator-playbook`](../plugins/swe-assistant/skills/operator-playbook/SKILL.md).
+
+**The stakes the chapter understates: the channel can be taken away.** "Conditioned to ignore" is the mild outcome. The severe one is that the user revokes permission at the OS level, mutes the app, or uninstalls it, and then *every* future notification is lost, including the critical ones. A low-value notification spends a shared, revocable budget. That turns "less is more" from taste into risk management.
+
+**It also gives the measurement.** The health metric for notifications is **acted-on rate per category** (opened, or acted on, versus dismissed), plus opt-out and permission-revoke rates. A category that's almost never acted on is training users to ignore the ones that are.
+
+**This principle describes the swe-assistant router's own failure exactly.** The router's injected suggestion is a notification to the model: *consider skill X*. The December usage review measured it. It fired on **37% of prompts**, and the suggested skill was used **1.5%** of the time. It was matching on **topic** ("artifact", "dashboard", "UI"), not on **what the user was trying to achieve**. By this chapter's account, the 98.5% that were ignored also taught everyone to ignore the 1.5%. The value test (helpful to this user, at this moment, given their goal) is the design criterion the routing research should be judged against, and acted-on rate is the metric to judge it by. Passed to that work.
+
+**Verdict:** `fold`, **held**, as a batch with 31/33's open item. Candidate: a short callout in [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md), *when to interrupt a user*: the value test, the three levels, breakpoint timing, the revocable channel, acted-on rate as the health metric, and a notification service with categories rather than scattered sends. The cluster now has three supporting entries, so the fold is justified; held only on the routing outcome.
+
+**Open question.** None new. The routing question this raises is already being researched.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
