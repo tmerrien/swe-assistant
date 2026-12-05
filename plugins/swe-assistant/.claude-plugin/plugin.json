@@ -1,6 +1,6 @@
 {
   "name": "swe-assistant",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Engineering judgment at the moment a decision gets made. 50 skills drawn from established engineering literature (schema changes, API breaks, releases, incidents, code review, design docs, UX calls, career moments) that Claude reaches for when you, or Claude on your behalf, are about to commit to a direction. It coaches the thinking rather than replacing it. Ships optional hooks (Python 3) that tell Claude when to use a skill; the skills work without them.",
   "author": {
     "name": "Tanguy Merrien",
