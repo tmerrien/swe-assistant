@@ -30,4 +30,3 @@ The four pillars also keep the assistant honest. It would be easy to accumulate 
 
 - *The Missing Readme: A Guide for the New Software Engineer* — Chris Riccomini & Dmitriy Ryaboy (No Starch Press, 2021), Chapter 1: "The Journey Ahead." The four-pillar framework belongs to the authors; we've adopted it as our rubric.
 
-(More sources will appear here as the rubric is enriched.)

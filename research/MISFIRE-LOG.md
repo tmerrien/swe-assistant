@@ -1,5 +1,7 @@
 # Misfire Log
 
+> **Since 0.3.0 (December 2026) the keyword router no longer suggests skills.** It runs in shadow mode, and selection rests on the session-start protocol plus Claude Code's native skill listing. Every entry below whose type ends in "(router)" describes a mechanism that no longer drives behaviour. They're kept because their root causes (vocabulary that means something else in the user's work, app-injected text, context echoes) are what led to the redesign. New entries should judge **whether the right skill was used at a decision point**, not whether a keyword fired. See the hooks README for the current mechanism.
+
 A running record of skills firing when they shouldn't have, and skills that should have fired but didn't. This is the feedback data that lets trigger descriptions tighten over time — the empirical version of the verification step described in [`docs/METHODOLOGY.md`](../docs/METHODOLOGY.md#6-verification).
 
 **This file is not academic material.** It's an operational log. Terse entries, one per incident, dated. Don't optimize prose — optimize how easy it is to write up a misfire once you have one.
