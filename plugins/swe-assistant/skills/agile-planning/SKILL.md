@@ -15,6 +15,8 @@ The **Eisenhower** line quoted below (*plans are useless, but planning is indisp
 
 Practical framework detail is widely-attested industry practice; Atlassian's agile documentation (https://www.atlassian.com/agile) is the most accessible free reference, and its Kanban material is particularly good.
 
+The appetite-before-design paragraph draws on Ryan Singer, *Shape Up* (Basecamp, 2019, free at https://basecamp.com/shapeup), via Pereyra, *Universal Principles of UX* (Rockport), principle 36.
+
 ## Pillars this skill strengthens
 
 - **Primary:** Execution, Communication
@@ -89,6 +91,11 @@ Small stories often serve as the work ticket directly; larger ones link to imple
 A **spike** is a **time-boxed investigation** whose output is knowledge, not shipped behavior — a design sketch, a build-versus-buy recommendation, a trade-off assessment. Use one when a story is ambiguous or needs design before it can honestly be sized.
 
 The time-box is the whole point: a spike without a deadline is just unbounded research. When the spike's output is a design, route to [`technical-design-process`](../technical-design-process/SKILL.md) and [`design-doc`](../design-doc/SKILL.md).
+
+**For feature work under a deadline, set the appetite before the design.** Decide how much time the problem is *worth* first, then shape a solution that fits it (Basecamp's *Shape Up*, Singer 2019): time fixed, scope variable. Two rules keep this honest:
+
+- **Cut breadth, not depth.** Ship fewer features, each with its error, empty, loading and accessible states finished, rather than every feature with only its happy path. Under time pressure the invisible states are what quietly gets cut, because nobody demos them.
+- **Record "minimal for time" as a decision to revisit**, not as a settled design. It's a team constraint, not a claim about what users need. (Pereyra, *Universal Principles of UX*, principle 36.)
 
 ### Step 6 — Break stories into tasks
 

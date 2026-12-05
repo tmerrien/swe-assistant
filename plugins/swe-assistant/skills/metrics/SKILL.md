@@ -9,6 +9,8 @@ description: Use when the user is adding, choosing, or designing metrics in thei
 
 *The Missing Readme*, Chapter 4, "Writing Operable Code" (Section: Metrics). Latency-target thresholds from Miller (1968) via Nielsen, and Doherty & Thadani, *The Economic Value of Rapid Response Time* (IBM Systems Journal, 1982), by way of Pereyra, *Universal Principles of UX*, principle 13. The three-pillars-of-observability framing (metrics / logs / traces) is in [`operator-playbook`](../operator-playbook/SKILL.md); this skill goes deeper specifically on metrics.
 
+Task-success callout from Pereyra, *Universal Principles of UX* (Rockport), principle 32, with Google's HEART framework (Rodden, Hutchinson & Fu, CHI 2010).
+
 ## Pillars this skill strengthens
 
 - **Primary:** Technical Knowledge, Execution
@@ -237,6 +239,14 @@ Optimising a case-three operation as though it were case one is a common and exp
 **One caution on instinct.** The usual argument against latency work is that nobody consciously notices 300ms versus 100ms. Doherty and Thadani's finding (IBM Systems Journal, 1982) is that conscious perception is the wrong instrument — below the threshold user *behaviour* changes and throughput rises superlinearly, without anyone reporting that anything feels different. **Latency work driven by complaints under-invests by construction**, for the same reason error rates driven by complaints do.
 
 ---
+
+## Callout — Operational health is not task success
+
+Everything above measures whether the *system* is healthy. None of it says whether the *user* got what they came for. A latency SLO can be green while the task fails: the form submits fast and the user abandons on the next step.
+
+For any flow that exists to get a task done, add three numbers for that task: **completion rate**, **time to complete**, and **abandonment point** (the last step reached by people who didn't finish). Name the task first, then decide what would show it's being met, then count that. This is Google's HEART framework (Rodden, Hutchinson & Fu, CHI 2010) and its *Goals → Signals → Metrics* procedure, of which this is the *Task success* part.
+
+**For a tool, less time in the product is success.** Engagement metrics such as session length and screens per visit read the same outcome as failure, so don't use them for task flows. (Pereyra, *Universal Principles of UX*, principle 32.) In a small team the engineer building the flow is usually the only one who can add the completion event, so add it with the flow, not after.
 
 ## Output style
 
