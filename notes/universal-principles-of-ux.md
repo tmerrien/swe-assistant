@@ -969,4 +969,29 @@ Neither countermeasure helps against the other's cause. Clean boundaries do noth
 
 ---
 
+### 32 — Know the purpose
+
+**What it says.** It opens with Dieter Rams: products that fulfil a purpose are tools, not decoration or art, so their design should be neutral and restrained and leave room for the user. The author's point: people use a digital product with a goal in mind and want to reach it as quickly as possible. Whatever the product, users should be able to complete the task they came for quickly and easily.
+
+**The quote is from Rams's fifth principle, *good design is unobtrusive*, and Rams scoped it in his first clause.** It applies to "products fulfilling a purpose". The chapter's "regardless of the product" drops that qualifier, and the dropped part matters:
+
+- **Not every visit has a goal in mind.** Browsing, exploring, and reading to see what's there are a different mode. Information-foraging theory (Pirolli & Card) models people *following scent* rather than executing a known task. "As quickly as possible" is the wrong objective there; *find the next promising thing easily* is the right one.
+- **Some products aren't tools.** Games, art, and much of social media are used for the experience itself, so finishing faster isn't the point.
+
+The defensible version keeps Rams's condition: **when the user arrives with a task, the task is the purpose, and everything else is in its way.**
+
+**It also corrects principle 7's flagged source bias, from inside the book.** Principle 7 noted that Pereyra's examples skew to expressive consumer showcase work. Rams's *neutral and restrained* is the opposite stance, and it's the right default for the operational, internal, and care-delivery software this repository is mostly used for. That matches [`interface-tradeoffs`](../plugins/swe-assistant/skills/interface-tradeoffs/SKILL.md)' existing decider for *familiar versus distinctive*: captive users in tools gain little from standing out.
+
+**The collision worth recording is with the metric.** "As quickly as possible" means that for a tool, **less time in the product is success.** Engagement metrics such as time on site, session length, and screens per visit read the same outcome as failure. That's the tension principles 30 and 31 kept running into, now with its cleanest statement: **choose the metric by the purpose.** For a tool, measure *task success*: completion rate, time to complete, error and abandonment rate. This is the *T* in Google's HEART framework (Rodden, Hutchinson & Fu, CHI 2010: Happiness, Engagement, Adoption, Retention, Task success), whose companion method, *Goals → Signals → Metrics*, is this principle as a measurement procedure. Start from the purpose, then decide what would show it's being met, then count that.
+
+**Speed is the default objective, not the only one.** For consequential tasks such as consent, committing to a shift, or anything hard to reverse, principle 14's friction wins: *quickly* gives way to *correctly*. Already held in `interface-tradeoffs`; noted so this entry isn't read as overriding it.
+
+**Engineering transfer.** For an engineer, "know the purpose" is the problem statement that [`technical-design-process`](../plugins/swe-assistant/skills/technical-design-process/SKILL.md) already puts first, so nothing to add there. What's missing is measurement. [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) covers operational metrics (counters, histograms, SLOs) and says nothing about whether users accomplished what they came for. A latency SLO can be green while the task fails.
+
+**Verdict:** `fold`, **held**, pending the skill-routing research now under way. Candidate: [`metrics`](../plugins/swe-assistant/skills/metrics/SKILL.md) gains a short callout, *operational health is not task success*: name the user's task, measure completion, time, and abandonment for it, and don't read low time-on-site as failure in a tool. HEART's Goals → Signals → Metrics is the procedure. Held because the routing outcome may change how skills and their scope are drawn.
+
+**Open question.** Is task-success instrumentation in scope for an engineering assistant, or is it product analytics that belongs to a PM? In small teams like the maintainer's, the engineer who builds the flow is usually the only one who could add the completion event, so it's probably in scope. Settle it with the fold.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
