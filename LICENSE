@@ -56,6 +56,25 @@ If you fork, adapt, or redistribute this work, you must preserve both this
 license notice *and* the inline source attributions in the skill bodies. If
 in doubt, err on the side of more credit, not less.
 
+## Project name artwork and third-party fonts (not covered by CC BY)
+
+The artwork that presents the project's name — the README banners, the
+social preview image, and any other file under `assets/brand/` — is
+**© 2026 Tanguy Merrien, all rights reserved, and is excluded from the
+CC BY 4.0 license above.** You may display it unmodified to refer to this
+project (for example, in a link to the repository or in a review of it). You
+may not reuse it, adapt it, or use it to represent anything else.
+
+That artwork may set the name in third-party typefaces, including
+**Milany by RantauType Studio**. Those typefaces belong to their authors and
+are used under their own license terms. **No font file is included in this
+repository, and nothing in this repository grants any right to use those
+typefaces.** To use one yourself, get it, and a license that covers your
+use, from its author.
+
+Forks and derivative works must replace the project name artwork with their
+own.
+
 ## Full legal text
 
 The full legal code for CC BY 4.0 is available at:
