@@ -234,6 +234,6 @@ For attribution in derived works: *Based on SWE Assistant by T. Merrien (CC BY 4
 
 ## License
 
-[CC BY 4.0](./LICENSE). Share and adapt for any purpose, including commercial use, with attribution. The ideas paraphrased in the skills remain the intellectual property of their authors and are credited inline; forks must keep those attributions.
+[CC BY 4.0](./LICENSE). Share and adapt for any purpose, including commercial use, with attribution. **The project name artwork (banners, social preview, `assets/brand/`) is excluded:** it stays © Tanguy Merrien and may set the name in third-party fonts that aren't licensed for reuse. See [`LICENSE`](./LICENSE). The ideas paraphrased in the skills remain the intellectual property of their authors and are credited inline; forks must keep those attributions.
 
 Maintained by Tanguy Merrien (`tmerrien@outlook.com`).
