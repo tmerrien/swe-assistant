@@ -1157,4 +1157,159 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ## Define
 
+### 38 — Choose the right client
+
+**What it says.** Say no when you have to, and watch a client's behaviour early in the project for signs of trouble. Do they take forever to answer emails, or are they hard to pin down? Are they overly concerned with fees? Do they understand and respect the UX process? Does the project matter to them? Are they open to new ideas and to change, and innovative themselves? Do you like them? When a bad client slips through anyway, ask what made it bad, why the problem arose, what could have prevented it, and what to carry forward. It closes on Tolstoy: *"All happy families are alike; each unhappy family is unhappy in its own way."*
+
+**Most engineers don't choose their client, but they do choose what they say yes to.** The agency framing doesn't transfer directly: an employed engineer can't turn away a product manager. What does transfer is everything below that level. Which project to volunteer for, which request to accept as scoped, which team to join, which stakeholder to build a design around. The checklist reads as a list of **project risk signals**, and each has an engineering form:
+
+| Client signal | What it predicts in an engineering project |
+|---|---|
+| Slow to answer, hard to pin down | **Decision latency.** Every open question waits on them, and the schedule slips by their response time, not your build time |
+| Fixated on cost | Scope fights, and quality is the first thing traded away (principle 36's cut-the-states trap) |
+| Doesn't respect the process | Design review and testing get skipped "this once", every time |
+| Doesn't care about the project | No one to make the hard call, and no one to defend the work when priorities shift |
+| Closed to new ideas or change | The first plan is the only plan, even after evidence says otherwise |
+
+Most of these are about **access to decisions**, not personality. A stakeholder who is slow, absent or indifferent can't resolve ambiguity. [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) asks stakeholders what problem they perceive, and separates them from users, but it never asks who *decides*. So the real early test is mechanical: *when we need a decision, who makes it, and how fast?* If the answer is "unclear" or "weeks", that is the risk to raise before committing, whatever anyone's manner.
+
+**"Do you like them?" is the one signal that needs a guard.** Liking matters for a long engagement, and the book is right to count it. It's also the signal most open to **affinity bias**: we like people who resemble us, and "I don't like them" can be the label on a difference in style, background or seniority rather than a real risk. Use it as a prompt to ask *what specifically* would make the work hard, and act on the answer, not the feeling.
+
+**The four retrospective questions are good, but the first one points at the wrong thing.** *"What is it that made them bad?"* frames the client as the cause. The other three (why it arose, how to prevent it, what to carry forward) are already the shape of a blameless review, the same one [`incident-response`](../../plugins/swe-assistant/skills/incident-response/SKILL.md) and [`team-rituals`](../../plugins/swe-assistant/skills/team-rituals/SKILL.md) use. Asked blamelessly, the first question becomes *what about the engagement went wrong*. That usually turns up something you controlled: a missed early signal, a scope nobody wrote down, a process the client was never shown. "Bad client" is often the name for a mismatch that both sides could have caught at the start.
+
+**Tolstoy's line has a name and a useful reading.** Jared Diamond called it the **Anna Karenina principle** (*Guns, Germs, and Steel*, 1997): success needs *every one* of several conditions to hold, so failure can come from *any* of them, which is why failures look so varied. Applied here, the checklist isn't a score to total. A project with a sharp, engaged, open stakeholder can still fail on one missing condition, such as nobody with authority to decide. Each item is a **necessary condition**, so look for the one that's absent rather than averaging the rest.
+
+**Verdict:** `context`. No skill change now. Most of the working parts are held already: blameless review in `incident-response` and `team-rituals`, and choosing projects for growth in [`growth-self-check`](../../plugins/swe-assistant/skills/growth-self-check/SKILL.md). Recorded here: the risk-signal table, the affinity-bias guard, the blameless rewording of the first question, and the necessary-conditions reading.
+
+**Open question.** "When we need a decision, who makes it, and how fast?" is cheap to ask and predicts a lot, and checking the skill text shows it isn't there: `technical-design-process` covers what stakeholders perceive, not who owns the call. That makes it a real gap, but a one-line one. Should it go into the stakeholder step now, or wait for stage 2's consolidation so it lands in whichever skill survives? Leaning wait, since stage 2 may merge that skill.
+
+---
+
+### 39 — Be a good detective
+
+**What it says.** The first job in the design process is working out what the client is trying to achieve. Send questions before the kickoff: the roles of the people on the project, the target audience, competitors, where they think they need to do better, how they handle updates today, what they'd love if time and money weren't an issue, and who signs off on the work. Then hold a long kickoff (four hours) to go through the answers, clarify requirements, review existing design documentation, understand current workflows, find out what they know about their customers' needs, and brainstorm how to help users reach their goals. Afterwards, write up everything learned around **one clear problem statement**, the project's North Star. The designer's job throughout: make people comfortable, ask the right questions, read between the lines, follow the right hunches.
+
+**The core is already held.** [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 asks stakeholders what problem they perceive, synthesises one problem statement with no solution in it, and circulates it before any design. That is the North Star, with the same instruction to write it down. The skill also separates the people who commission, use and operate the work, which covers the "roles" question. What the chapter adds is a concrete question list and a sequence: **questions in writing first, meeting second, document third.** That order is good engineering practice too. Written questions give people time to find real answers, so the meeting is spent on the disagreements, not on reading.
+
+**"Who will sign off on the work?" answers principle 38's open question.** Two principles in a row have pointed at the same gap: `technical-design-process` asks what stakeholders perceive but never who owns the decision. 38 reached it from the risk side (a slow or absent decision-maker sinks the schedule); 39 puts it on the first question list, before any work starts. Two independent hits make it a confirmed candidate for stage 2, not a maybe.
+
+**"How do they handle updates today?" is the maintenance question in disguise.** For engineering work it becomes *who runs this after launch, and with what?* A design that the client's team can't update is a handover failure, decided at kickoff, not at launch. The skill's "people who operate it" group covers this in principle; the chapter's version is sharper because it asks about the current workflow, which is evidence, rather than intentions.
+
+**"If time and money weren't an issue" is a good question with one trap.** It separates what the client *wants* from what they think they can *afford*, and the unconstrained answer often shows the real goal underneath the requested feature. The trap is expectation: once said out loud, the dream version can become the benchmark the real project is judged against. Label it clearly when asking ("this isn't a commitment, it's to understand the goal") and record it as goals, not scope.
+
+**"What they know about their customers" deserves one follow-up: *how do you know?*** Clients state beliefs about their users with the same confidence whether they come from research, support tickets or a hunch. Asking where each one comes from sorts the brief into **evidence** and **assumption**, and the assumptions are what the project should test first. It also links back to the section's strongest thread (principles 18–27): a client's picture of "the user" is often a demographic proxy.
+
+**"Follow the right hunches" is where the detective metaphor bites back.** The known failure in real investigations is **tunnel vision**: settling on a suspect early, then reading every later fact as confirmation. Findley and Scott found it running through almost every wrongful conviction they studied, across each of the specific causes (*The Multiple Dimensions of Tunnel Vision in Criminal Cases*, 2006 Wisconsin Law Review 291). A good detective treats a hunch as a **hypothesis**, keeps rival explanations alive, and goes looking for the fact that would rule the favourite out. "Read between the lines" carries the same risk. It's a skill when it surfaces what people can't say, and a bias when it supplies what they didn't mean.
+
+**"Make people feel comfortable" is doing real work, not politeness.** People report the actual problem, including their own team's failures, only when it's safe to. That's Edmondson's psychological safety applied to an interview: the quality of the answers depends on it.
+
+**Verdict:** `context`. No skill change now. The question list, the written-first order, the evidence-versus-assumption follow-up and the hunch-as-hypothesis guard are recorded here. The decision-owner gap from 38 is now confirmed by a second principle and goes to stage 2.
+
+**Open question.** Is a four-hour kickoff the right shape for engineering work, or is it a client-services ritual? Engineering teams usually do the same job with a written pre-read and a shorter review (Amazon's silent reading at the start of a meeting is the extreme form). The chapter's real point may be the depth of attention, not the length of the meeting.
+
+---
+
+### 40 — Gather requirements
+
+**What it says.** Besides reading the documentation, start each project by interviewing business stakeholders and potential end users: 30 minutes, open-ended questions, loose enough that topics can be explored. The goal is to get the stakeholders' knowledge while understanding how end users actually experience the product. Good stakeholder questions: *What have you already tried? Why is this project important now? How will this change be perceived inside the company?* Good customer questions: *What has your experience with this product been like so far? Do you remember a time you were frustrated? Talk me through how you approach this task.* Afterwards, write a document summarising the key findings, highlighting any **assumptions, requirements, or prescriptive solutions** that came up, and bring it back to the core team to work through. The end goal is to understand what really matters.
+
+**The customer questions work for a reason the chapter doesn't state: they ask about the past, not the future.** "Do you remember a time…" and "talk me through how you…" ask for **specific past behaviour**. Questions like "would you use…?" or "would this help?" ask for predictions, and people answer them generously and wrongly. This is the core rule of Fitzpatrick's *The Mom Test* (2013), and older than that, Flanagan's **critical incident technique** (1954): ask for one concrete recent case, then dig into it. The chapter's three questions are good examples. The rule is what lets you write a fourth.
+
+**Each stakeholder question has a job.**
+
+| Question | What it surfaces |
+|---|---|
+| What have you already tried? | Prior art, and the fences already built: why the last attempt failed is usually the best requirement you'll get (principle 29, Chesterton) |
+| Why is this important now? | The real driver and the deadline behind it, which is principle 36's *appetite* |
+| How will it be perceived inside the company? | Who loses something, and so who will resist; the politics 38 warned about |
+
+**The three-bucket summary is the most useful technique in the chapter.** Tagging every finding as a **requirement**, an **assumption** or a **prescribed solution** is a concrete version of what [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 says in general ("stakeholders describe symptoms and preferred solutions, not root problems"). It makes the sorting a step, not a judgment call. Each bucket then has an obvious next move:
+
+- **Requirement:** keep it, and note who said it, because it may conflict with someone else's.
+- **Assumption:** test it, starting with the ones the design depends on most. This is 39's *how do you know?*, applied in bulk.
+- **Prescribed solution:** translate it back into a need by asking *what would that let you do?* Then keep the need and hold the solution as one option among several.
+
+**How many interviews?** The chapter doesn't say. The best-known evidence is Guest, Bunce and Johnson (*How Many Interviews Are Enough?*, Field Methods 18(1), 2006): in their data, themes saturated within the first twelve interviews, with the main ones present by six. That was for a fairly homogeneous group, so treat it as **per user group**, not per project. A product with three distinct kinds of user needs three sets.
+
+**The engineering form: engineers rarely run interviews, but the same rules apply to what they already do.** Talking to the ops team before building a tool ([`operational-tools`](../../plugins/swe-assistant/skills/operational-tools/SKILL.md)), asking a stakeholder what's wrong, reading support tickets, sitting in on a support call. In each case, ask for the last real occurrence, not an opinion; and sort what comes back into the three buckets. **No skill currently says how to ask**, only *that* you should. That's a real gap, and a small one.
+
+**Verdict:** `fold`, **held for the Define boundary**, alongside 38 and 39's decision-owner item. All three land in `technical-design-process` Step 3: who decides and signs off (38, 39); ask about specific past events, not predictions (40); sort findings into requirement, assumption and prescribed solution (40). Doing them together at the section boundary avoids three small edits to a skill that stage 2 may restructure.
+
+**Open question.** The chapter interviews "business stakeholders and potential end users" as two groups. The third group that `technical-design-process` names, **the people who operate it**, is missing, and they're often the ones engineers can actually reach. Is "interview the operators" worth naming explicitly in the fold, or does `operational-tools` already carry it far enough?
+
+---
+
+### 41 — Define the problem statement
+
+**What it says.** Opens with Donald Judd: *"Design has to work, art does not."* Facing an open brief, add some artificial constraints and self-imposed rules. They narrow the possible solutions and allow ideas that wouldn't exist without them; endless scope can be paralysing. But the brief can't be too limiting either; it needs enough room for surprising solutions. "Design a better toothbrush" becomes "design a better way to clean your mouth". Being very literal about the project's goal kick-starts ideation and gives a framework to measure every later decision against.
+
+**The quote is Judd's idea; the wording is a common paraphrase.** His 1993 essay *It's Hard to Find a Good Lamp* draws the line between art and design ("a work of art exists as itself; a chair exists as a chair itself"; a chair that isn't functional and looks only like art is ridiculous). The crisp six-word version is widely attributed to him, but I couldn't trace it to that text. The point stands either way, and it's principle 32's again: design is judged by whether it works.
+
+**The two halves of the chapter are one curve, and there's evidence for its shape.** "Add constraints" and "don't make the brief too narrow" sound like a balance to strike by feel. Acar, Tarakci and van Knippenberg's cross-disciplinary review (*Creativity and Innovation under Constraints*, Journal of Management 45(1), 2019) proposes an **inverted U**: some constraint raises creativity, too little or too much lowers it. They present it as a framework with supporting evidence, not a settled law. It still gives the chapter's advice a direction: if a team is stuck generating nothing, *add* a constraint; if every idea looks the same, *remove* one.
+
+**The toothbrush move has an engineering name: the XY problem.** Someone wants X, decides Y is the way to get it, and asks for help with Y. "Design a better toothbrush" is a Y; "a better way to clean your mouth" is the X. [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 already says stakeholders describe preferred solutions, not root problems, and asks for a problem statement with no solution in it. The chapter adds the **direction of travel**: go up one level by asking *why* (toothbrush → clean mouth), and stop before the statement becomes too abstract to act on ("improve oral health" is up one level too many). Asking *how* takes you back down. One step up is usually enough room for a surprising answer.
+
+**Self-imposed constraints already exist in this repository under other names.** The appetite from principle 36 (a chosen time budget), the **non-goals** convention in [`design-doc`](../../plugins/swe-assistant/skills/design-doc/SKILL.md), and the innovation tokens in [`choose-boring-technology`](../../plugins/swe-assistant/skills/choose-boring-technology/SKILL.md) are all artificial limits chosen up front to narrow the search. The chapter gives them a shared reason: they make the problem small enough to start.
+
+**"A framework to measure every decision against" needs one more property: a way to tell when it's met.** A problem statement guides decisions only if you can test a proposal against it. "Make onboarding better" can't reject anything. "New users reach their first successful run without asking for help" can, and it doubles as the success measure ([`first-run-experience`](../../plugins/swe-assistant/skills/first-run-experience/SKILL.md)'s time-to-first-success is this kind of statement). So the check on a North Star is: *name one plausible proposal this statement would rule out.* If it rules nothing out, it isn't constraining anything yet.
+
+**Verdict:** `context`, with one addition to the Define-boundary fold for `technical-design-process` Step 3: *move up one level with "why", not two*, and *a good problem statement rules something out*. The constraints curve and the XY framing are recorded here.
+
+**Open question.** The chapter treats constraints as something the designer adds to an open brief. In engineering, the more common case is the reverse: the brief arrives **over-constrained**, with a solution, a deadline and a technology already chosen. Is "remove a constraint by asking why it's there" the same move as the toothbrush reframing, or a different skill that needs its own treatment? It sounds closer to [`change-discipline`](../../plugins/swe-assistant/skills/change-discipline/SKILL.md) and Chesterton's fence than to problem definition.
+
+---
+
+### 42 — Find shortcuts
+
+**What it says.** Sometimes constraints are tight and the margin for landing a project is small. Then finding shortcuts that meet the requirements *without sacrificing quality* helps a great deal. The example: a product for the 150th anniversary of the American Civil War. The audience is exacting about period detail (buttons, objects and uniforms all have to be accurate), and the date couldn't move. The team set the design **at night**. Darkness meant far less had to be drawn in accurate detail, and what remained could be done properly in the time available.
+
+**This is a third move, and the planning guidance doesn't have it yet.** [`agile-planning`](../../plugins/swe-assistant/skills/agile-planning/SKILL.md) Step 5 (from principle 36) gives two rules for a fixed deadline: *cut breadth, not depth*, and *record "minimal for time" as a decision to revisit*. Both assume the problem stays the same and you do less of it. The night scene does something different: it **changes the problem so the expensive part is no longer required**. Nothing was cut from the experience; the thing that would have needed a month of research simply stopped being visible. That's the toothbrush reframing from 41, used for time instead of for creativity.
+
+**What makes it a shortcut rather than a cut corner: everything still visible has to be right.** The night didn't excuse wrong buttons; it reduced how many buttons had to be right. That's the test to apply: *does this narrow what must be correct, or loosen how correct it must be?* The first is a shortcut. The second is the "reckless" column of Fowler's debt quadrant in [`technical-debt`](../../plugins/swe-assistant/skills/technical-debt/SKILL.md), however it's described at the time.
+
+**Engineering has many night scenes.** Each one shrinks the surface where correctness is demanded, rather than lowering the bar on it:
+
+| Shortcut | What it removes from scope |
+|---|---|
+| Read-only first version | Every write path's validation, conflicts and undo |
+| One locale, one region, one platform | Translation, time zones, legal variation, device testing |
+| A managed service instead of running it | Operations, backups, failover |
+| Build on an existing component library | Designing and testing every control from scratch |
+| Internal users first, behind a flag | Public-facing error states, support load, scale |
+| Say "not supported" clearly | The edge case itself, but with a real message ([`interface-copy`](../../plugins/swe-assistant/skills/interface-copy/SKILL.md)) |
+
+Each one is honest only if the boundary is visible to users. "Not supported yet" is a shortcut. Silently doing the wrong thing for the unsupported case is a defect.
+
+**A shortcut hides scope, so check who it hides it from.** The night scene has an accessibility cost the chapter doesn't mention: a dark, low-contrast scene is harder for people with low vision. More generally, a shortcut that removes a case most users never hit can remove the *whole product* for the few who rely on it. That's principle 37's line again: difficult for everyone in the same way is a design choice; impossible for some people is an exclusion. The shortcut's boundary should fall where it excludes nobody, or be recorded as a known gap.
+
+**And the shortcut produced a better design, not just a faster one.** A night setting is moodier and more distinctive than a daylight one, and it came out of the deadline. That's the inverted-U from 41 working as described: a hard constraint forcing an idea that an open brief wouldn't have produced.
+
+**Verdict:** `fold`, **held for the Define boundary**: a third bullet in `agile-planning` Step 5. *Before cutting, look for a reframing that removes the expensive part. Then hold everything still in scope to full quality, make the boundary visible, and check who it excludes.* The engineering shortcut table is recorded here.
+
+**Open question.** Can you spot a "night scene" deliberately, or only in hindsight? One prompt that might work: *which part of this would take the longest to get right, and what would have to be true for nobody to need it?* Worth trying on a real project before writing it into a skill.
+
+---
+
+### 43 — Done is better than perfect
+
+**What it says.** One of the hardest parts of any project is sorting must-have features from nice-to-haves. The author's process for an MVP: (1) build a spreadsheet describing every potential feature in writing, before deciding or building anything; (2) ask business stakeholders, and add features that tie directly to a business objective; (3) add features that map to users' needs. Every feature must be clear, unambiguous and concise. (4) Score each one for business value, user value and technical complexity, on a high/medium/low scale. (5) Regroup with the project team and decide what goes in the MVP and what waits for a later release.
+
+**Nothing in the plugin covers this.** [`agile-planning`](../../plugins/swe-assistant/skills/agile-planning/SKILL.md) Step 8 works down "the prioritized backlog" but never says how it got prioritised, and no skill mentions an MVP, a value-versus-effort score, or any prioritisation method. This is the first gap in the Define section that isn't in `technical-design-process`.
+
+**The process is sound, and the trace from feature to objective is its best part.** Steps 2 and 3 make every feature earn its row by pointing at a business objective or a user need. That's principle 40's *prescribed solution → need* translation done for the whole list. A feature that can't name its objective or need is the first thing to cut, and the cheapest to argue about.
+
+**The score is missing a column: how sure are we?** Value and complexity rated high/medium/low treat a guess and a measured fact the same way. Principle 40 sorted findings into requirements and **assumptions**; this is where that sort should pay off. A "high user value" resting on one stakeholder's hunch is a different bet from one backed by twelve interviews. Intercom's **RICE** score (reach, impact, confidence, effort) exists largely to add that confidence term. Even without adopting RICE, a fourth column of *evidence: measured / reported / assumed* stops confident guesses from winning the MVP.
+
+**"MVP" here means the first release; its coiner meant something narrower.** Eric Ries defined it as the version of a new product that lets a team collect the maximum amount of validated learning about customers with the least effort. By that definition the MVP isn't "the must-haves". It's whatever **tests the riskiest assumption** most cheaply, which sometimes isn't a product at all (a landing page, a manual "concierge" version). The author's process builds a good *first release*. Both are useful; the trap is calling the first release an MVP and then not learning anything from it. Ask which assumption it's meant to test, and how you'll know.
+
+**"Must-have versus nice-to-have" is one axis; the Kano model says there are three.** Kano (1984) separates **basic** features (absence angers people, presence earns nothing), **performance** features (more is better), and **delighters** (unexpected; absence costs nothing, presence wins people over). A value score tends to rank delighters low, because nobody asked for them, so an MVP built by score comes out correct and forgettable. One deliberate delighter is often worth more than the fourth performance feature. Principle 4 (*always surpass expectations*), principle 9 (*people remember the unusual*) and 42's night scene all live in this column.
+
+**"Done is better than perfect" holds for two-way doors, not one-way doors.** Bezos's 2015 shareholder letter split decisions into Type 1, consequential and irreversible or nearly so (one-way doors), and Type 2, reversible (two-way doors). Most MVP decisions are two-way doors: a feature left out can ship next month. But some things in a first release are one-way doors: a **public API** shape, a **data model** that will fill with user data, an **identifier format**, a privacy promise. [`evolvable-apis`](../../plugins/swe-assistant/skills/evolvable-apis/SKILL.md) and [`evolvable-data`](../../plugins/swe-assistant/skills/evolvable-data/SKILL.md) exist because those are expensive to get wrong. So: cut features freely, and don't cut corners on the contracts the first release creates. And as in 42, cut features, not the states of the features you keep.
+
+**Verdict:** `fold`, **held for the Define boundary**: a short prioritisation paragraph in `agile-planning`, before Step 8's backlog work. It would cover: trace every item to an objective or a need; score value, effort **and confidence**; say which assumption the MVP tests; and separate one-way-door decisions (don't rush) from two-way ones (ship and learn). Kano's three categories go in as a check on the ranked list, not as a second scoring system.
+
+**Open question.** High/medium/low scales are quick but bunch everything into "medium". Is a forced ranking (no ties) better for a short list, even if it's slower? Probably yes under about twenty items, and the scale is fine above that. Not worth a rule.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
