@@ -1185,4 +1185,28 @@ Most of these are about **access to decisions**, not personality. A stakeholder 
 
 ---
 
+### 39 — Be a good detective
+
+**What it says.** The first job in the design process is working out what the client is trying to achieve. Send questions before the kickoff: the roles of the people on the project, the target audience, competitors, where they think they need to do better, how they handle updates today, what they'd love if time and money weren't an issue, and who signs off on the work. Then hold a long kickoff (four hours) to go through the answers, clarify requirements, review existing design documentation, understand current workflows, find out what they know about their customers' needs, and brainstorm how to help users reach their goals. Afterwards, write up everything learned around **one clear problem statement**, the project's North Star. The designer's job throughout: make people comfortable, ask the right questions, read between the lines, follow the right hunches.
+
+**The core is already held.** [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 asks stakeholders what problem they perceive, synthesises one problem statement with no solution in it, and circulates it before any design. That is the North Star, with the same instruction to write it down. The skill also separates the people who commission, use and operate the work, which covers the "roles" question. What the chapter adds is a concrete question list and a sequence: **questions in writing first, meeting second, document third.** That order is good engineering practice too. Written questions give people time to find real answers, so the meeting is spent on the disagreements, not on reading.
+
+**"Who will sign off on the work?" answers principle 38's open question.** Two principles in a row have pointed at the same gap: `technical-design-process` asks what stakeholders perceive but never who owns the decision. 38 reached it from the risk side (a slow or absent decision-maker sinks the schedule); 39 puts it on the first question list, before any work starts. Two independent hits make it a confirmed candidate for stage 2, not a maybe.
+
+**"How do they handle updates today?" is the maintenance question in disguise.** For engineering work it becomes *who runs this after launch, and with what?* A design that the client's team can't update is a handover failure, decided at kickoff, not at launch. The skill's "people who operate it" group covers this in principle; the chapter's version is sharper because it asks about the current workflow, which is evidence, rather than intentions.
+
+**"If time and money weren't an issue" is a good question with one trap.** It separates what the client *wants* from what they think they can *afford*, and the unconstrained answer often shows the real goal underneath the requested feature. The trap is expectation: once said out loud, the dream version can become the benchmark the real project is judged against. Label it clearly when asking ("this isn't a commitment, it's to understand the goal") and record it as goals, not scope.
+
+**"What they know about their customers" deserves one follow-up: *how do you know?*** Clients state beliefs about their users with the same confidence whether they come from research, support tickets or a hunch. Asking where each one comes from sorts the brief into **evidence** and **assumption**, and the assumptions are what the project should test first. It also links back to the section's strongest thread (principles 18–27): a client's picture of "the user" is often a demographic proxy.
+
+**"Follow the right hunches" is where the detective metaphor bites back.** The known failure in real investigations is **tunnel vision**: settling on a suspect early, then reading every later fact as confirmation. Findley and Scott found it running through almost every wrongful conviction they studied, across each of the specific causes (*The Multiple Dimensions of Tunnel Vision in Criminal Cases*, 2006 Wisconsin Law Review 291). A good detective treats a hunch as a **hypothesis**, keeps rival explanations alive, and goes looking for the fact that would rule the favourite out. "Read between the lines" carries the same risk. It's a skill when it surfaces what people can't say, and a bias when it supplies what they didn't mean.
+
+**"Make people feel comfortable" is doing real work, not politeness.** People report the actual problem, including their own team's failures, only when it's safe to. That's Edmondson's psychological safety applied to an interview: the quality of the answers depends on it.
+
+**Verdict:** `context`. No skill change now. The question list, the written-first order, the evidence-versus-assumption follow-up and the hunch-as-hypothesis guard are recorded here. The decision-owner gap from 38 is now confirmed by a second principle and goes to stage 2.
+
+**Open question.** Is a four-hour kickoff the right shape for engineering work, or is it a client-services ritual? Engineering teams usually do the same job with a written pre-read and a shorter review (Amazon's silent reading at the start of a meeting is the extreme form). The chapter's real point may be the depth of attention, not the length of the meeting.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
