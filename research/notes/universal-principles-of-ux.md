@@ -1290,4 +1290,26 @@ Each one is honest only if the boundary is visible to users. "Not supported yet"
 
 ---
 
+### 43 — Done is better than perfect
+
+**What it says.** One of the hardest parts of any project is sorting must-have features from nice-to-haves. The author's process for an MVP: (1) build a spreadsheet describing every potential feature in writing, before deciding or building anything; (2) ask business stakeholders, and add features that tie directly to a business objective; (3) add features that map to users' needs. Every feature must be clear, unambiguous and concise. (4) Score each one for business value, user value and technical complexity, on a high/medium/low scale. (5) Regroup with the project team and decide what goes in the MVP and what waits for a later release.
+
+**Nothing in the plugin covers this.** [`agile-planning`](../../plugins/swe-assistant/skills/agile-planning/SKILL.md) Step 8 works down "the prioritized backlog" but never says how it got prioritised, and no skill mentions an MVP, a value-versus-effort score, or any prioritisation method. This is the first gap in the Define section that isn't in `technical-design-process`.
+
+**The process is sound, and the trace from feature to objective is its best part.** Steps 2 and 3 make every feature earn its row by pointing at a business objective or a user need. That's principle 40's *prescribed solution → need* translation done for the whole list. A feature that can't name its objective or need is the first thing to cut, and the cheapest to argue about.
+
+**The score is missing a column: how sure are we?** Value and complexity rated high/medium/low treat a guess and a measured fact the same way. Principle 40 sorted findings into requirements and **assumptions**; this is where that sort should pay off. A "high user value" resting on one stakeholder's hunch is a different bet from one backed by twelve interviews. Intercom's **RICE** score (reach, impact, confidence, effort) exists largely to add that confidence term. Even without adopting RICE, a fourth column of *evidence: measured / reported / assumed* stops confident guesses from winning the MVP.
+
+**"MVP" here means the first release; its coiner meant something narrower.** Eric Ries defined it as the version of a new product that lets a team collect the maximum amount of validated learning about customers with the least effort. By that definition the MVP isn't "the must-haves". It's whatever **tests the riskiest assumption** most cheaply, which sometimes isn't a product at all (a landing page, a manual "concierge" version). The author's process builds a good *first release*. Both are useful; the trap is calling the first release an MVP and then not learning anything from it. Ask which assumption it's meant to test, and how you'll know.
+
+**"Must-have versus nice-to-have" is one axis; the Kano model says there are three.** Kano (1984) separates **basic** features (absence angers people, presence earns nothing), **performance** features (more is better), and **delighters** (unexpected; absence costs nothing, presence wins people over). A value score tends to rank delighters low, because nobody asked for them, so an MVP built by score comes out correct and forgettable. One deliberate delighter is often worth more than the fourth performance feature. Principle 21's distinctiveness and 42's night scene are both in this column.
+
+**"Done is better than perfect" holds for two-way doors, not one-way doors.** Bezos's 2015 shareholder letter split decisions into Type 1, consequential and irreversible or nearly so (one-way doors), and Type 2, reversible (two-way doors). Most MVP decisions are two-way doors: a feature left out can ship next month. But some things in a first release are one-way doors: a **public API** shape, a **data model** that will fill with user data, an **identifier format**, a privacy promise. [`evolvable-apis`](../../plugins/swe-assistant/skills/evolvable-apis/SKILL.md) and [`evolvable-data`](../../plugins/swe-assistant/skills/evolvable-data/SKILL.md) exist because those are expensive to get wrong. So: cut features freely, and don't cut corners on the contracts the first release creates. And as in 42, cut features, not the states of the features you keep.
+
+**Verdict:** `fold`, **held for the Define boundary**: a short prioritisation paragraph in `agile-planning`, before Step 8's backlog work. It would cover: trace every item to an objective or a need; score value, effort **and confidence**; say which assumption the MVP tests; and separate one-way-door decisions (don't rush) from two-way ones (ship and learn). Kano's three categories go in as a check on the ranked list, not as a second scoring system.
+
+**Open question.** High/medium/low scales are quick but bunch everything into "medium". Is a forced ranking (no ties) better for a short list, even if it's slower? Probably yes under about twenty items, and the scale is fine above that. Not worth a rule.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
