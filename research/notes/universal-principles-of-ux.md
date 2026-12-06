@@ -1259,4 +1259,35 @@ Most of these are about **access to decisions**, not personality. A stakeholder 
 
 ---
 
+### 42 — Find shortcuts
+
+**What it says.** Sometimes constraints are tight and the margin for landing a project is small. Then finding shortcuts that meet the requirements *without sacrificing quality* helps a great deal. The example: a product for the 150th anniversary of the American Civil War. The audience is exacting about period detail (buttons, objects and uniforms all have to be accurate), and the date couldn't move. The team set the design **at night**. Darkness meant far less had to be drawn in accurate detail, and what remained could be done properly in the time available.
+
+**This is a third move, and the planning guidance doesn't have it yet.** [`agile-planning`](../../plugins/swe-assistant/skills/agile-planning/SKILL.md) Step 5 (from principle 36) gives two rules for a fixed deadline: *cut breadth, not depth*, and *record "minimal for time" as a decision to revisit*. Both assume the problem stays the same and you do less of it. The night scene does something different: it **changes the problem so the expensive part is no longer required**. Nothing was cut from the experience; the thing that would have needed a month of research simply stopped being visible. That's the toothbrush reframing from 41, used for time instead of for creativity.
+
+**What makes it a shortcut rather than a cut corner: everything still visible has to be right.** The night didn't excuse wrong buttons; it reduced how many buttons had to be right. That's the test to apply: *does this narrow what must be correct, or loosen how correct it must be?* The first is a shortcut. The second is the "reckless" column of Fowler's debt quadrant in [`technical-debt`](../../plugins/swe-assistant/skills/technical-debt/SKILL.md), however it's described at the time.
+
+**Engineering has many night scenes.** Each one shrinks the surface where correctness is demanded, rather than lowering the bar on it:
+
+| Shortcut | What it removes from scope |
+|---|---|
+| Read-only first version | Every write path's validation, conflicts and undo |
+| One locale, one region, one platform | Translation, time zones, legal variation, device testing |
+| A managed service instead of running it | Operations, backups, failover |
+| Build on an existing component library | Designing and testing every control from scratch |
+| Internal users first, behind a flag | Public-facing error states, support load, scale |
+| Say "not supported" clearly | The edge case itself, but with a real message ([`interface-copy`](../../plugins/swe-assistant/skills/interface-copy/SKILL.md)) |
+
+Each one is honest only if the boundary is visible to users. "Not supported yet" is a shortcut. Silently doing the wrong thing for the unsupported case is a defect.
+
+**A shortcut hides scope, so check who it hides it from.** The night scene has an accessibility cost the chapter doesn't mention: a dark, low-contrast scene is harder for people with low vision. More generally, a shortcut that removes a case most users never hit can remove the *whole product* for the few who rely on it. That's principle 37's line again: difficult for everyone in the same way is a design choice; impossible for some people is an exclusion. The shortcut's boundary should fall where it excludes nobody, or be recorded as a known gap.
+
+**And the shortcut produced a better design, not just a faster one.** A night setting is moodier and more distinctive than a daylight one, and it came out of the deadline. That's the inverted-U from 41 working as described: a hard constraint forcing an idea that an open brief wouldn't have produced.
+
+**Verdict:** `fold`, **held for the Define boundary**: a third bullet in `agile-planning` Step 5. *Before cutting, look for a reframing that removes the expensive part. Then hold everything still in scope to full quality, make the boundary visible, and check who it excludes.* The engineering shortcut table is recorded here.
+
+**Open question.** Can you spot a "night scene" deliberately, or only in hindsight? One prompt that might work: *which part of this would take the longest to get right, and what would have to be true for nobody to need it?* Worth trying on a real project before writing it into a skill.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
