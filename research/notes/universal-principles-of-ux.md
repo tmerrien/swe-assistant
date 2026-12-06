@@ -1239,4 +1239,24 @@ Most of these are about **access to decisions**, not personality. A stakeholder 
 
 ---
 
+### 41 — Define the problem statement
+
+**What it says.** Opens with Donald Judd: *"Design has to work, art does not."* Facing an open brief, add some artificial constraints and self-imposed rules. They narrow the possible solutions and allow ideas that wouldn't exist without them; endless scope can be paralysing. But the brief can't be too limiting either; it needs enough room for surprising solutions. "Design a better toothbrush" becomes "design a better way to clean your mouth". Being very literal about the project's goal kick-starts ideation and gives a framework to measure every later decision against.
+
+**The quote is Judd's idea; the wording is a common paraphrase.** His 1993 essay *It's Hard to Find a Good Lamp* draws the line between art and design ("a work of art exists as itself; a chair exists as a chair itself"; a chair that isn't functional and looks only like art is ridiculous). The crisp six-word version is widely attributed to him, but I couldn't trace it to that text. The point stands either way, and it's principle 32's again: design is judged by whether it works.
+
+**The two halves of the chapter are one curve, and there's evidence for its shape.** "Add constraints" and "don't make the brief too narrow" sound like a balance to strike by feel. Acar, Tarakci and van Knippenberg's cross-disciplinary review (*Creativity and Innovation under Constraints*, Journal of Management 45(1), 2019) proposes an **inverted U**: some constraint raises creativity, too little or too much lowers it. They present it as a framework with supporting evidence, not a settled law. It still gives the chapter's advice a direction: if a team is stuck generating nothing, *add* a constraint; if every idea looks the same, *remove* one.
+
+**The toothbrush move has an engineering name: the XY problem.** Someone wants X, decides Y is the way to get it, and asks for help with Y. "Design a better toothbrush" is a Y; "a better way to clean your mouth" is the X. [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 already says stakeholders describe preferred solutions, not root problems, and asks for a problem statement with no solution in it. The chapter adds the **direction of travel**: go up one level by asking *why* (toothbrush → clean mouth), and stop before the statement becomes too abstract to act on ("improve oral health" is up one level too many). Asking *how* takes you back down. One step up is usually enough room for a surprising answer.
+
+**Self-imposed constraints already exist in this repository under other names.** The appetite from principle 36 (a chosen time budget), the **non-goals** convention in [`design-doc`](../../plugins/swe-assistant/skills/design-doc/SKILL.md), and the innovation tokens in [`choose-boring-technology`](../../plugins/swe-assistant/skills/choose-boring-technology/SKILL.md) are all artificial limits chosen up front to narrow the search. The chapter gives them a shared reason: they make the problem small enough to start.
+
+**"A framework to measure every decision against" needs one more property: a way to tell when it's met.** A problem statement guides decisions only if you can test a proposal against it. "Make onboarding better" can't reject anything. "New users reach their first successful run without asking for help" can, and it doubles as the success measure ([`first-run-experience`](../../plugins/swe-assistant/skills/first-run-experience/SKILL.md)'s time-to-first-success is this kind of statement). So the check on a North Star is: *name one plausible proposal this statement would rule out.* If it rules nothing out, it isn't constraining anything yet.
+
+**Verdict:** `context`, with one addition to the Define-boundary fold for `technical-design-process` Step 3: *move up one level with "why", not two*, and *a good problem statement rules something out*. The constraints curve and the XY framing are recorded here.
+
+**Open question.** The chapter treats constraints as something the designer adds to an open brief. In engineering, the more common case is the reverse: the brief arrives **over-constrained**, with a solution, a deadline and a technology already chosen. Is "remove a constraint by asking why it's there" the same move as the toothbrush reframing, or a different skill that needs its own treatment? It sounds closer to [`change-discipline`](../../plugins/swe-assistant/skills/change-discipline/SKILL.md) and Chesterton's fence than to problem definition.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
