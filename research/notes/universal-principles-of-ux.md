@@ -1157,4 +1157,32 @@ The defensible version keeps Rams's condition: **when the user arrives with a ta
 
 ## Define
 
+### 38 — Choose the right client
+
+**What it says.** Say no when you have to, and watch a client's behaviour early in the project for signs of trouble. Do they take forever to answer emails, or are they hard to pin down? Are they overly concerned with fees? Do they understand and respect the UX process? Does the project matter to them? Are they open to new ideas and to change, and innovative themselves? Do you like them? When a bad client slips through anyway, ask what made it bad, why the problem arose, what could have prevented it, and what to carry forward. It closes on Tolstoy: *"All happy families are alike; each unhappy family is unhappy in its own way."*
+
+**Most engineers don't choose their client, but they do choose what they say yes to.** The agency framing doesn't transfer directly: an employed engineer can't turn away a product manager. What does transfer is everything below that level. Which project to volunteer for, which request to accept as scoped, which team to join, which stakeholder to build a design around. The checklist reads as a list of **project risk signals**, and each has an engineering form:
+
+| Client signal | What it predicts in an engineering project |
+|---|---|
+| Slow to answer, hard to pin down | **Decision latency.** Every open question waits on them, and the schedule slips by their response time, not your build time |
+| Fixated on cost | Scope fights, and quality is the first thing traded away (principle 36's cut-the-states trap) |
+| Doesn't respect the process | Design review and testing get skipped "this once", every time |
+| Doesn't care about the project | No one to make the hard call, and no one to defend the work when priorities shift |
+| Closed to new ideas or change | The first plan is the only plan, even after evidence says otherwise |
+
+Most of these are about **access to decisions**, not personality. A stakeholder who is slow, absent or indifferent can't resolve ambiguity. [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) asks stakeholders what problem they perceive, and separates them from users, but it never asks who *decides*. So the real early test is mechanical: *when we need a decision, who makes it, and how fast?* If the answer is "unclear" or "weeks", that is the risk to raise before committing, whatever anyone's manner.
+
+**"Do you like them?" is the one signal that needs a guard.** Liking matters for a long engagement, and the book is right to count it. It's also the signal most open to **affinity bias**: we like people who resemble us, and "I don't like them" can be the label on a difference in style, background or seniority rather than a real risk. Use it as a prompt to ask *what specifically* would make the work hard, and act on the answer, not the feeling.
+
+**The four retrospective questions are good, but the first one points at the wrong thing.** *"What is it that made them bad?"* frames the client as the cause. The other three (why it arose, how to prevent it, what to carry forward) are already the shape of a blameless review, the same one [`incident-response`](../../plugins/swe-assistant/skills/incident-response/SKILL.md) and [`team-rituals`](../../plugins/swe-assistant/skills/team-rituals/SKILL.md) use. Asked blamelessly, the first question becomes *what about the engagement went wrong*. That usually turns up something you controlled: a missed early signal, a scope nobody wrote down, a process the client was never shown. "Bad client" is often the name for a mismatch that both sides could have caught at the start.
+
+**Tolstoy's line has a name and a useful reading.** Jared Diamond called it the **Anna Karenina principle** (*Guns, Germs, and Steel*, 1997): success needs *every one* of several conditions to hold, so failure can come from *any* of them, which is why failures look so varied. Applied here, the checklist isn't a score to total. A project with a sharp, engaged, open stakeholder can still fail on one missing condition, such as nobody with authority to decide. Each item is a **necessary condition**, so look for the one that's absent rather than averaging the rest.
+
+**Verdict:** `context`. No skill change now. Most of the working parts are held already: blameless review in `incident-response` and `team-rituals`, and choosing projects for growth in [`growth-self-check`](../../plugins/swe-assistant/skills/growth-self-check/SKILL.md). Recorded here: the risk-signal table, the affinity-bias guard, the blameless rewording of the first question, and the necessary-conditions reading.
+
+**Open question.** "When we need a decision, who makes it, and how fast?" is cheap to ask and predicts a lot, and checking the skill text shows it isn't there: `technical-design-process` covers what stakeholders perceive, not who owns the call. That makes it a real gap, but a one-line one. Should it go into the stakeholder step now, or wait for stage 2's consolidation so it lands in whichever skill survives? Leaning wait, since stage 2 may merge that skill.
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
