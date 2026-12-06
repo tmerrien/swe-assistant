@@ -1,46 +1,32 @@
-# SWE Assistant
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/banner-dark.svg"><img src="./assets/brand/banner.svg" alt="SWE Assistant" width="100%"></picture></h1>
 
-**Engineering judgment for Claude Code, at the moment a decision gets made.**
+[![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-85CED1.svg?labelColor=12343A)](./LICENSE)
+[![Skills: 50](https://img.shields.io/badge/skills-50-85CED1.svg?labelColor=12343A)](#skills)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21982920.svg)](https://doi.org/10.5281/zenodo.21982920)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Skills: 50](https://img.shields.io/badge/skills-50-blue.svg)](#skills)
-[![Plugin: Claude](https://img.shields.io/badge/plugin-Claude-purple.svg)](https://code.claude.com/docs/en/plugins/overview)
+A Claude Code plugin of **50 skills from the software engineering literature**. When you, or Claude on your behalf, are about to commit to a decision, Claude brings in the right one and asks what a senior engineer would ask first.
 
-AI writes the migration, the endpoint, the release script. What it doesn't do on its own is stop and ask the questions a senior engineer would ask first: *who else reads this table? Does this change break existing clients? What's the way back if the rollout goes wrong?*
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/about-to-dark.svg"><img src="./assets/brand/about-to.svg" alt="You're about to rename a column, break an API, add a dependency, cut a release, build a form or rewrite a module. Claude brings the matching skill: evolvable-data, evolvable-apis, dependency-management, release-hygiene, interface-decisions, change-discipline." width="100%"></picture>
 
-SWE Assistant is a Claude Code plugin of **50 skills drawn from established engineering literature**. Claude reaches for one when you, or Claude on your behalf, are about to commit to a direction: a schema change, an API break, a release, a new dependency, an interface decision, a design review. The skill brings the frame, the checklist and the right question into that moment. It coaches the thinking rather than replacing it.
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/example-dark.svg"><img src="./assets/brand/example.svg" alt="Example: you ask for a schema change with a backfill; Claude names the evolvable-data skill and asks whether anything outside the service reads the table before writing it." width="100%"></picture>
 
-```text
-You:     Add a region column to accounts and backfill it from the address table.
+<sub>Illustrative. The wording varies.</sub>
 
-Claude:  Using swe-assistant:evolvable-data, since this is a schema change with a backfill.
-         Before I write it: does anything outside this service read `accounts`?
-         If so, this should go expand-and-contract (add the column, backfill in batches,
-         switch reads, then enforce NOT NULL) rather than one migration...
-```
-<sub>Illustrative. The wording varies; naming the skill and why is part of the protocol.</sub>
-
-## Install
-
-In Claude Code:
+<h2 id="install"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-install-dark.svg"><img src="./assets/brand/h-install.svg" alt="Install" height="26"></picture></h2>
 
 ```
 /plugin marketplace add tmerrien/swe-assistant
 /plugin install swe-assistant@swe-assistant
 ```
 
-**Then turn on auto-update.** Claude Code auto-updates official marketplaces only. Third-party ones like this stay on the version you installed until you update them. Open `/plugin` → **Marketplaces** → `swe-assistant` → enable auto-update. Without it, fixes never reach you.
+**Turn on auto-update:** `/plugin` → **Marketplaces** → `swe-assistant`. Third-party marketplaces don't update on their own.
 
-Run `/reload-plugins` (or start a new session), then try one of these:
+Then `/reload-plugins` and try:
 
 ```
 I need to rename the user_name column to username in production. How should I do it?
-Should we add Kafka for this, or is there something we already run that would do?
-I'm on call for the first time next week. What should I set up before it starts?
 ```
 
-Each should bring in a skill (`evolvable-data`, `choose-boring-technology`, `on-call-shift`), and Claude should say which one and why.
+Claude should name the skill it used (`evolvable-data`) and why.
 
 <details>
 <summary><b>Claude desktop, manual install, and troubleshooting</b></summary>
@@ -57,18 +43,32 @@ Each should bring in a skill (`evolvable-data`, `choose-boring-technology`, `on-
 
 </details>
 
-## How it works
+<h2 id="how-it-works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-how-it-works-dark.svg"><img src="./assets/brand/h-how-it-works.svg" alt="How it works" height="26"></picture></h2>
 
-- **Skills** are Markdown files Claude can load. Each one describes a situation, gives a frame drawn from named sources and a short protocol, and says when *not* to use it. You can read any of them directly; they're useful without an AI.
-- **A session protocol** tells Claude *when* to reach for one: at decision points, when you're weighing options or unsure, and when you ask for a review. Not on routine execution. It's delivered at session start, after compaction, and periodically in long sessions, so a session you keep open for weeks gets it too.
-- **You can call any skill by name:** `/swe-assistant:design-doc`, `/swe-assistant:growth-self-check`. The career and growth skills are mostly used this way, because nobody announces "I'm hitting a growth obstacle" mid-task.
-- **Nothing leaves your machine.** The hooks log skill usage to `~/.claude/swe-assistant/` so you can see what fired. Your prompt text is recorded only if you opt in. Details are in the [hooks README](./plugins/swe-assistant/hooks/README.md).
+- **Skills** are Markdown files: a situation, a frame from named sources, a short protocol, and when *not* to use it. Readable without an AI.
+- **A session protocol** tells Claude to reach for one at decision points, not on routine work.
+- **Call any skill by name:** `/swe-assistant:design-doc`. Career skills are mostly used this way.
+- **Nothing leaves your machine.** Usage logs stay in `~/.claude/swe-assistant/`; prompt text only if you opt in. See the [hooks README](./plugins/swe-assistant/hooks/README.md).
 
-## Skills
+<h2 id="skills"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-skills-dark.svg"><img src="./assets/brand/h-skills.svg" alt="Skills" height="26"></picture></h2>
 
 Grouped by the moment they're for.
 
-**Deciding what to build, and how**
+<p>
+<a href="#deciding"><img src="./assets/brand/tile-deciding.svg" alt="Deciding" width="49%"></a>
+<a href="#contracts"><img src="./assets/brand/tile-contracts.svg" alt="Contracts and data" width="49%"></a>
+<a href="#code"><img src="./assets/brand/tile-code.svg" alt="Solid code" width="49%"></a>
+<a href="#shipping"><img src="./assets/brand/tile-shipping.svg" alt="Shipping" width="49%"></a>
+<a href="#production"><img src="./assets/brand/tile-production.svg" alt="Production" width="49%"></a>
+<a href="#interfaces"><img src="./assets/brand/tile-interfaces.svg" alt="Interfaces" width="49%"></a>
+<a href="#people"><img src="./assets/brand/tile-people.svg" alt="People" width="49%"></a>
+<a href="#growth"><img src="./assets/brand/tile-growth.svg" alt="Growth" width="49%"></a>
+</p>
+
+<a name="deciding"></a>
+
+<details>
+<summary><b>Deciding what to build, and how</b> · 8 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -81,7 +81,12 @@ Grouped by the moment they're for.
 | [`software-entropy`](./plugins/swe-assistant/skills/software-entropy/SKILL.md) | "This codebase is a mess", before it turns into blame |
 | [`stress-test-understanding`](./plugins/swe-assistant/skills/stress-test-understanding/SKILL.md) | Poking holes in your own plan or mental model before you defend it |
 
-**Changing contracts and data**
+</details>
+
+<a name="contracts"></a>
+
+<details>
+<summary><b>Changing contracts and data</b> · 5 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -91,7 +96,12 @@ Grouped by the moment they're for.
 | [`dependency-management`](./plugins/swe-assistant/skills/dependency-management/SKILL.md) | Adding or pinning a library, version conflicts, licences |
 | [`idempotency`](./plugins/swe-assistant/skills/idempotency/SKILL.md) | An operation that may run twice: retries, webhooks, queue replays |
 
-**Writing code that holds up**
+</details>
+
+<a name="code"></a>
+
+<details>
+<summary><b>Writing code that holds up</b> · 7 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -103,7 +113,12 @@ Grouped by the moment they're for.
 | [`mocking`](./plugins/swe-assistant/skills/mocking/SKILL.md) | Whether and how to mock a dependency |
 | [`test-determinism`](./plugins/swe-assistant/skills/test-determinism/SKILL.md) | A flaky test |
 
-**Shipping**
+</details>
+
+<a name="shipping"></a>
+
+<details>
+<summary><b>Shipping</b> · 5 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -113,7 +128,12 @@ Grouped by the moment they're for.
 | [`deployment-discipline`](./plugins/swe-assistant/skills/deployment-discipline/SKILL.md) | Automated, atomic, independently deployable services |
 | [`progressive-rollout`](./plugins/swe-assistant/skills/progressive-rollout/SKILL.md) | Flags, canaries, dark launches, the way back |
 
-**Running it in production**
+</details>
+
+<a name="production"></a>
+
+<details>
+<summary><b>Running it in production</b> · 7 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -125,7 +145,12 @@ Grouped by the moment they're for.
 | [`metrics`](./plugins/swe-assistant/skills/metrics/SKILL.md) | Counter, gauge or histogram; SLOs; task success |
 | [`tracing`](./plugins/swe-assistant/skills/tracing/SKILL.md) | Following a request across services |
 
-**Interfaces people use**
+</details>
+
+<a name="interfaces"></a>
+
+<details>
+<summary><b>Interfaces people use</b> · 6 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -136,7 +161,12 @@ Grouped by the moment they're for.
 | [`first-run-experience`](./plugins/swe-assistant/skills/first-run-experience/SKILL.md) | READMEs, quickstarts, the first thing a newcomer meets |
 | [`design-ethics`](./plugins/swe-assistant/skills/design-ethics/SKILL.md) | A design that may work against the person using it |
 
-**Working with people**
+</details>
+
+<a name="people"></a>
+
+<details>
+<summary><b>Working with people</b> · 5 skills</summary>
 
 | Skill | When |
 |---|---|
@@ -146,7 +176,14 @@ Grouped by the moment they're for.
 | [`team-rituals`](./plugins/swe-assistant/skills/team-rituals/SKILL.md) | Standups, reviews and retros that change something |
 | [`working-with-managers`](./plugins/swe-assistant/skills/working-with-managers/SKILL.md) | 1:1s, status updates, OKRs, self-reviews |
 
-**Your own growth.** Usually called by name: `/swe-assistant:<skill>`.
+</details>
+
+<a name="growth"></a>
+
+<details>
+<summary><b>Your own growth</b> · 7 skills</summary>
+
+Usually called by name: `/swe-assistant:<skill>`.
 
 | Skill | When |
 |---|---|
@@ -158,20 +195,13 @@ Grouped by the moment they're for.
 | [`growth-obstacles`](./plugins/swe-assistant/skills/growth-obstacles/SKILL.md) | Impostor feelings, or confidence running ahead of the evidence |
 | [`learning-toolkit`](./plugins/swe-assistant/skills/learning-toolkit/SKILL.md) | Deliberately learning a codebase, tool or domain |
 
-## What it's built on
+</details>
 
-Every skill names the sources it draws on, and paraphrases rather than reproduces them. The backbone is Riccomini & Ryaboy's *The Missing Readme* (2021). Major contributors include Feathers on legacy code, Ousterhout and Hickey on complexity, Kleppmann on schema evolution, McKinley on boring technology, and Pereyra's *Universal Principles of UX* for the interface skills. Where that book cites research, the research was checked first. The full source tracker, showing what has been read and where it was folded in, is [`research/READING-LIST.md`](./research/READING-LIST.md).
+<h2 id="built-on"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-built-on-dark.svg"><img src="./assets/brand/h-built-on.svg" alt="Built on" height="26"></picture></h2>
 
-Six principles govern every skill ([`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md)):
+Every skill names its sources and paraphrases them. The backbone is Riccomini & Ryaboy's *The Missing Readme*, with Feathers, Ousterhout, Hickey, Kleppmann, McKinley and Pereyra's *Universal Principles of UX*. The method is in [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md); the reading tracker is [`research/READING-LIST.md`](./research/READING-LIST.md).
 
-1. **Prompt the thinking, don't replace it.**
-2. **Trigger on situations, not topics.**
-3. **Synthesize sources; don't enshrine any one of them.**
-4. **Cite what shaped the skill.**
-5. **Paraphrase, don't reproduce.**
-6. **Preserve productive disagreement.** Where good engineers genuinely disagree, the skill carries both positions and the condition that decides between them.
-
-**Honest limits.** There is no empirical evidence yet that these skills improve outcomes, and the skill set is one author's reading. [`docs/LIMITATIONS.md`](./docs/LIMITATIONS.md) lists what isn't established. The plugin's own usage is measured, misses are logged in [`research/MISFIRE-LOG.md`](./research/MISFIRE-LOG.md), and the [changelog](./CHANGELOG.md) records what that evidence changed.
+**Honest limits.** There's no empirical evidence yet that these skills improve outcomes, and the set is one author's reading. See [`docs/LIMITATIONS.md`](./docs/LIMITATIONS.md) and the [misfire log](./research/MISFIRE-LOG.md).
 
 <details>
 <summary><b>Primary sources</b></summary>
@@ -197,16 +227,22 @@ Six principles govern every skill ([`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md
 
 </details>
 
-## For educators and researchers
+<h2 id="more"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-more-dark.svg"><img src="./assets/brand/h-more.svg" alt="More" height="26"></picture></h2>
 
-The project is also a **method** for packaging engineering practice as situation-triggered AI coaching, with this plugin as one worked example. Fork it, disagree with it, and build your own from your own sources.
+<details>
+<summary><b>For educators and researchers</b></summary>
 
-- [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md): the construction method, specified so others can apply it
+The project is also a **method** for packaging engineering practice as situation-triggered AI coaching. Fork it, disagree with it, build your own.
+
+- [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md): the construction method and its six principles
 - [`docs/THEORETICAL-FOUNDATIONS.md`](./docs/THEORETICAL-FOUNDATIONS.md): competence stages, deliberate practice, scaffolding, cognitive load
 - [`docs/FOR-EDUCATORS.md`](./docs/FOR-EDUCATORS.md): course integrations, assignments, discussion prompts
-- [`docs/OBJECTIVES.md`](./docs/OBJECTIVES.md) and [`docs/JOURNEY.md`](./docs/JOURNEY.md): the four-pillar competence model and the five-stage career map the skills are tagged against
+- [`docs/OBJECTIVES.md`](./docs/OBJECTIVES.md) and [`docs/JOURNEY.md`](./docs/JOURNEY.md): the competence model and career map the skills are tagged against
 
-## Repository layout
+</details>
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 .claude-plugin/marketplace.json     marketplace manifest
@@ -220,20 +256,23 @@ scripts/                            maintainer tools: misfire report, version bu
 .github/workflows/                  checks on every PR; automatic release, tag and Zenodo archive on merge
 ```
 
-## Contributing
+</details>
 
-Issues and pull requests are welcome: new skills for uncovered situations, sources folded into existing skills, and especially **reports of a skill that should have fired and didn't, or fired when it shouldn't have**. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+<details>
+<summary><b>Cite</b></summary>
 
-## Cite
-
-Machine-readable citation: [`CITATION.cff`](./CITATION.cff), which GitHub shows as *Cite this repository*. Each release is archived on Zenodo, and the DOI above always resolves to the latest.
+Machine-readable: [`CITATION.cff`](./CITATION.cff) (*Cite this repository* on GitHub). Each release is archived on Zenodo; [this DOI](https://doi.org/10.5281/zenodo.21982920) always resolves to the latest.
 
 > Merrien, T. (2026). *SWE Assistant* [Software]. Zenodo. https://doi.org/10.5281/zenodo.21982920
 
-For attribution in derived works: *Based on SWE Assistant by T. Merrien (CC BY 4.0). https://github.com/tmerrien/swe-assistant*
+For derived works: *Based on SWE Assistant by T. Merrien (CC BY 4.0). https://github.com/tmerrien/swe-assistant*
 
-## License
+</details>
 
-[CC BY 4.0](./LICENSE). Share and adapt for any purpose, including commercial use, with attribution. **The project name artwork (banners, social preview, `assets/brand/`) is excluded:** it stays © Tanguy Merrien and may set the name in third-party fonts that aren't licensed for reuse. See [`LICENSE`](./LICENSE). The ideas paraphrased in the skills remain the intellectual property of their authors and are credited inline; forks must keep those attributions.
+**Contributing.** Issues and PRs welcome, especially a skill that should have fired and didn't, or fired when it shouldn't have. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
+<h2 id="license"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-license-dark.svg"><img src="./assets/brand/h-license.svg" alt="License" height="26"></picture></h2>
+
+[CC BY 4.0](./LICENSE): share and adapt, including commercially, with attribution. **The name artwork (banners, social preview, `assets/brand/`) is excluded** and stays © Tanguy Merrien; it uses a third-party font that isn't licensed for reuse. Ideas paraphrased in the skills belong to their authors and are credited inline; forks must keep those credits.
 
 Maintained by Tanguy Merrien (`tmerrien@outlook.com`).

@@ -132,7 +132,7 @@ def badge_count() -> int:
     """What README.md currently claims. -1 if the badge is missing."""
     try:
         with open(README, encoding="utf-8") as fh:
-            m = re.search(r"skills-(\d+)-blue", fh.read())
+            m = re.search(r"skills-(\d+)-85CED1", fh.read())
         return int(m.group(1)) if m else -1
     except OSError:
         return -1
@@ -148,7 +148,7 @@ def write_badge(count: int) -> bool:
     with open(README, encoding="utf-8") as fh:
         text = fh.read()
     new = re.sub(r"Skills: \d+", f"Skills: {count}", text)
-    new = re.sub(r"skills-\d+-blue", f"skills-{count}-blue", new)
+    new = re.sub(r"skills-\d+-85CED1", f"skills-{count}-85CED1", new)
     if new == text:
         return False
     with open(README, "w", encoding="utf-8", newline="\n") as fh:
