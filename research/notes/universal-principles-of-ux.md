@@ -1209,4 +1209,34 @@ Most of these are about **access to decisions**, not personality. A stakeholder 
 
 ---
 
+### 40 — Gather requirements
+
+**What it says.** Besides reading the documentation, start each project by interviewing business stakeholders and potential end users: 30 minutes, open-ended questions, loose enough that topics can be explored. The goal is to get the stakeholders' knowledge while understanding how end users actually experience the product. Good stakeholder questions: *What have you already tried? Why is this project important now? How will this change be perceived inside the company?* Good customer questions: *What has your experience with this product been like so far? Do you remember a time you were frustrated? Talk me through how you approach this task.* Afterwards, write a document summarising the key findings, highlighting any **assumptions, requirements, or prescriptive solutions** that came up, and bring it back to the core team to work through. The end goal is to understand what really matters.
+
+**The customer questions work for a reason the chapter doesn't state: they ask about the past, not the future.** "Do you remember a time…" and "talk me through how you…" ask for **specific past behaviour**. Questions like "would you use…?" or "would this help?" ask for predictions, and people answer them generously and wrongly. This is the core rule of Fitzpatrick's *The Mom Test* (2013), and older than that, Flanagan's **critical incident technique** (1954): ask for one concrete recent case, then dig into it. The chapter's three questions are good examples. The rule is what lets you write a fourth.
+
+**Each stakeholder question has a job.**
+
+| Question | What it surfaces |
+|---|---|
+| What have you already tried? | Prior art, and the fences already built: why the last attempt failed is usually the best requirement you'll get (principle 29, Chesterton) |
+| Why is this important now? | The real driver and the deadline behind it, which is principle 36's *appetite* |
+| How will it be perceived inside the company? | Who loses something, and so who will resist; the politics 38 warned about |
+
+**The three-bucket summary is the most useful technique in the chapter.** Tagging every finding as a **requirement**, an **assumption** or a **prescribed solution** is a concrete version of what [`technical-design-process`](../../plugins/swe-assistant/skills/technical-design-process/SKILL.md) Step 3 says in general ("stakeholders describe symptoms and preferred solutions, not root problems"). It makes the sorting a step, not a judgment call. Each bucket then has an obvious next move:
+
+- **Requirement:** keep it, and note who said it, because it may conflict with someone else's.
+- **Assumption:** test it, starting with the ones the design depends on most. This is 39's *how do you know?*, applied in bulk.
+- **Prescribed solution:** translate it back into a need by asking *what would that let you do?* Then keep the need and hold the solution as one option among several.
+
+**How many interviews?** The chapter doesn't say. The best-known evidence is Guest, Bunce and Johnson (*How Many Interviews Are Enough?*, Field Methods 18(1), 2006): in their data, themes saturated within the first twelve interviews, with the main ones present by six. That was for a fairly homogeneous group, so treat it as **per user group**, not per project. A product with three distinct kinds of user needs three sets.
+
+**The engineering form: engineers rarely run interviews, but the same rules apply to what they already do.** Talking to the ops team before building a tool ([`operational-tools`](../../plugins/swe-assistant/skills/operational-tools/SKILL.md)), asking a stakeholder what's wrong, reading support tickets, sitting in on a support call. In each case, ask for the last real occurrence, not an opinion; and sort what comes back into the three buckets. **No skill currently says how to ask**, only *that* you should. That's a real gap, and a small one.
+
+**Verdict:** `fold`, **held for the Define boundary**, alongside 38 and 39's decision-owner item. All three land in `technical-design-process` Step 3: who decides and signs off (38, 39); ask about specific past events, not predictions (40); sort findings into requirement, assumption and prescribed solution (40). Doing them together at the section boundary avoids three small edits to a skill that stage 2 may restructure.
+
+**Open question.** The chapter interviews "business stakeholders and potential end users" as two groups. The third group that `technical-design-process` names, **the people who operate it**, is missing, and they're often the ones engineers can actually reach. Is "interview the operators" worth naming explicitly in the fold, or does `operational-tools` already carry it far enough?
+
+---
+
 <!-- Next entry goes here. Keep the four-part shape. -->
