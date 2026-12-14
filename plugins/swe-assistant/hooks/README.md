@@ -7,7 +7,7 @@ The 50 skills work without these hooks. What the hooks add is a standing rule fo
 | File | Event | What it does |
 |---|---|---|
 | `../scripts/swe-session-start.py` | `SessionStart` (every source, including after compaction) | Gives Claude the protocol, and logs the session start |
-| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | Delivers the protocol to long-running sessions. Runs the old keyword matcher in **shadow mode** (logs, injects nothing) |
+| `../scripts/swe-skill-router.py` | `UserPromptSubmit` | Delivers the protocol to long-running sessions. When the user names swe-assistant in a message, tells Claude to invoke the fitting skill before answering. Runs the old keyword matcher in **shadow mode** (logs, injects nothing) |
 | `../scripts/swe-skill-invocations.py` | `PostToolUse` (matcher `Skill`) | Records which skill was actually invoked |
 
 ## The protocol
@@ -46,7 +46,7 @@ Every hook appends one JSON line per event to `~/.claude/swe-assistant/events-<h
 |---|---|---|
 | `session_start` | session-start hook | the session and how it started (`startup`, `resume`, `compact`…) |
 | `protocol_refresh` | prompt hook | a mid-session delivery of the protocol |
-| `route` | prompt hook | what the shadow matcher *would* have suggested, and whether it was in shadow mode |
+| `route` | prompt hook | what the shadow matcher *would* have suggested, whether it was in shadow mode, and `named: true` when the user named the plugin |
 | `invoke` | `PostToolUse` hook | every Skill call, from any plugin; subagent calls carry `agent_id` |
 
 `scripts/misfire-report.py` in the repository root turns these into triage candidates: skills invoked, skills never invoked, and the shadow matcher's view for comparison. It finds candidates; diagnosis goes in `research/MISFIRE-LOG.md` by hand.

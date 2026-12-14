@@ -1,6 +1,6 @@
 ---
 name: first-run-experience
-description: Use when the user is building or writing the thing someone else will encounter for the first time — a README or quickstart for a library or service they own, setup and install instructions, a CLI's first-run behaviour, or onboarding material for a new hire they will receive. Triggers include "nobody uses our library", "people keep asking the same setup question", "how do I document this service", "writing onboarding docs", "our getting-started guide is confusing", or noticing that new users get stuck where the author never does. Treats the first encounter as its own problem with its own failure mode — the author cannot perceive what the newcomer cannot see — and supplies time-to-first-success as the metric, the copy-paste test, and watching rather than asking. When the user is themselves the newcomer, route to new-team-onboarding. For operator tooling, route to operational-tools. For the wording of one message, route to interface-copy.
+description: Use when building what someone meets first, a README, quickstart, install steps, a CLI's first run, or onboarding material for a new hire.
 ---
 
 # first-run-experience

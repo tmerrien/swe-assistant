@@ -1,6 +1,6 @@
 ---
 name: software-entropy
-description: Use when the user is expressing frustration with the messiness, inconsistency, or chaos of a codebase — especially when the frustration is tipping into blame of past developers or "whoever wrote this". Triggers include "this codebase is a mess", "whoever wrote this is an idiot", "why is this so chaotic", or asking why a codebase is the way it is. Reframes mess as a natural side effect of change — differing styles, evolving requirements and stacks, accumulated fixes, and context drifting under code nobody has touched — rather than malice or incompetence, then surfaces what actually helps. Routes to technical-debt for specific debt needing management. Skip when reporting an actual bug, proposing specific cleanup work, or reviewing a current PR.
+description: Use when the user is frustrated by a messy codebase or blames whoever wrote it, to reframe mess as a side effect of change and find what actually helps.
 ---
 
 # software-entropy

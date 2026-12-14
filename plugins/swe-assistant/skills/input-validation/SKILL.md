@@ -1,6 +1,6 @@
 ---
 name: input-validation
-description: Use when the user is writing code that handles input from outside the trust boundary — user input, network requests, file uploads, environment variables, query parameters, request bodies, message-queue payloads, or third-party API responses. Triggers include "I'm validating user input", "how do I sanitize this", "is this SQL injection safe", "preventing XSS", or questions about OWASP. Covers never trusting input, rejecting it early, validating format and range, escaping for the downstream context, and preferring mature libraries. Skip for purely internal data flow, for code reviews (route to code-review), or for general make-this-safer requests (route to defensive-programming).
+description: Use when code handles input from outside the trust boundary, user input, requests, uploads, env vars, third-party responses, including injection and XSS risks.
 ---
 
 # input-validation

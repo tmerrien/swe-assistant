@@ -1,6 +1,6 @@
 ---
 name: change-discipline
-description: Use when the user is considering a meaningful change to the way things already work — rewriting a module or system, bypassing a team standard or convention, forking a library instead of contributing upstream, or swapping one technology for another. Triggers include "I want to rewrite this", "let me migrate us from X to Y", "I'm going to fork the library to fix this", or "I don't agree with our coding standards". Uses Horowitz's 10x-better rule as the decision criterion. For new-technology evaluation specifically, route to choose-boring-technology. Skip for small in-flight refactors, code reviews, or active incidents.
+description: Use before rewriting a system, forking a library, bypassing a team standard, or swapping one technology for another. Applies the 10x-better test. Not for small refactors.
 ---
 
 # change-discipline

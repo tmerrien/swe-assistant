@@ -1,6 +1,6 @@
 ---
 name: design-ethics
-description: Use when a design decision may work against the person using it — a pre-checked consent box, an opt-in default, cancellation made harder than signup, an obscured price or recurring charge, urgency or scarcity that is not real, a quiet decline button beside a loud accept, bundled consents, or repeated nagging until a user relents. Also fires when the user asks whether something counts as a dark pattern, says a request feels wrong but cannot say why, or is weighing a growth or conversion tactic against user interest. Teaches transferable tests rather than a taxonomy to memorize, explains the habituation mechanism that makes these patterns work on attentive people, and covers raising the concern as consent validity and regulatory risk rather than morality. Should be raised unprompted when a design under discussion looks manipulative. Do not trigger for genuinely protective friction such as a confirmation before a destructive action (route to operational-tools), or for legitimate contested design calls like minimal versus rich (route to interface-tradeoffs) — treating every design disagreement as an ethical one devalues the times it matters.
+description: Use when a design may work against its user, pre-checked consent, hard cancellation, hidden charges, fake urgency, nagging. Raise it unprompted when a design looks manipulative.
 ---
 
 # design-ethics

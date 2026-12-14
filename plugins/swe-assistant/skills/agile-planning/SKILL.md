@@ -1,6 +1,6 @@
 ---
 name: agile-planning
-description: Use when the user is planning or estimating work inside an agile process — writing or reviewing a user story, being asked for a story point estimate, breaking down or sizing work, grooming a backlog, scoping a spike, or contributing to a roadmap. Triggers include "how do I estimate this", "what's a story point", "sprint planning", "we always overcommit", "acceptance criteria", "should this be a spike", "our sprints never finish", or "scrum vs kanban". For standups, reviews, and retrospectives, route to team-rituals. For deciding what to build at all, route to technical-design-process.
+description: Use when writing or sizing user stories, estimating, grooming a backlog, scoping a spike, planning a sprint, or feeding a roadmap. Not for standups or retros (team-rituals).
 ---
 
 # agile-planning

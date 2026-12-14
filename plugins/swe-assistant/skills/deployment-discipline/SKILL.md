@@ -1,6 +1,6 @@
 ---
 name: deployment-discipline
-description: Use when the user is designing, automating, hardening, or debugging how built and published packages get installed onto the machines that run them. Triggers include "how should we deploy this", "our deploys are manual", "our deploy broke halfway through", "we can't roll back cleanly", "deploy A before B", or "make deploys atomic". Covers automating deploys, making them atomic via install-and-flip, and designing applications to deploy independently — backward and forward compatibility, no ordering dependencies. For the build that produces the package, route to build-and-package. For release repos or release notes, route to release-hygiene. For gradual traffic shifting after deploy, route to progressive-rollout.
+description: Use when deciding how builds get installed where they run, automating or fixing deploys, making them atomic and safe to roll back, or removing ordering between services.
 ---
 
 # deployment-discipline

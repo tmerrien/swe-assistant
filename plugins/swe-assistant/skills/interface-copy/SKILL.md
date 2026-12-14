@@ -1,6 +1,6 @@
 ---
 name: interface-copy
-description: Use when the user is writing or revising the words inside a product — button labels, error messages, empty states, confirmation dialogs, permission prompts, form labels and helper text, tooltips, or notification copy. Triggers include asking what an error should say, what to call a button, what to show when a list is empty, saying a screen "feels off" or "sounds robotic" without knowing why, or reaching for a layout change when the text is what is failing. Leads with the observation engineers routinely miss — most of an interface is words, so the writing largely is the design. Covers scannability, addressing the user as "you", the read-aloud test, error messages that say what happened and what to do next, and when precision must beat warmth. Do not trigger for design docs, commit messages, or status updates, which have their own skills, or for marketing copy.
+description: Use when choosing the words in a product, button labels, errors, empty states, dialogs, notifications, tooltips, or when text sounds robotic. Not for docs or marketing.
 ---
 
 # interface-copy

@@ -308,6 +308,26 @@ def recent_human_text(payload: dict) -> list:
     return texts  # newest first
 
 
+# The user naming the plugin is the clearest signal there is, and the 2026-12-14
+# check-in found it ignored (2026-12-05: "I'm sure swe-assistant can tell you
+# exactly why", no skill followed). Unlike the keyword table this cannot
+# misfire on ordinary work, so it is never shadowed. A slash command already
+# invokes its skill, so a prompt that starts with one is left alone.
+NAMED = re.compile(r"\bswe[- ]?assistant\b", re.IGNORECASE)
+SLASH = re.compile(r"^\s*/swe-assistant:")
+NAMED_CONTEXT = (
+    "[swe-assistant] The user named swe-assistant in this message. Before answering, "
+    "invoke the swe-assistant skill that fits what they are asking about with the Skill "
+    "tool, even if you used it earlier in this session: its text may no longer be in "
+    "context. Say in one clause which skill you used and why."
+)
+
+
+def named_plugin(prompt: str) -> bool:
+    text = STRIP_BLOCKS.sub("", prompt)
+    return bool(NAMED.search(text)) and not SLASH.match(text)
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
@@ -375,27 +395,35 @@ def main() -> int:
     if os.environ.get("SWE_ASSISTANT_LOG_PROMPTS") not in (None, "", "0"):
         record["prompt"] = prompt
     record["shadow"] = SHADOW
+    named = named_plugin(prompt)
+    if named:
+        record["named"] = True
     refresh = protocol_due(payload.get("session_id"))
     log_event(record)
 
+    parts = []
     if refresh:
         protocol = load_protocol()
         if protocol:
             log_event({"event": "protocol_refresh", "session_id": payload.get("session_id")})
-            print(json.dumps({
-                "hookSpecificOutput": {
-                    "hookEventName": "UserPromptSubmit",
-                    "additionalContext": protocol,
-                },
-                "suppressOutput": True,
-            }))
-            return 0
+            parts.append(protocol)
+    if named:
+        parts.append(NAMED_CONTEXT)
+    if parts:
+        print(json.dumps({
+            "hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit",
+                "additionalContext": "\n\n".join(parts),
+            },
+            "suppressOutput": True,
+        }))
+        return 0
 
     if not hits or SHADOW:
         return 0
 
-    named = hits[:MAX_NAMED]
-    listed = ", ".join(f"swe-assistant:{h}" for h in named)
+    shown = hits[:MAX_NAMED]
+    listed = ", ".join(f"swe-assistant:{h}" for h in shown)
     extra = f" (+{len(hits) - MAX_NAMED} more)" if len(hits) > MAX_NAMED else ""
 
     context = (

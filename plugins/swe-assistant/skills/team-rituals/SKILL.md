@@ -1,6 +1,6 @@
 ---
 name: team-rituals
-description: Use when the user is participating in, running, or frustrated by their team's recurring meetings — daily standups, sprint reviews and demos, or retrospectives. Triggers include "our standups are useless", "what do I say in standup", "how do I run a retro", "our retros never change anything", "what should I demo", "nothing improves after we discuss it", or "our retro turned into blame". Covers standups as a status check rather than a troubleshooting session, reviews as honest progress, and retrospectives on process — each answering one question. For estimating, story writing, sprint planning, or roadmaps, route to agile-planning. For an individual growth conversation or 1:1 prep, route to growth-self-check.
+description: Use when running or improving standups, sprint reviews, demos or retrospectives, or when those meetings feel useless.
 ---
 
 # team-rituals

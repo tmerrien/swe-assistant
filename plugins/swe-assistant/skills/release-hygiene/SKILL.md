@@ -1,6 +1,6 @@
 ---
 name: release-hygiene
-description: Use when the user is cutting a release, designing a release process, deciding cadence, writing release notes or a changelog, choosing where to publish built packages, or debating whether it is ever acceptable to re-publish a version. Triggers include "how often should we release", "what goes in release notes", "changelog vs release notes", "can I re-tag this version", "where should packages live", or "we published a broken 1.4.2, can we overwrite it". Covers ownership, publishing to a release repository, immutability, cadence, and the changelog versus release-notes split. For the build that produces the package, route to build-and-package. For deploying it, route to deployment-discipline. For commit conventions, route to commit-and-pr-hygiene.
+description: Use when cutting or planning a release, setting cadence, writing release notes or a changelog, or deciding whether a published version can change.
 ---
 
 # release-hygiene

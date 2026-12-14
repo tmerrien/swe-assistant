@@ -1,6 +1,6 @@
 ---
 name: tracing
-description: Use when the user is adding, configuring, or debugging distributed tracing — propagating trace context across service calls, setting up OpenTelemetry or an APM tool, understanding spans and trace IDs, or debugging a multi-service issue with traces. Triggers include "how do I add tracing", "propagate trace context", "trace headers", "spans", "why is this slow across services", or asking what tracing is and when it is useful. Covers verifying you propagate any required state when calling other services, span and trace vocabulary, OpenTelemetry as the modern standard, and when traces beat logs and metrics. For choosing between tracing, logs, and metrics, route to operator-playbook. For active incidents, use the traces rather than discussing how to instrument them.
+description: Use when adding or using distributed tracing, propagating trace context, spans, OpenTelemetry, or finding slowness across services.
 ---
 
 # tracing

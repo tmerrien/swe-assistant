@@ -35,11 +35,13 @@ Claude should name the skill it used (`evolvable-data`) and why.
 
 **Manual install (skills only, no hooks):** copy `plugins/swe-assistant/skills/*` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`) and restart Claude.
 
-**A skill never fires.** With many plugins installed, Claude Code's skill listing can overflow. It's capped at 1% of the context window, and the least-used skills lose their descriptions first. Run `/doctor` or `/context` to check, and raise `"skillListingBudgetFraction"` (for example to `0.03`) in `~/.claude/settings.json` if swe-assistant descriptions are being cut.
+**A skill never fires.** With many plugins installed, Claude Code's skill listing can overflow. It's capped at 1% of the context window, and the least-used skills lose their descriptions first. Run `/doctor` or `/context` to check, and raise `"skillListingBudgetFraction"` (for example to `0.015`) in `~/.claude/settings.json` if swe-assistant descriptions are being cut. Naming the plugin in a message ("what would swe-assistant say?") always brings in a skill.
+
+**Install it once.** If the plugin is on your Claude account (desktop or claude.ai) *and* installed from this marketplace, two copies load and compete for the same listing space. Keep one, and set the other to `false` under `enabledPlugins` in `~/.claude/settings.json`.
 
 **The hooks don't run.** They need Python 3 as `py`, `python3` or `python`. On Windows, the Microsoft Store alias stubs aren't real interpreters. See the [hooks README](./plugins/swe-assistant/hooks/README.md#requirements). Without Python every skill still works; you lose the session protocol and the logs.
 
-**Still on an old version.** Run `/plugin marketplace update swe-assistant`, then `/reload-plugins`, and check the version in `/plugin`.
+**Still on an old version.** Run `/plugin marketplace update swe-assistant`, then `/reload-plugins`, and check the version in `/plugin`. In the Claude desktop app, Claude Code's own auto-updater is off (`DISABLE_AUTOUPDATER`), which also stops plugin auto-update for marketplace installs. Add `"FORCE_AUTOUPDATE_PLUGINS": "1"` to the `env` block of `~/.claude/settings.json`, with auto-update turned on for this marketplace, to get updates back.
 
 </details>
 

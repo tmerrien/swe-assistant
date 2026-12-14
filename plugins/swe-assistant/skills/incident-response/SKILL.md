@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Use when the user is in the middle of — or has just been paged for — a production incident, where something is broken, customers may be affected, and they need to act. Triggers include "the pager just went off", "prod is down", "we have an outage", "users are reporting", "something broke after my deploy", or "how do I write this postmortem". Walks triage, coordination, mitigation, resolution, and follow-up, plus the mindset — stop the bleeding first, over-communicate, pull people in, blameless postmortems, not done until the follow-ups are. Keep responses short and directive while an incident is active. For holding the pager when nothing is on fire, route to on-call-shift. Do not trigger for non-urgent debugging.
+description: Use during or right after a production incident, something broken for users and urgent, and for the postmortem. Keep answers short and directive. Not for non-urgent bugs.
 ---
 
 # incident-response

@@ -1,6 +1,6 @@
 ---
 name: working-with-managers
-description: Use when the user is handling the working relationship with their manager — preparing for a 1:1, writing a status update, setting or reviewing OKRs, drafting a self-review, or working out how to give their manager feedback. Triggers include "what should I bring to my 1:1", "my manager keeps cancelling our 1:1", "weekly status update", "how do I set OKRs", "writing my self-review", "how do I give my manager feedback", "how do I get promoted", or "my manager has no idea what I'm working on". Covers owning your 1:1, PPP status updates, OKRs, review preparation, and managing up. For judging whether you are actually growing, route to growth-self-check. For team retrospectives, route to team-rituals.
+description: Use when preparing a 1:1, a status update, OKRs or a self-review, or giving the user's own manager feedback.
 ---
 
 # working-with-managers
