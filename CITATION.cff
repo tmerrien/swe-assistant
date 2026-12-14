@@ -36,8 +36,8 @@ keywords:
   - open-educational-resources
   - mentoring
   - professional-development
-version: 0.3.2
-date-released: "2026-12-05"
+version: 0.4.0
+date-released: "2026-12-14"
 license: CC-BY-4.0
 url: "https://github.com/tmerrien/swe-assistant"
 repository-code: "https://github.com/tmerrien/swe-assistant"
