@@ -1,6 +1,6 @@
 ---
 name: choose-boring-technology
-description: Use when the user is evaluating, proposing, or being pulled toward adding a new technology to a stack — a language, framework, database, library, build tool, or deployment platform. Triggers include "should we use X", "I want to introduce X to our stack", "let's switch from X to Y", or "what's the best language for this project". Covers innovation tokens and the ecosystem-maturity criteria — packaging, tooling, libraries, hiring, performance, integrations. Skip for questions about a tool already chosen, for code reviews, or for the broader should-we-change-this question (route to change-discipline).
+description: Use when adding or switching a language, framework, database, library or platform in a stack. Not for working with a tool already chosen.
 ---
 
 # choose-boring-technology

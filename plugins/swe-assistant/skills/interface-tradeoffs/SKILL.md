@@ -1,6 +1,6 @@
 ---
 name: interface-tradeoffs
-description: Use when a user-experience or interface decision is genuinely contested and the user is choosing a direction — minimal versus rich, familiar versus distinctive, fast versus deliberately slowed, consistent with the design system versus differentiated from it, warm versus precise wording, or the expected solution versus the surprising one. Triggers include disagreeing with a designer or product manager about direction, "is this too plain", "are we allowed to break the pattern here", "which way should we go on this", or presenting one side of a known design argument and looking for agreement. States both positions, names what each buys and costs, identifies the condition that decides between them, then asks which situation the user is actually in. Do not trigger for settled questions with a better-supported answer, for purely technical architecture trade-offs, or when the user simply needs to know what to emphasize.
+description: Use when an interface direction is genuinely contested, minimal versus rich, familiar versus distinctive, consistent versus different, and someone has to choose.
 ---
 
 # interface-tradeoffs

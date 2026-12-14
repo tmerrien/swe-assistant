@@ -1,6 +1,6 @@
 ---
 name: defensive-programming
-description: Use when the user is writing new code, or hardening existing code, for robustness — and no more specific situation applies. Triggers include "how do I make this function more robust", "what can go wrong with this", "what should I check for", or "make this code safer". Covers null safety and option types, immutability, type hinting and static checking, exception design (use them, be precise, throw early and catch late), and resource cleanup. For external input specifically, route to input-validation. For retry logic on remote calls, route to retry-and-backoff. For designing retry-safe operations, route to idempotency. Skip for code reviews or incidents.
+description: Use when hardening code against failure, nulls, exceptions, mutability, resource cleanup, and no more specific skill applies.
 ---
 
 # defensive-programming

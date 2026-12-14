@@ -62,6 +62,15 @@ Do not iterate on descriptions from a single entry. One data point is not a patt
 
 ## Log
 
+### 2026-12-14 — stage-1 check-in (0.3.x) — under-fire (listing) — **FIX IN 0.4.0**
+
+**Window:** 2026-12-05 to 2026-12-14, one Mac, one long main session (658 of 660 prompts).
+**What actually happened:** 1 swe-assistant invocation in 660 prompts (0.15 per 100), against 0.29 in November and 2.2 in September. The one invocation (`rationing-attention`) fit. The session protocol was delivered 53 times (41 after compaction), so delivery was not the problem.
+**What should have happened:** skills at the decisions Claude made itself: two ADRs (`design-doc`), a payment-provider billing design (`technical-design-process`, `idempotency`), a same-day store release and branches skipping the development stage (`deployment-discipline`), generated wording the user called "a Claude way of saying things" (`interface-copy`). Also 2026-12-05, *"I'm sure swe-assistant can tell you exactly why"*: the user named the plugin and no skill followed.
+**Diagnosis — the listing.** The skill listing measured about 30,000 characters and was full. The 50 descriptions totalled about 36,000 on their own, so 40 of 50 skills reached Claude as a bare name. `deployment-discipline` and `technical-design-process` were among them. Not the whole story: `interface-decisions` and `design-doc` were described and still unused.
+**Also found:** two copies installed (account 0.3.2 and marketplace 0.3.0); the desktop app sets `DISABLE_AUTOUPDATER`, which stops plugin auto-update for marketplace installs. Subagent use was ruled out of scope by the user: the plugin is for the main conversation.
+**Fix:** descriptions cut to at most 200 characters (36,048 → 7,392 total) with a CI check; naming the plugin in a message now always triggers a skill; README covers the duplicate install and `FORCE_AUTOUPDATE_PLUGINS`. Stage 2 (consolidating to about 12 skills) is confirmed as needed. Re-measure two weeks after 0.4.0 reaches the Mac.
+
 <!-- Newest first. Add entries here as they happen. -->
 
 ### 2026-11-08 — first-run-experience — over-fire (router), 5 occurrences — **MECHANISM IDENTIFIED, FIX HELD**

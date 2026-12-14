@@ -1,6 +1,6 @@
 ---
 name: technical-design-process
-description: Use when the user is working out WHAT to build, or collaborating with others on a design — handed an ambiguous project, unsure where to start, pinning down the real problem, researching prior art, deciding whether to prototype, running or attending a design discussion, or reviewing someone else's design. Triggers include "I've been asked to design X", "where do I even start", "stakeholders disagree about the problem", "should I build a prototype first", "I can't get any deep work time", "how do I run a design brainstorm", or "how do I avoid blindsiding another team". Covers the spiral of solitary thinking and group discussion, problem definition, research, experiments, focus time, and review processes. For writing the document itself, route to design-doc.
+description: Use when working out what to build, an ambiguous project, defining the real problem, researching options, prototyping, or reviewing someone's design. For the document, use design-doc.
 ---
 
 # technical-design-process

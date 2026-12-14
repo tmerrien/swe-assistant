@@ -1,6 +1,6 @@
 ---
 name: writing-tests
-description: Use when the user is writing tests for code they own — deciding what to test, how much, how to keep tests clean and maintainable, which test type fits a situation, or thinking about coverage targets. Triggers include "how should I test this", "what should I test", "how much test coverage do I need", "TDD", or "the test framework is making me write too much boilerplate". Covers taking responsibility for testing your own code, the test-type taxonomy, writing clean tests with the same care as production code, not chasing coverage percentages, and using a risk matrix to focus effort. For mocking specifically, route to mocking. For flaky tests, route to test-determinism. Do not trigger for code reviews of test PRs.
+description: Use when deciding what and how much to test, which test type fits, coverage targets, or keeping tests maintainable. Not for flaky tests or mocks.
 ---
 
 # writing-tests

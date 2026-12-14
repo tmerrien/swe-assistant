@@ -44,7 +44,7 @@ A skill must scaffold the learner's own engagement with the task. It may provide
 
 A skill activates when the learner is *about to take a specific action* (write a commit message, scope a project, prepare for a 1:1), not when a topic is mentioned in passing. The trigger is the situation, not the keyword.
 
-**Practical implication:** descriptions enumerate concrete user phrases ("I'm about to...", "should I..."), not abstract topic labels.
+**Practical implication:** descriptions name concrete moments ("adding a column", "cutting a release"), not abstract topic labels, and lead with when to use the skill.
 
 **Theoretical basis:** situated cognition (Brown, Collins, & Duguid, 1989).
 
@@ -87,8 +87,8 @@ All skills in this repository conform to a consistent internal structure. Adopte
 ```
 ---
 name: <kebab-case identifier matching folder name>
-description: <one paragraph listing specific triggers and explicit
-              non-triggers; see note on length below>
+description: <one sentence, at most 200 characters: the moments when
+              the skill applies; see note on length below>
 ---
 
 # <skill name>
@@ -129,7 +129,7 @@ description: <one paragraph listing specific triggers and explicit
  skill body, with a pointer to READING-LIST.md.]
 ```
 
-**On description length.** Anthropic's runtime truncates the skill listing text at 1,536 characters, and the listing is the surface against which activation is decided — so an over-long description silently loses its tail, which is usually where the non-trigger and routing clauses live. Independently, the listing shares a context budget across all installed skills, so length in one skill is paid for by every other. This repository therefore holds descriptions to a stricter 1,024 characters. Adopters should verify the current platform figure rather than inheriting these numbers, which are specific to one runtime at one point in time.
+**On description length.** The listing Claude chooses from shares one budget across every installed skill (1% of the context window by default), and when it overflows the least-used skills lose their descriptions entirely. A plugin of many skills therefore has to keep each description short, or its own skills crowd each other out. This repository held descriptions to 1,024 characters until 0.4.0; the 2026-12-14 check-in measured the listing at about 30,000 characters and found 40 of 50 skills reaching Claude as a bare name, so the limit is now 200 characters each and 10,000 in total, enforced by `scripts/check-descriptions.py`. Non-trigger and routing detail lives in each skill's *When NOT to use* section instead. Adopters should measure their own listing rather than inheriting these numbers, which are specific to one runtime at one point in time.
 
 ---
 
@@ -141,7 +141,7 @@ Each skill in this repository was constructed by the following process. Adopters
 
 2. **Situation extraction.** Distinguish *the situation in which a learner needs help* from *the topic the source addresses*. A book chapter may discuss code review as a topic; the situations are *"about to leave feedback on a PR"* and *"about to react to feedback I received."* Skills attach to situations, not topics.
 
-3. **Description drafting.** Write the `description` field first, before the body. The description must list specific user phrases that should trigger the skill *and* phrases that should not. Drafting the description first forces clarity about scope.
+3. **Description drafting.** Write the `description` field first, before the body, in at most 200 characters: the moments the skill is for, led by "Use when". If it won't fit, the scope is too broad. Non-triggers go in the body's *When NOT to use* section. Drafting the description first forces clarity about scope.
 
 4. **Body construction.** Write the body to the standard structure (Section 4 above). Lead with the mindset. Make the coaching protocol concrete (numbered steps with explicit questions).
 

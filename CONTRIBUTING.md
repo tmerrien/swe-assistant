@@ -79,23 +79,23 @@ appropriate.]
 
 ### Description length
 
-Two separate constraints apply, and only one is imposed by the platform:
+**200 characters per description, 10,000 for all of them together.** `scripts/check-descriptions.py` enforces both, and CI runs it on every pull request.
 
-- **Hard limit — 1,536 characters.** Claude Code truncates the combined description text at 1,536 characters *in the skill listing*, which is the surface the runtime matches against when deciding whether to activate a skill. Exceeding this silently cuts the tail of the description — typically the non-trigger and routing clauses, which is the worst part to lose. Configurable via `skillListingMaxDescChars`, but do not rely on a non-default setting.
-- **Repository convention — 1,024 characters.** Stricter than the platform requires, and deliberately so. The skill listing shares a context budget (roughly 1% by default) across *every* installed skill. With 50 skills in this plugin, verbose descriptions crowd each other out. Keeping each under 1,024 keeps the whole set affordable.
+The limit comes from measurement, not taste. Claude Code shows Claude a listing of every installed skill with its description, capped at a share of the context window (1% by default). When the listing is over the cap, the least-used skills lose their description and arrive as a bare name, which Claude rarely chooses on its own. On 2026-12-14 the cap measured about 30,000 characters on a working Mac, and this plugin's 50 descriptions totalled about 36,000: 40 of 50 skills reached Claude as a name only. At about 150 characters each, the whole plugin takes about a quarter of the default listing and leaves room for the user's other plugins.
 
-If a description will not fit in 1,024 characters, that is usually a signal that the skill's scope is too broad and it may want splitting, rather than a reason to raise the limit.
+If a skill can't be described in 200 characters, its scope is probably too broad.
 
 ### Description guidelines
 
-The `description` field is the trigger mechanism. Claude reads this field across all installed skills and decides which (if any) matches the user's message. Quality of the description directly determines quality of skill activation.
+The `description` field is how Claude decides to use a skill. It reads the listing every turn, so the description has one job: let Claude recognise the moment.
 
-- Lead with the situation (*"Use when the user is..."*).
-- List explicit example phrases the user might say.
-- State explicit do-not-trigger cases (route to other skills where appropriate).
-- Avoid generic language ("helps with code") — specificity is what makes triggers work.
+- **Lead with the moment**: "Use when…", "Use before…", "Use during…". Write it so it also covers Claude deciding on the user's behalf, not only the user asking.
+- **Name the concrete situations**, not the topic ("adding a column, backfill, renaming a column", not "databases").
+- **At most one "not for" clause**, and only for the nearest neighbour that would otherwise win. Full routing belongs in the body's *When NOT to use this skill* section, which Claude reads once the skill is loaded.
+- **No `: ` inside the text.** The front matter is unquoted YAML.
+- Avoid generic language ("helps with code"). Specificity is what makes the match.
 
-Verify a new description by drafting 5–10 realistic prompts and checking that the description would correctly activate for matching prompts and not activate for non-matching ones.
+Verify a new description by drafting 5–10 realistic prompts and checking that it would be chosen for the matching ones and not for the others.
 
 ## Source Attribution
 

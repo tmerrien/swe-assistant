@@ -1,6 +1,6 @@
 ---
 name: configuration
-description: Use when the user is designing, adding, or modifying application or service configuration — choosing a format, setting defaults, validating at startup, grouping related settings, or weighing dynamic against static config. Triggers include "how should I configure this", "YAML or env vars", "where should these settings live", "config validation", "should this be config or hardcoded", or "I'm hand-editing config in production". Covers boring-is-better, logging and validating all config at startup, sensible defaults, treating config as code, and not editing deployed config. Do not trigger for build configuration, feature-flag tooling, or code reviews.
+description: Use when adding or changing app or service config, choosing formats and defaults, deciding config versus hardcoded, or validating settings at startup. Not for build config.
 ---
 
 # configuration

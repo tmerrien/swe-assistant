@@ -1,6 +1,6 @@
 ---
 name: changing-legacy-code
-description: Use when the user is about to modify existing code that is unfamiliar, untested, complex, or frightening to touch. Triggers include "how do I refactor this safely", "this code has no tests, how do I touch it", "I'm scared to change this", or "how should I structure this refactor". Walks Michael Feathers' Legacy Code Change Algorithm — identify change points, find test points, break dependencies, write tests, then make the change — plus dependency-breaking techniques and the incremental-PR rhythm. Do not trigger for greenfield code, tactical syntax questions, or active code reviews (route to code-review).
+description: Use before modifying code that is unfamiliar, untested or risky to touch, or when planning how to refactor it safely. Not for greenfield code.
 ---
 
 # changing-legacy-code

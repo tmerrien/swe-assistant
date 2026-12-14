@@ -1,6 +1,6 @@
 ---
 name: managing-complexity
-description: Use when the user is making a structural decision about code and wondering whether it makes the system harder to understand or change — adding an abstraction, building flexibility for a requirement they don't have yet, choosing where module boundaries go, or noticing a change rippled further than expected. Triggers include "should I add an abstraction here", "is this over-engineered", "YAGNI", "premature optimization", "this change touched twelve files", "everything is coupled to everything", or "where should this boundary go". Covers dependency, obscurity, and inertia; complexity as something you place rather than remove; YAGNI; and least astonishment. For evolving an API or a database schema specifically, route to evolvable-apis or evolvable-data.
+description: Use when making a structural code decision, adding an abstraction, building for future needs, placing a module or service boundary, or after a change rippled too far.
 ---
 
 # managing-complexity

@@ -1,6 +1,6 @@
 ---
 name: evolvable-apis
-description: Use when the user is designing an API or changing one that already has callers — adding or removing fields and methods, worrying about breaking clients, deciding whether a change needs a new version, or formalizing an interface that is currently hand-written JSON. Triggers include "will this break clients", "is this a breaking change", "should I version this API", "how do I deprecate this endpoint", "OpenAPI", "protobuf", or "we have no API spec". Covers keeping the surface small, publishing a machine-readable schema, keeping changes compatible, and versioning deliberately. For database schemas and migrations, route to evolvable-data. For SemVer mechanics, route to dependency-management.
+description: Use when designing an API or changing one that has callers, adding or removing fields, deprecating, versioning, or checking whether a change breaks clients.
 ---
 
 # evolvable-apis

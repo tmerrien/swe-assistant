@@ -1,6 +1,6 @@
 ---
 name: design-doc
-description: Use when the user is about to write, is writing, or is reviewing a technical design document — also called an RFC, ADR, tech spec, or one-pager depending on the team. Triggers include "I need to write a design doc", "drafting an RFC", "asked to write up the design before building", "what should go in a design doc", "should I write one for this", or "our design docs go stale". Covers when a change is consequential enough to warrant a doc, the standard structure, writing for your audience, inviting feedback, and keeping the document alive once implementation starts. For working out WHAT to build — problem definition, research, prototyping, thinking time — route to technical-design-process. Do not trigger for general writing help or code documentation.
+description: Use when writing, structuring or reviewing a design doc, RFC, ADR or tech spec, or deciding whether a change needs one. For working out what to build, use technical-design-process.
 ---
 
 # design-doc
