@@ -62,7 +62,26 @@ Do not iterate on descriptions from a single entry. One data point is not a patt
 
 ## Log
 
-### 2026-12-20 — check-in 2 (0.4.0) and a change of mechanism — under-fire — **FIX IN 0.5.0, UNMEASURED**
+### 2026-12-20 — first live measurement of 0.5.0 — **CARD HELPS, TRIGGERS UNPROVEN**
+
+**Setup:** `scripts/eval/run.py`, Opus, one prompt per session, plugin loaded with `--plugin-dir` next to the user's other plugins, MCP servers left out. No run errored.
+
+| Case set | Runs per case | `legacy` hit | `card` hit | `full` hit | False alarms |
+|---|---|---|---|---|---|
+| `cases.jsonl` | 3 | 72/84 (86%) | not run | 74/84 (88%) | 0/36 for both |
+| `cases-hard.jsonl` | 3 | 40/51 (78%) | 51/51 (100%) | 50/51 (98%) | `legacy` 0/24, `card` 0/24, `full` 2/24 |
+
+**The first set was too easy.** A single run of it showed 22 against 25 of 28; three runs shrank that to a tie. The old protocol already hit 24 of the 28 every time, so the set could not separate the versions. `cases-hard.jsonl` hides the decision in a list of chores (`buried`) or in a file written at the end of other work (`late-action`), and adds lookalikes where the choice is already made and nothing should load (`decided`).
+**The card works, narrowly.** The gain sits in 4 of the 17 cases that expect a skill: a file upload, a flaky test patched with a sleep, open database rules and a cache decision record. `legacy` hit 1 of 12 runs there, `card` 12 of 12. The other 13 tie.
+**The action triggers added no hits.** They fired in 12 of 75 `full` runs: 9 on `decided` cases, causing both false alarms (a decision record with dictated text), and 3 on the database rules, which the card alone already hit every time.
+**The judgment score did not move** (96%, 96%, 98%). The old protocol often raises the right concern without opening a skill. The score is a regex over Claude's replies and does not read the files it writes, so it cannot rule out a difference in quality.
+**Still missed by every variant in the first set:** `incident-response` on a live outage, a source-folder restructure (`managing-complexity`), and a PR merged before review.
+
+**Limits:** the hard cases were written knowing how 0.5.0 works, which may favour it. Single prompts say nothing about turn 400 of a long session, which is what the triggers were built for.
+**Next:** test a long session. If the triggers show no benefit there either, turn them off by default.
+**Reproduce:** `./scripts/eval/run.py --cases scripts/eval/cases-hard.jsonl --variants legacy,card,full --runs 3 --model opus` (225 runs, about $53 at API prices).
+
+### 2026-12-20 — check-in 2 (0.4.0) and a change of mechanism — under-fire — **FIX IN 0.5.0, MEASURED ABOVE**
 
 **Window:** 2026-12-14 to 2026-12-20, one Mac, Opus, 570 prompts.
 **What actually happened:** 4 swe-assistant invocations (0.70 per 100, up from 0.15), all fitting: `deployment-discipline`, `agile-planning`, `technical-design-process`, `design-doc`. In the check-in session all 50 descriptions were visible; in the working sessions of 17 to 19 December only 22 to 27 were.
