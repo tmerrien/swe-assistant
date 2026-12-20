@@ -39,7 +39,7 @@ Claude should name the skill it used (`evolvable-data`) and why.
 
 **Install it once.** If the plugin is on your Claude account (desktop or claude.ai) *and* installed from this marketplace, two copies load and compete for the same listing space. Keep one, and set the other to `false` under `enabledPlugins` in `~/.claude/settings.json`.
 
-**The hooks don't run.** They need Python 3 as `py`, `python3` or `python`. On Windows, the Microsoft Store alias stubs aren't real interpreters. See the [hooks README](./plugins/swe-assistant/hooks/README.md#requirements). Without Python every skill still works; you lose the session protocol and the logs.
+**The hooks don't run.** They need Python 3 as `py`, `python3` or `python`. On Windows, the Microsoft Store alias stubs aren't real interpreters. See the [hooks README](./plugins/swe-assistant/hooks/README.md#requirements). Without Python every skill still works; you lose the judgment card, the action triggers and the logs.
 
 **Still on an old version.** Run `/plugin marketplace update swe-assistant`, then `/reload-plugins`, and check the version in `/plugin`. In the Claude desktop app, Claude Code's own auto-updater is off (`DISABLE_AUTOUPDATER`), which also stops plugin auto-update for marketplace installs. Add `"FORCE_AUTOUPDATE_PLUGINS": "1"` to the `env` block of `~/.claude/settings.json`, with auto-update turned on for this marketplace, to get updates back.
 
@@ -48,7 +48,8 @@ Claude should name the skill it used (`evolvable-data`) and why.
 <h2 id="how-it-works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brand/h-how-it-works-dark.svg"><img src="./assets/brand/h-how-it-works.svg" alt="How it works" height="26"></picture></h2>
 
 - **Skills** are Markdown files: a situation, a frame from named sources, a short protocol, and when *not* to use it. Readable without an AI.
-- **A session protocol** tells Claude to reach for one at decision points, not on routine work.
+- **A judgment card** is in every session: one line per skill with the question a senior engineer would ask at that moment. It's there even when no skill loads.
+- **Action triggers** name the right skill when Claude is about to write an ADR, open a PR, cut a release or run a migration.
 - **Call any skill by name:** `/swe-assistant:design-doc`. Career skills are mostly used this way.
 - **Nothing leaves your machine.** Usage logs stay in `~/.claude/swe-assistant/`; prompt text only if you opt in. See the [hooks README](./plugins/swe-assistant/hooks/README.md).
 

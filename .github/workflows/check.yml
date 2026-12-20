@@ -8,6 +8,7 @@ on:
     paths:
       - 'plugins/swe-assistant/**'
       - 'scripts/check-descriptions.py'
+      - 'scripts/check-card.py'
 
 jobs:
   descriptions:
@@ -20,3 +21,6 @@ jobs:
       # Every description must stay short enough that all 50 fit in Claude
       # Code's skill listing alongside the user's other plugins.
       - run: python scripts/check-descriptions.py
+      # Every skill has one line on the judgment card, and the injected text
+      # stays under the size at which Claude Code would cut it to a preview.
+      - run: python scripts/check-card.py

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "timeout": 30,
+            "prompt": "You are checking one finished turn of a coding assistant. The hook input is this JSON: $ARGUMENTS\n\nRead `last_assistant_message`. Answer {\"ok\": true} unless ALL THREE of these hold:\n1. `stop_hook_active` is false.\n2. The message commits to, or reports having made, a consequential engineering decision that the user did not spell out: a design, architecture or technology choice; a schema or data migration; an API or contract change; a release, deploy or rollout approach; or an interface, wording or notification decision.\n3. The message does not name any swe-assistant skill.\n\nThese are NOT decisions, answer {\"ok\": true}: applying a change the user specified, fixing a bug as asked, running commands, status reports, questions to the user, and proposals that wait for the user's approval. When unsure, answer {\"ok\": true}.\n\nIf all three hold, answer {\"ok\": false, \"reason\": \"This turn committed to <the decision, in a few words> without a swe-assistant skill. Load swe-assistant:<the best-fitting skill> with the Skill tool, check the decision against it, and tell the user what it changes, or that it changes nothing.\"}\n\nAnswer with the JSON object only."
+          }
+        ]
+      }
+    ]
+  }
+}

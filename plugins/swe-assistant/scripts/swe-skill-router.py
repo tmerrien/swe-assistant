@@ -262,7 +262,7 @@ def load_protocol() -> str:
             "swe_session_start", os.path.join(here, "swe-session-start.py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        return mod.PROTOCOL
+        return mod.build_context()
     except Exception:
         return ""
 
