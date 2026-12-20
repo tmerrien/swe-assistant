@@ -23,6 +23,8 @@ The skill is the atomic unit of the methodology. Each skill addresses one recurr
 
 Claude Code loads a listing of every installed skill's name and `description` into context, and the model decides whether to invoke a skill with the Skill tool. There is no separate semantic matcher. *(Corrected in 0.3.0; earlier versions of this section said the runtime performs semantic matching.)* The listing has a budget of 1% of the model's context window; when it overflows, the descriptions of the least-invoked skills are dropped first. A plugin with many long descriptions therefore competes with itself, and a skill that goes unused can lose the description that would have got it used.
 
+**The listing is not enough on its own** *(added in 0.5.0)*. Measured on this plugin: with every description visible, Claude still skipped fitting skills, and in crowded sessions half the descriptions were dropped. Independent measurements agree that a model left to choose often does not open a skill (see `research/MISFIRE-LOG.md`, 2026-12-20). So the plugin no longer relies on the listing alone. A session-start hook injects a **judgment card**: one line per skill carrying the moment and the question to ask at it. The card is always in context, so the core judgment is available without an invocation, and the skill body is the deeper layer. Action-based hooks name the skill when a tool call is itself the decision. Adopters with more than a handful of skills should expect to need the same.
+
 This mechanism has two methodological consequences:
 
 1. **Skills are surfaced by situation, not by request.** The user does not need to know which skill (or whether any skill) exists. They describe their situation; the relevant skill activates.

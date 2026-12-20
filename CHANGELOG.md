@@ -52,6 +52,22 @@ Three files carry a version, and they mean different things:
 
 ---
 
+## [0.5.0] — 2026-12-20
+
+The judgment no longer depends on Claude choosing to open a skill.
+
+- **Judgment card.** `card.md` has one line per skill: the moment, the question to ask at it, and the skill that goes deeper. The session-start hook injects it (about 7,000 characters) at start, after compaction, and every 50 prompts. It is hook context, so other plugins cannot crowd it out of the skill listing.
+- **Permissive rule.** Replaces the 0.3.0 protocol, which told Claude skills apply "at decision points, not on execution turns" and produced 1 invocation in 660 prompts.
+- **Action triggers.** A `PreToolUse` hook names the matching skill when Claude writes an ADR, a migration or an API spec, opens a PR, cuts a release, deploys, or adds a dependency. It never blocks.
+- **Optional end-of-turn reviewer**, off by default until its false-alarm rate is measured.
+- **`scripts/eval`**: replays test prompts through `claude -p` under each mode and scores hits, wrong picks, false alarms and whether the judgment shows in the answer.
+
+Why, and the outside evidence: `research/MISFIRE-LOG.md`, 2026-12-20. Not yet measured on this plugin; run `scripts/eval/run.py` before trusting it.
+
+## [0.4.0] — 2026-12-14
+
+All 50 descriptions cut to at most 200 characters (36,048 → 7,392 in total) so they fit Claude Code's skill listing; naming the plugin in a message now always triggers a skill. Usage rose from 0.15 to 0.70 invocations per 100 prompts.
+
 ## [0.3.2] — 2026-12-05
 
 **Documentation redesign, aimed at people who'd use the plugin rather than people evaluating it.**

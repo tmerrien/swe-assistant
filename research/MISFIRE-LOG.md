@@ -62,6 +62,25 @@ Do not iterate on descriptions from a single entry. One data point is not a patt
 
 ## Log
 
+### 2026-12-20 — check-in 2 (0.4.0) and a change of mechanism — under-fire — **FIX IN 0.5.0, UNMEASURED**
+
+**Window:** 2026-12-14 to 2026-12-20, one Mac, Opus, 570 prompts.
+**What actually happened:** 4 swe-assistant invocations (0.70 per 100, up from 0.15), all fitting: `deployment-discipline`, `agile-planning`, `technical-design-process`, `design-doc`. In the check-in session all 50 descriptions were visible; in the working sessions of 17 to 19 December only 22 to 27 were.
+**What should have happened:** skills at five more decisions: a drawer and list redesign (`interface-decisions`), a release to all users with a raised minimum version (`progressive-rollout`), an end-of-quarter backlog review (`agile-planning`), a source-folder restructure (`managing-complexity`), and new endpoints with a response-format change (`evolvable-apis`).
+**Diagnosis.** Two problems, and shortening descriptions only addresses the first:
+1. *Visibility.* The listing is shared with every other plugin and connector, so half the descriptions still drop out in real sessions.
+2. *Noticing.* Skills with a visible description were still skipped while Claude was executing. The 0.3.0 protocol made this worse: it told Claude skills apply "not on execution turns".
+
+**What others measured** (all small, single-team studies; none on this plugin):
+- No hook: skills fire about half the time or less. A plain reminder hook is no better (Spence, 22 prompts, 4 skills: 55% none, 59% reminder, 100% with a forced yes/no step; 75% on a harder set).
+- Vercel's Next.js evals: a skill scored 53% by default (same as no docs), 79% with explicit instructions, and an always-loaded 8KB index scored 100%. The skill was never invoked in 56% of cases. Wording mattered: "invoke first" made the agent miss project context; "explore first, then invoke" did better.
+- Romanov, 2,808 runs, 26 skills, three models: a permissive session-start rule raised firing on indirect requests from 15% to 62%; "pushy" descriptions reached 20%. **Opus moved least (27% → 53%).** Wrong-neighbour loads rose from 43 to 75 of 324.
+- SkillsBench: focused skills helped (about +19 points), exhaustive ones hurt (−2.9); software engineering gained least (+4.5).
+- Embedding routers: one author puts the break-even above about 100 skills, and they still depend on the model choosing to search.
+
+**Fix (0.5.0).** Stop depending on the listing and on invocation: an always-on judgment card (one line per skill with the question to ask), a permissive rule, action triggers on tool calls, an optional end-of-turn reviewer, and `scripts/eval` to measure variants in an hour instead of two weeks. The user works on Opus, the model least moved by a rule alone, which is why the card and the triggers carry the weight.
+**Not known yet:** whether any of it works here. The hooks are unit-tested; the harness was tested against a stand-in for Claude, not a live run. First job after release: `./scripts/eval/run.py --model opus`.
+
 ### 2026-12-14 — stage-1 check-in (0.3.x) — under-fire (listing) — **FIX IN 0.4.0**
 
 **Window:** 2026-12-05 to 2026-12-14, one Mac, one long main session (658 of 660 prompts).
